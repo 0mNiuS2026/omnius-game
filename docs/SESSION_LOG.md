@@ -23,3 +23,23 @@ Refine silhouette B at gameplay scale, then create model views and animation tes
 
 ## Verification
 The updated master bible and newly created workflow file were committed through the GitHub integration. Code/gameplay was not changed or tested in this checkpoint.
+
+
+## Follow-up checkpoint — Omnius palette exploration
+
+### Approved direction to explore
+- Use the A / classic Omnius muscular mechanical-hero construction.
+- Remove the antenna from the head design.
+- Explore that same design in a Vision-inspired pearl-white, cool-grey/silver, and luminous-blue palette.
+- Keep Omnius-specific helmet, visor, core, armor language, and cape silhouette; avoid copying another character.
+- Retain the original dark navy/graphite, gold, crimson, and cyan palette as a possible classic/alternate colorway.
+- A white/grey/blue alternate form or transformation is a possibility, not yet a locked gameplay feature.
+
+### Updated files
+- design/OMNIUS_Master_Design_Bible.md
+- design/character/README.md
+
+### Still outstanding
+- The new white/grey/blue visual has not yet been generated because image generation was temporarily unavailable.
+- Final accent colors, cape color, and whether this becomes the primary look or an alternate form remain open.
+- No production sprites or gameplay code were changed or tested.
