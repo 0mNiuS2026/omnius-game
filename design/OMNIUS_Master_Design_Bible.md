@@ -70,3 +70,16 @@ The root `index.html` is an early playable combat slice with lane movement, basi
 - Enemy roster and boss encounters for each tier.
 - Final story sequence and ending.
 - Art pipeline and sprite-sheet integration.
+
+
+## 12. Approved visual direction — character model milestone (2026-12-08)
+**Status:** Approved direction; detailed model remains in development.
+
+- Silhouette **B** is the chosen foundation: broad, imposing, muscular mechanical-hero proportions.
+- Primary color/armor reference: user-provided Omnius character sheet — blue/cyan helmet and energy conduits; red optic, antenna orb, and chest core; dark navy/graphite body; warm gold armor; crimson cape with gold edging.
+- Visual inspiration: classic side-scrolling arcade beat-'em-ups, especially the muscular heroic anatomy, bold readable silhouettes, expressive poses, and physical impact associated with X-Men (1992 arcade game) and G.I. Joe: Wrath of Cobra. Borrow broad principles only; do not reproduce their characters, sprites, or specific designs.
+- Anatomy: broad chest and shoulders; defined mechanical pectorals/deltoids; substantial upper arms and forearms; large expressive hands; tapered armored torso; powerful thighs; grounded boots. Armor follows and emphasizes the mechanical anatomy.
+- Personality: theatrical, confident machine overlord; powerful but capable of comic overconfidence, mishaps, and pratfalls.
+- The generated B proportion study is exploratory, not final production art. The user-provided character sheet remains the primary visual/color guide.
+- Next art milestone: refine B at actual gameplay scale, then produce front/side/back/three-quarter model views and animation tests before production sprite sheets.
+- Apply the same principle across the roster: distinct physiques and silhouettes, not merely recolors or weapon swaps.
