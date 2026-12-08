@@ -83,3 +83,15 @@ The root `index.html` is an early playable combat slice with lane movement, basi
 - The generated B proportion study is exploratory, not final production art. The user-provided character sheet remains the primary visual/color guide.
 - Next art milestone: refine B at actual gameplay scale, then produce front/side/back/three-quarter model views and animation tests before production sprite sheets.
 - Apply the same principle across the roster: distinct physiques and silhouettes, not merely recolors or weapon swaps.
+
+
+## 13. Approved design exploration — classic silhouette with Vision-inspired palette (2026-12-08)
+**Status:** Approved direction to explore; final colors and production model sheet are not yet locked.
+
+- Preserve the **A / classic Omnius body design**: muscular arcade-hero anatomy, broad shoulders, powerful limbs, segmented mechanical musculature, regal armor construction, and flowing cape.
+- Apply a **Vision-inspired white/grey/blue palette** to that same underlying design: pearl white and cool silver outer armor, layered graphite or cool-grey mechanical recesses/joints, and luminous blue energy accents. Keep the result recognizably Omnius rather than copying another character.
+- **Remove the antenna** from the head design. Do not add it back in future explorations unless the user reopens that decision.
+- Retain Omnius-specific identity cues during the palette exploration: angular helmet and red visor, distinctive chest/core treatment, gold used selectively only if it supports the revised palette, and the characteristic cape silhouette. Exact visor/core colors and cape color remain open for visual comparison.
+- Keep the original dark navy/graphite, gold, crimson, and cyan classic palette as a possible alternate/classic colorway rather than discarding it.
+- Longer-term possibility: the white/grey/blue treatment may become an alternate form or transformation while the classic palette remains the primary identity. This is a proposed direction to test, not a finalized gameplay mechanic.
+- Next step: generate and compare the A silhouette in the white/grey/blue palette, with no antenna, before locking the final palette or producing production sprites.
