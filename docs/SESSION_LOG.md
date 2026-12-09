@@ -207,3 +207,5 @@ A viewer should be able to distinguish punches, kicks, the airborne launcher, an
 
 ### Next step
 Create a small visual/gameplay experiment for one environment. Compare its feel and production effort before committing to a larger technical or art pipeline.
+
+- `design/OMNIUS_Master_Design_Bible.md` — corrected the document identity and updated the core vision and design pillars to reflect the modern retro 2.5D action-platformer direction; added Section 16 for the agreed first experiment.
