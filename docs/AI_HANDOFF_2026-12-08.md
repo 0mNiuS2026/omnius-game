@@ -1,12 +1,12 @@
 # OMNIUS — AI Handoff Brief
-**Updated:** 2026-12-08  
+**Updated:** 2026-12-09  
 **Purpose:** Give another AI assistant (for example, Claude) enough context to continue the OMNIUS game project without relying on prior ChatGPT conversation history.
 
 ## 1. Canonical project location
 - GitHub repository: https://github.com/0mNiuS2026/omnius-game
 - Owner/repository: `0mNiuS2026/omnius-game` (the first character of the owner is the numeral zero)
 - Default branch: `main`
-- Repository is private. The user must grant the other AI/account access before it can inspect or edit the repository.
+- Repository visibility: **public**, changed by the user to support Claude access. Anyone can view/download the source. Never commit secrets, API keys, personal data, or private files. Do not change visibility without explicit user request.
 - GitHub is the durable source of truth. Google Drive is not required.
 
 Start by reading:
@@ -102,7 +102,13 @@ Status labels:
 5. After approval, commit the approved artwork into `game/assets/reference/`, update asset credits/provenance, master bible, character notes and session log.
 6. Only after the model is approved, develop production pixel-art sprite sheets and integrate them into the game.
 
-## 8. Working style
+## 8. Connected AI workflow and free-tool continuity
+- ChatGPT has a connected GitHub integration and can read/write this repo directly when authorized.
+- In Claude, use its GitHub integration/Project Knowledge to attach or sync the repository and read current files. Avoid repeated manual copying.
+- Public visibility does not guarantee that every Claude conversation automatically reloads the latest commit. Use Claude's repository connection/sync where available; verify current content before editing.
+- GitHub commits are the record of saved work; assistant summaries are not verification.
+
+## 9. Working style
 - Be collaborative, proactive, and practical. User prefers low-friction workflows and not having to repeat previously stated decisions.
 - Do not address the user by name unless explicitly requested.
 - Never assume a design is approved just because it was generated or suggested.
