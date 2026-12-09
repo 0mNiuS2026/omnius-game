@@ -77,8 +77,8 @@ function update(dt){
  if(hitStop>0){hitStop=Math.max(0,hitStop-dt);return}
  elapsed+=dt;atomicCd=Math.max(0,atomicCd-dt);player.attackTimer=Math.max(0,player.attackTimer-dt);player.poseClock+=dt;player.invuln=Math.max(0,player.invuln-dt);player.chainTimer=Math.max(0,player.chainTimer-dt);player.heavyTimer=Math.max(0,player.heavyTimer-dt);player.comboLife=Math.max(0,player.comboLife-dt);player.finisherFlash=Math.max(0,player.finisherFlash-dt);
  if(!player.chainTimer&&!player.heavyTimer)player.history=player.history.filter(h=>elapsed-h.time<.95);
- if(keys.has('arrowleft')||keys.has('a'))player.x-=240*dt;if(keys.has('arrowright')||keys.has('d'))player.x+=240*dt;if(player.attackType==='special'&&player.comboText==='TRIPLE KICK RUSH'&&player.attackTimer>0)player.x+=245*dt;player.x=Math.max(70,Math.min(650,player.x));
- if((keys.has('arrowup')||keys.has('w'))&&player.lane>0){player.lane--;keys.delete('w');keys.delete('arrowup')}if((keys.has('arrowdown')||keys.has('s'))&&player.lane<2){player.lane++;keys.delete('s');keys.delete('arrowdown')}
+ if(keys.has('arrowleft')||keys.has('a')||gamepadKeys.has('a'))player.x-=240*dt;if(keys.has('arrowright')||keys.has('d')||gamepadKeys.has('d'))player.x+=240*dt;if(player.attackType==='special'&&player.comboText==='TRIPLE KICK RUSH'&&player.attackTimer>0)player.x+=245*dt;player.x=Math.max(70,Math.min(650,player.x));
+ if((keys.has('arrowup')||keys.has('w')||gamepadKeys.has('w'))&&player.lane>0){player.lane--;keys.delete('w');keys.delete('arrowup')}if((keys.has('arrowdown')||keys.has('s')||gamepadKeys.has('s'))&&player.lane<2){player.lane++;keys.delete('s');keys.delete('arrowdown')}
  spawn-=dt;if(spawn<=0){let lane=Math.floor(rand(0,3));enemies.push({x:W+30,lane,hp:85,maxHp:85,speed:rand(65,100)+elapsed*.25,attack:rand(.8,1.5),dead:false,air:0,airLift:0});spawn=rand(1.2,2.1)}
  enemies.forEach(e=>{if(e.dead)return;e.x-=e.speed*dt;if(e.air>0){e.air=Math.max(0,e.air-dt);e.x+=(e.launchVx||0)*dt;e.launchVx=Math.max(0,(e.launchVx||0)-120*dt)}if(e.x<player.x+38&&e.x>player.x-28&&e.lane===player.lane){e.attack-=dt;if(e.attack<=0){if(player.invuln<=0){player.hp-=10;player.invuln=.7;burst(player.x,lanes[player.lane]-25,'#ff4b61',7)}e.attack=1.1}}});
  enemies=enemies.filter(e=>!e.dead&&e.x>-50);
@@ -163,7 +163,7 @@ function draw(){
  announcements.forEach(a=>{ctx.globalAlpha=Math.min(1,a.life/a.max);ctx.fillStyle=a.color;ctx.font='bold 18px monospace';ctx.textAlign='center';ctx.fillText(a.text,a.x,a.y)});ctx.globalAlpha=1;ctx.textAlign='left';
  if(paused||ended){ctx.fillStyle='#02060bcc';ctx.fillRect(0,0,W,H);ctx.fillStyle=ended?'#ff4b61':'#42e8ff';ctx.textAlign='center';ctx.font='bold 42px monospace';ctx.fillText(ended?'SYSTEM FAILURE':'PAUSED',W/2,H/2);ctx.font='18px monospace';ctx.fillStyle='#e9f4ff';ctx.fillText(ended?'Press R to reboot':'Press P to resume',W/2,H/2+42);ctx.textAlign='left'}
 }
-const inputStatus=document.getElementById('inputStatus'),padPrevious=new Map();
+const inputStatus=document.getElementById('inputStatus'),padPrevious=new Map(),gamepadKeys=new Set();
 function pressKey(k){if(keys.has(k))return;keys.add(k);if(k==='j')lightAttack();if(k==='k')heavyAttack();if(k==='e')atomic();if(k==='f')finisher();if(k==='p'&&!ended)paused=!paused;if(k==='r')reset()}
 function loop(t){let dt=Math.min(.033,(t-last)/1000||0);last=t;pollController();update(dt);draw();requestAnimationFrame(loop)}
 window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowleft','arrowright','arrowup','arrowdown',' '].includes(k))e.preventDefault();pressKey(k)});
@@ -176,14 +176,14 @@ document.querySelectorAll('[data-key]').forEach(btn=>{
 });
 function pollController(){
  const pads=Array.from(navigator.getGamepads?navigator.getGamepads():[]),pad=pads.find(Boolean);
- if(!pad){inputStatus.textContent='Mouse/touch controls ready · Connect a controller and press any button';['a','d','w','s'].forEach(k=>{if(!mouseHeld.has(k))keys.delete(k)});return}
+ if(!pad){inputStatus.textContent='Mouse/touch controls ready · Connect a controller and press any button';gamepadKeys.clear();return}
  inputStatus.textContent='Controller connected: '+(pad.id||'Gamepad')+' · Left stick/D-pad move · A light · X heavy · Y Atomic · B finisher';
  const axisX=Math.abs(pad.axes[0]||0)>.28?(pad.axes[0]<0?'a':'d'):null;
  const axisY=Math.abs(pad.axes[1]||0)>.32?(pad.axes[1]<0?'w':'s'):null;
  const mapping={a:pad.buttons[0]?.pressed,k:pad.buttons[2]?.pressed,e:pad.buttons[3]?.pressed,f:pad.buttons[1]?.pressed,p:pad.buttons[9]?.pressed};
  const held=new Set([axisX,axisY].filter(Boolean));
  if(pad.buttons[14]?.pressed)held.add('a');if(pad.buttons[15]?.pressed)held.add('d');if(pad.buttons[12]?.pressed)held.add('w');if(pad.buttons[13]?.pressed)held.add('s');
- ['a','d','w','s'].forEach(k=>{if(held.has(k))keys.add(k);else if(!mouseHeld.has(k))keys.delete(k)});
+ gamepadKeys.clear();held.forEach(k=>gamepadKeys.add(k));
  Object.entries(mapping).forEach(([k,on])=>{const was=padPrevious.get(k)||false;if(on&&!was)pressKey(k);padPrevious.set(k,!!on)});
 }
 const mouseHeld=new Set();
