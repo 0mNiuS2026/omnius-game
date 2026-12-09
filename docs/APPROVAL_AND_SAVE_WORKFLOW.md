@@ -28,12 +28,17 @@
 
 ## Backup and continuity policy
 - GitHub main is the canonical project record. Make small, descriptive commits after approved changes.
-- Keep the repository private unless the user explicitly chooses otherwise. Do not require Google Drive.
+- The repository is currently public at the user's explicit request to support Claude access. Keep it public unless the user explicitly requests a visibility change. Anyone can view/download source. Never commit secrets, API keys, personal data, or private material. Do not require Google Drive.
 - Never overwrite or delete a known-good playable version without preserving a recoverable Git commit or tagged release.
 - Before risky structural changes, create a named checkpoint branch or tag and verify the current main commit.
 - Keep generated explorations marked as proposals until approved. Preserve source references and document asset provenance/licensing.
 - ChatGPT memory and chat history are not the project backup. Important decisions, files, and next steps must be committed to GitHub.
 - At the end of a session, produce a concise checkpoint in docs/SESSION_LOG.md and commit it.
+
+## Connected AI workflow
+- Prefer connected GitHub retrieval over asking the user to copy/paste repository files.
+- Claude should use its GitHub integration/Project Knowledge to read current files. Public visibility alone does not guarantee automatic context refresh into every chat.
+- Verify saved changes from GitHub itself.
 
 ## Standard user-facing confirmation
 After saving, state: (a) approved change, (b) exact files updated, (c) GitHub commit, (d) verification performed, (e) anything still outstanding. Never say “backed up” unless a repository commit or other durable copy was actually created and verified.
