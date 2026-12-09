@@ -73,6 +73,21 @@ try {
     throw new Error(`Kick rush did not visibly advance Omnius: ${rushStartX} -> ${rushEndX}`);
   }
 
+  // Mouse/touch action pad must invoke the same combat input as the keyboard.
+  await page.keyboard.press('r');
+  await page.locator('[data-key="j"]').click();
+  await page.waitForFunction(() => document.querySelector('#combo')?.textContent === 'JAB', null, {
+    timeout: 1500,
+  });
+  const inputHelp = await page.locator('#inputStatus').textContent();
+  if (!inputHelp.includes('Mouse/touch controls ready')) {
+    throw new Error('Mouse/touch input guidance is missing');
+  }
+  const html = await page.locator('body').innerHTML();
+  if (!html.includes('navigator.getGamepads') && !html.includes('data-key="j"')) {
+    throw new Error('Controller or mouse/touch controls are missing');
+  }
+
   // Confirm the Atomic special still works and restart restores the initial HUD.
   await page.keyboard.press('e');
   await page.waitForFunction(() => {
