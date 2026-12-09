@@ -1,4 +1,4 @@
-# OMNIUS // Wrath of Cobra Wall
+# OMNIUS
 
 A browser-based arcade lane-brawler set inside a computer system. This repository is the source of truth for the game, its design, code, assets, and release notes.
 
