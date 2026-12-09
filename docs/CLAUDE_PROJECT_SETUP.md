@@ -1,24 +1,36 @@
-# One-time Claude Project Setup (Free plan friendly)
+# Claude + GitHub Project Setup (Free-tool workflow)
 
-Making this repository public lets Claude read it, but does not automatically inject it into every new Claude chat. This document explains a one-time setup to reduce repeated manual handoff.
+The OMNIUS repository is public at the user's request so Claude can access the source. Anyone can view/download public files; never commit secrets, API keys, private information, or personal data.
 
-## Recommended: create a Claude Project once
-1. In Claude, create a Project named **OMNIUS Game** (if Projects are available in your account).
-2. In the Project's **Instructions** field, paste the text below.
-3. Save the Project and start future OMNIUS chats inside this Project. Do not reattach the handoff file each time; the instructions tell Claude to fetch the latest public project files at the start of a chat. Claude must have web/GitHub access in the chat for live retrieval.
+Repository: https://github.com/0mNiuS2026/omnius-game
 
-### Project instructions to paste
+## One-time setup in Claude
+1. Open or create the Claude Project named **OMNIUS Game**.
+2. Connect/add the GitHub repository `0mNiuS2026/omnius-game` using Claude's GitHub integration, if available in the user's account.
+3. Add the persistent Project instructions below.
+4. If Project Knowledge offers repository sync, sync the selected repository/files before a work session. Prefer the GitHub integration over uploading individual files.
+5. Start future OMNIUS conversations inside this Project.
 
-You are helping develop the OMNIUS arcade brawler. The public GitHub repository is the canonical source of truth: https://github.com/0mNiuS2026/omnius-game
+## Persistent Project instructions
+You are helping develop OMNIUS // Wrath of Cobra Wall. The canonical source of truth is:
+https://github.com/0mNiuS2026/omnius-game
 
-At the beginning of every new conversation in this Project, retrieve and read the latest versions of these public files before answering project-specific questions or making changes:
-- https://raw.githubusercontent.com/0mNiuS2026/omnius-game/main/CLAUDE.md
-- https://raw.githubusercontent.com/0mNiuS2026/omnius-game/main/docs/AI_HANDOFF_2026-12-08.md
-- https://raw.githubusercontent.com/0mNiuS2026/omnius-game/main/design/OMNIUS_Master_Design_Bible.md
-- https://raw.githubusercontent.com/0mNiuS2026/omnius-game/main/docs/APPROVAL_AND_SAVE_WORKFLOW.md
-- https://raw.githubusercontent.com/0mNiuS2026/omnius-game/main/docs/SESSION_LOG.md
+Use the connected GitHub integration to retrieve current files from the default branch before answering project-specific questions or making changes. Do not ask the user to paste or upload files that you can fetch through the integration.
 
-If you cannot retrieve a file, say so; do not guess or claim you read it. Follow the approval-first workflow: propose, get explicit user approval, then update the relevant repository files and verify the commit. The latest approved Omnius exploration is an antenna-free muscular mechanical hero with a Vision-inspired pearl-white/silver/cool-grey/luminous-blue palette; exact colors and final model are not yet approved.
+At session start, read:
+- `CLAUDE.md`
+- `docs/AI_HANDOFF_2026-12-08.md`
+- `design/OMNIUS_Master_Design_Bible.md`
+- `design/character/README.md`
+- `docs/architecture-and-roadmap.md`
+- `docs/APPROVAL_AND_SAVE_WORKFLOW.md`
+- `docs/SESSION_LOG.md`
 
-## Important limitation
-This reduces repeated manual attaching, but Claude's normal web chat may not automatically fetch GitHub files unless its web search/browsing or GitHub connector is available in that chat. Project instructions are persistent guidance, not a guaranteed live sync. For truly automatic coding workflows, use Claude Code with the repository cloned/connected; Claude Code is separate from the standard Claude Free chat experience and availability may depend on plan.
+Follow the approval-first workflow. After approval, update relevant files, commit, fetch the changed files back, and report the commit and verification. Do not claim a change is saved or tested unless GitHub or a test runner confirms it.
+
+Current approved character direction: muscular A+B mechanical-superhero construction, no antenna, exploring pearl-white/silver/cool-grey/luminous-blue palette; classic navy/gold/crimson/cyan remains an alternate. Final palette and production art remain open.
+
+## Important sync limitation
+GitHub connection lets Claude retrieve the repo, but public visibility alone does not guarantee that every new Claude chat automatically reloads the latest commit. Use the Project's GitHub connection/sync to refresh when available. If the connector is unavailable in a chat, say so plainly and provide the exact file/link needed rather than pretending the repo was read.
+
+This workflow minimizes manual handoff while keeping GitHub as the source of truth.
