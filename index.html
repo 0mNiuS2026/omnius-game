@@ -10,18 +10,21 @@
 main{width:min(100%,1000px)}header{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:12px}h1{font-size:clamp(1.2rem,3vw,2rem);letter-spacing:.12em;margin:0;color:var(--cyan)}header p{margin:5px 0 0;color:#a9c1d8;font-size:.9rem}
 .hud{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.stat{background:#111c2c;border:1px solid #29415a;padding:8px 12px;border-radius:6px;font-weight:700}.stat span{color:var(--gold)}
 canvas{width:100%;height:auto;display:block;border:2px solid #2d526a;border-radius:8px;background:#08111e;box-shadow:0 18px 60px #0008;image-rendering:pixelated}
-.controls{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#a9c1d8;font-size:.85rem;margin-top:10px}.controls b{color:var(--text)}button{background:#16364b;color:var(--cyan);border:1px solid #39728c;border-radius:6px;padding:8px 14px;font-weight:700;cursor:pointer}button:hover{background:#20506a}
+.controls{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#a9c1d8;font-size:.85rem;margin-top:10px}.controls b{color:var(--text)}button{background:#16364b;color:var(--cyan);border:1px solid #39728c;border-radius:6px;padding:8px 14px;font-weight:700;cursor:pointer}button:hover{background:#20506a}.input-panel{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;padding:12px;background:#0d1928;border:1px solid #29415a;border-radius:10px}.pad{display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,48px);gap:5px}.pad button{padding:4px;font-size:1.1rem;touch-action:none;user-select:none}.pad button:nth-child(1){grid-column:1;grid-row:2}.pad button:nth-child(2){grid-column:2;grid-row:1}.pad button:nth-child(3){grid-column:2;grid-row:2}.pad button:nth-child(4){grid-column:3;grid-row:2}.action-pad{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.action-pad button{min-width:76px;min-height:52px;touch-action:none;user-select:none}.action-pad small{opacity:.7}.input-panel button:active,.input-panel button.pressed{background:#28708b;transform:translateY(1px);box-shadow:0 0 0 2px #42e8ff66}.input-status{font-size:.78rem;color:#91b1c8;margin-top:7px}@media(max-width:560px){.input-panel{align-items:stretch;flex-direction:column}.pad{align-self:center}.action-pad{justify-content:center}.action-pad button{flex:1;min-width:calc(50% - 8px)}}
 </style>
 </head>
 <body>
 <main>
-<header><div><h1>OMNIUS // WRATH OF COBRA WALL</h1><p>Prototype 02 — Combo combat foundation</p></div><button id="restart">Restart run [R]</button></header>
+<header><div><h1>OMNIUS // WRATH OF COBRA WALL</h1><p>Prototype 03 — Animated combat · Controller + Mouse/Touch</p></div><button id="restart">Restart run [R]</button></header>
 <div class="hud"><div class="stat">HP <span id="hp">100</span></div><div class="stat">SCORE <span id="score">0</span></div><div class="stat">SYSTEM <span id="stage">01 / COBRA WALL</span></div><div class="stat">ATOMIC <span id="atomic">READY</span></div><div class="stat">COMBO <span id="combo">—</span></div></div>
 <canvas id="game" width="960" height="540" aria-label="OMNIUS game canvas"></canvas>
-<div class="controls">
-<span><b>Move</b> A/D or ←/→ · <b>Lane</b> W/S or ↑/↓</span>
-<span><b>Light</b> J · <b>Heavy</b> K · <b>Launcher</b> J→K→J · <b>Kick rush</b> K→J→K · <b>Atomic</b> E · <b>Finisher</b> F · <b>Pause</b> P</span>
+<div class="controls"><span><b>Keyboard</b> A/D or ←/→ move · W/S or ↑/↓ lane · J light · K heavy · E Atomic · F finisher · P pause</span><span><b>Controller</b> Left stick / D-pad move · A light · X heavy · Y Atomic · B finisher · Start pause</span></div>
+<div class="input-panel" aria-label="Mouse and touch game controls">
+ <div class="pad"><button data-key="a" aria-label="Move left">◀</button><button data-key="w" aria-label="Move up a lane">▲</button><button data-key="s" aria-label="Move down a lane">▼</button><button data-key="d" aria-label="Move right">▶</button></div>
+ <div class="action-pad"><button data-key="j">LIGHT<br><small>J</small></button><button data-key="k">HEAVY<br><small>K</small></button><button data-key="e">ATOMIC<br><small>E</small></button><button data-key="f">FINISH<br><small>F</small></button></div>
 </div>
+<div class="input-status" id="inputStatus" role="status">Mouse/touch controls ready · Connect a controller and press any button</div>
+<div class="controls"><span><b>Combo moves</b> J→K→J launcher · K→J→K kick rush</span><span>Click or tap the controls · Controller works when focused on this game page</span></div>
 </main>
 <script>
 (()=> {
@@ -160,9 +163,34 @@ function draw(){
  announcements.forEach(a=>{ctx.globalAlpha=Math.min(1,a.life/a.max);ctx.fillStyle=a.color;ctx.font='bold 18px monospace';ctx.textAlign='center';ctx.fillText(a.text,a.x,a.y)});ctx.globalAlpha=1;ctx.textAlign='left';
  if(paused||ended){ctx.fillStyle='#02060bcc';ctx.fillRect(0,0,W,H);ctx.fillStyle=ended?'#ff4b61':'#42e8ff';ctx.textAlign='center';ctx.font='bold 42px monospace';ctx.fillText(ended?'SYSTEM FAILURE':'PAUSED',W/2,H/2);ctx.font='18px monospace';ctx.fillStyle='#e9f4ff';ctx.fillText(ended?'Press R to reboot':'Press P to resume',W/2,H/2+42);ctx.textAlign='left'}
 }
-function loop(t){let dt=Math.min(.033,(t-last)/1000||0);last=t;update(dt);draw();requestAnimationFrame(loop)}
-window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowleft','arrowright','arrowup','arrowdown',' '].includes(k))e.preventDefault();if(keys.has(k))return;keys.add(k);if(k==='j')lightAttack();if(k==='k')heavyAttack();if(k==='e')atomic();if(k==='f')finisher();if(k==='p'&&!ended)paused=!paused;if(k==='r')reset()});
-window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));document.getElementById('restart').addEventListener('click',reset);
+const inputStatus=document.getElementById('inputStatus'),padPrevious=new Map();
+function pressKey(k){if(keys.has(k))return;keys.add(k);if(k==='j')lightAttack();if(k==='k')heavyAttack();if(k==='e')atomic();if(k==='f')finisher();if(k==='p'&&!ended)paused=!paused;if(k==='r')reset()}
+function loop(t){let dt=Math.min(.033,(t-last)/1000||0);last=t;pollController();update(dt);draw();requestAnimationFrame(loop)}
+window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowleft','arrowright','arrowup','arrowdown',' '].includes(k))e.preventDefault();pressKey(k)});
+window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+document.querySelectorAll('[data-key]').forEach(btn=>{
+ const k=btn.dataset.key;
+ const down=e=>{e.preventDefault();btn.classList.add('pressed');pressKey(k)};
+ const up=e=>{e.preventDefault();btn.classList.remove('pressed');keys.delete(k)};
+ btn.addEventListener('pointerdown',down);btn.addEventListener('pointerup',up);btn.addEventListener('pointercancel',up);btn.addEventListener('lostpointercapture',up);
+});
+function pollController(){
+ const pads=Array.from(navigator.getGamepads?navigator.getGamepads():[]),pad=pads.find(Boolean);
+ if(!pad){inputStatus.textContent='Mouse/touch controls ready · Connect a controller and press any button';['a','d','w','s'].forEach(k=>{if(!mouseHeld.has(k))keys.delete(k)});return}
+ inputStatus.textContent='Controller connected: '+(pad.id||'Gamepad')+' · Left stick/D-pad move · A light · X heavy · Y Atomic · B finisher';
+ const axisX=Math.abs(pad.axes[0]||0)>.28?(pad.axes[0]<0?'a':'d'):null;
+ const axisY=Math.abs(pad.axes[1]||0)>.32?(pad.axes[1]<0?'w':'s'):null;
+ const mapping={a:pad.buttons[0]?.pressed,k:pad.buttons[2]?.pressed,e:pad.buttons[3]?.pressed,f:pad.buttons[1]?.pressed,p:pad.buttons[9]?.pressed};
+ const held=new Set([axisX,axisY].filter(Boolean));
+ if(pad.buttons[14]?.pressed)held.add('a');if(pad.buttons[15]?.pressed)held.add('d');if(pad.buttons[12]?.pressed)held.add('w');if(pad.buttons[13]?.pressed)held.add('s');
+ ['a','d','w','s'].forEach(k=>{if(held.has(k))keys.add(k);else if(!mouseHeld.has(k))keys.delete(k)});
+ Object.entries(mapping).forEach(([k,on])=>{const was=padPrevious.get(k)||false;if(on&&!was)pressKey(k);padPrevious.set(k,!!on)});
+}
+const mouseHeld=new Set();
+document.querySelectorAll('[data-key]').forEach(btn=>{const k=btn.dataset.key;btn.addEventListener('pointerdown',()=>mouseHeld.add(k));const release=()=>mouseHeld.delete(k);btn.addEventListener('pointerup',release);btn.addEventListener('pointercancel',release);});
+window.addEventListener('gamepadconnected',e=>{inputStatus.textContent='Controller connected: '+e.gamepad.id});
+window.addEventListener('gamepaddisconnected',()=>{padPrevious.clear();inputStatus.textContent='Controller disconnected · Mouse/touch controls still ready'});
+document.getElementById('restart').addEventListener('click',reset);
 reset();requestAnimationFrame(loop);
 })();
 </script>
