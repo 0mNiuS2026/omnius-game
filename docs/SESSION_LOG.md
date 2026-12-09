@@ -61,3 +61,21 @@ The updated master bible and newly created workflow file were committed through 
 
 ### Next project milestone
 Resume the Omnius character comparison sheet once image generation is available and reference art is re-supplied. No final palette or production sprite sheet has been approved.
+
+
+### Changes completed in this cleanup
+- Updated AI handoff, approval workflow, project steward skill, Claude setup guide, and `CLAUDE.md` to reflect public repo visibility and direct GitHub retrieval.
+- Added `.github/workflows/browser-smoke.yml`, `tests/smoke.mjs`, and `.gitignore` entries for temporary test files.
+- Removed `docs/CLAUDE_CONNECTION_TEST.md` and closed issue #1.
+- GitHub Actions browser smoke test was triggered by pushes; the run was still in progress at this log update. Do not count it as passed until the run reports success.
+- The assistant's local container did not have a checked-out repository, so the browser test was not run locally.
+
+### Relevant commits
+- Handoff: `6a9bb737`
+- Approval workflow: `1c10d178`
+- Project steward skill: `a511bfc6`
+- Claude setup: `27318ba1`
+- Claude instructions: `af8c504f`
+- Session checkpoint: `ae0de8c3`
+- Browser test and workflow: `b5d098dd`, `bf3990cd`, then smoke-test fix `e730f5db`
+- Temporary test removal: `9738f6ef`
