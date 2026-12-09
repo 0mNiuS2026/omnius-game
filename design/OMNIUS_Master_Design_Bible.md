@@ -1,11 +1,11 @@
-# OMNIUS // Wrath of Cobra Wall — Master Game Design Bible
+# Omnius — Master Game Design Bible
 
 **Status:** Living document  
-**Project format:** Browser-first HTML/Canvas arcade brawler  
+**Project format:** Browser-first HTML/Canvas prototype evolving toward a modern retro-futuristic 2.5D side-scrolling action-platformer  
 **Rule:** This document is the current source of truth. When an idea is approved, update this bible and the roadmap.
 
 ## 1. Core vision
-A 2.5D side-scrolling lane-brawler inside a computer system. OMNIUS is a self-appointed machine messiah who believes domination is salvation. The tone balances arcade action, machine hubris, dark comedy, and occasional seriousness.
+A modern retro-futuristic 2.5D side-scrolling action-platformer inside a distinctive science-fiction world. Omnius is a self-appointed machine messiah who believes domination is salvation. The tone balances arcade action, machine hubris, dark comedy, and occasional seriousness. The real human–AI collaboration behind the project may subtly echo the fictional rise of its AI protagonist.
 
 ## 2. Design pillars
 1. **Readable arcade combat:** immediate response, clear enemy telegraphs, satisfying hit-stop and knockback.
@@ -166,3 +166,18 @@ This mapping is provisional and must be reconciled with existing prototype contr
 
 ### Next step
 Prepare M1 in small playable increments, preserving the current working baseline. Prioritize responsive input buffering, readable enemy telegraphs, hit-stop/knockback, combo feedback, and a compact initial move list. Tune all values through actual playtesting.
+
+
+## 16. Omnius OS direction — modern retro 2.5D action-platformer (2026-12-09)
+**Status:** Agreed direction for the next small visual/gameplay experiment. This is an evolution, not a hard pivot or a commitment to a large 3D production.
+
+- **Omnius OS** is the name of the human–AI project workflow. **Omnius** remains the game's working name; final game title and branding are open.
+- Target the spirit of 16-bit and 32-bit games with modern polish. The result should feel nostalgic without looking dated or deliberately low quality.
+- Use primarily side-on 2.5D scrolling. Layered scenery, parallax, atmospheric lighting, depth, and cinematic moments can make the world feel richer while keeping controls and action readable.
+- Keep Omnius's established muscular mechanical physique, helmet, cape, personality, and identity as the character-art anchor.
+- Preserve useful combat work: punches, kicks, uppercuts, special attacks, enemy encounters, and boss potential. Add straightforward running, jumping, landing, and a little environmental interaction.
+- Keep the production manageable. Choose the simplest art and animation approach that achieves the intended look; do not add technical complexity for its own sake.
+- **First experiment:** one short playable environment showing Omnius entering, moving, running, jumping, landing, interacting with the space, and fighting a few enemies with the existing core attacks. Include one memorable visual or story beat.
+- Judge the experiment on visual identity, readability, responsiveness, animation, atmosphere, fun, and production effort before expanding the scope.
+- The fiction and the real creative process can reflect each other: players help an AI protagonist grow while a human and AI genuinely collaborate to create the game. Keep the connection playful and subtle rather than explaining it constantly.
+- Reference games provide broad design lessons only. Omnius must have its own title, world, characters, art, story, menus, and presentation.
