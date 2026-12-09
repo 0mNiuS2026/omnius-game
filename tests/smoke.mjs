@@ -58,7 +58,13 @@ try {
     timeout: 1500,
   });
 
-  // Jump must produce a true airborne state and then return to grounded idle.\n  await page.keyboard.press('r');\n  await page.keyboard.press('Space');\n  await page.waitForFunction(() => document.querySelector('#game')?.dataset.airborne === 'true', null, { timeout: 1500 });\n  await page.waitForFunction(() => document.querySelector('#game')?.dataset.airborne === 'false', null, { timeout: 2000 });\n\n  // The kick-rush combo must visibly travel across the stage, not only announce its name.
+  // Jump must produce a true airborne state and then return to grounded idle.
+  await page.keyboard.press('r');
+  await page.keyboard.press('Space');
+  await page.waitForFunction(() => document.querySelector('#game')?.dataset.airborne === 'true', null, { timeout: 1500 });
+  await page.waitForFunction(() => document.querySelector('#game')?.dataset.airborne === 'false', null, { timeout: 2000 });
+
+  // The kick-rush combo must visibly travel across the stage, not only announce its name.
   await page.keyboard.press('r');
   await page.keyboard.press('k');
   await page.keyboard.press('j');
