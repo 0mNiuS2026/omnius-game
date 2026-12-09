@@ -1,87 +1,73 @@
-# Omnius Project Guide
+# Omnius OS — Project Guide
 
-This guide explains how we work on Omnius. Use it whenever you help plan, design, build, test, or organize the game.
+Omnius OS is the simple working system behind the Omnius game: one shared guide, four working routines, and the project's files in the right places.
 
 ## Keep it simple
 
 - Use clear, everyday English.
-- Explain technical terms when they matter.
-- Do the work you can do safely. Ask when a decision or action needs the user's choice.
-- Be honest about what was done and what was actually checked.
+- Do the work that can be done safely; ask when a decision needs the user's choice.
+- Be honest about what was changed and what was actually checked.
+- Do not create extra tools, bots, schedules, or duplicated documents unless they solve a real problem.
 
-## The main project skills
+## The four working routines
 
-Use these simple names. The user can ask for them naturally; they do not need to remember exact commands.
+- **Plan & Design** — shape the character, animation, story, levels, enemies, and visual direction.
+- **Build & Fix** — make focused game changes, fix problems, and prepare new versions.
+- **Test the Game** — check controls, movement, combat, readability, performance, and fun.
+- **Project Sync** — check what really changed, update the right records, read them back, and report the result.
 
-- **Project Sync** — save successful work and update the project records in the right places.
-- **Character Design** — keep Omnius's look consistent with the approved references.
-- **Animation** — prepare and check character movements and attacks.
-- **Gameplay Check** — check whether controls, movement, and combat feel good.
-- **Bug Fixes** — find problems, fix them, and check the fixes.
-- **Build the World** — plan stages, enemies, bosses, and how the game progresses.
-- **Organize Files** — keep code, art, sound, and notes easy to find.
-- **Make a New Version** — prepare a playable build and explain what changed.
-
-These are shared work routines. A written guide or skill file does not mean a task has already been carried out.
+These are shared working routines, not a claim that separate native ChatGPT skills or a background bot have been installed. The user can ask for them in ordinary language.
 
 ## Rules for every task
 
-1. **Understand the goal.** Check the latest project notes and ask one clear question if an important detail is missing.
-2. **Protect the working game.** Keep the main version playable. Use a separate branch for risky or experimental changes.
-3. **Keep approved decisions.** Do not quietly change the agreed character design, gameplay, story, or project name.
-4. **Make focused changes.** Avoid unrelated rewrites.
-5. **Check the result.** Run the checks that are available and explain what still needs a person to test.
-6. **Keep the records current.** Add meaningful progress and decisions to the project notes and session log.
-7. **Ask before risky actions.** Never merge a pull request, delete files, overwrite existing work, or change sharing access without the user's clear approval.
-8. **Keep sources honest.** Do not say something is saved, synced, tested, or finished until that has been confirmed.
+1. Understand the goal and check the latest relevant project notes.
+2. Protect the playable baseline. Keep `main` stable and use a separate branch for experiments.
+3. Preserve approved decisions unless the user changes them.
+4. Make focused changes; do not rewrite unrelated parts.
+5. Run available checks and say exactly what they prove.
+6. Record meaningful decisions and milestones in the session log.
+7. Never merge a pull request, delete files, overwrite existing work, or change sharing access without the user's clear approval.
+8. Do not call work saved, verified, tested, or playable until that status is confirmed.
 
-## How to report progress
+## Where things belong
 
-For each important task, say:
-
-- **Changed:** what was made or updated.
-- **Saved:** where the work was saved.
-- **Checked:** what was read back or tested.
-- **Still needed:** what has not been checked or needs the user's help.
-
-Use these words carefully:
-
-- **Made** means the work was created.
-- **Saved** means it was written to a location.
-- **Verified** means it was read back or checked there.
-- **Tested** means a real test was run; say which one.
-- **Playable** means the game was actually launched and tried, not just that the code looks ready.
-
-## Where project information belongs
-
-- **GitHub** holds the game code, version history, issues, and proposed code changes.
-- **Dropbox** holds project documents, approved references, working files, and handoff notes.
-- **Project notes and the session log** record important decisions, progress, open questions, and next steps.
-
-When the same important information belongs in more than one place, update each place and check it. If one source cannot be updated, say so plainly.
+- **GitHub:** game code, version history, proposed changes, tests, and session log.
+- **Dropbox:** project guide, design documents, approved references, working files, and handoffs.
+- Keep one main home for each document. Sync only important shared decisions; do not copy everything everywhere.
 
 ## Project Sync
 
-When the user says **"Run Project Sync"** or asks to sync the project:
+When the user says **"Run Omnius OS"**, **"Sync Omnius"**, or **"Project Sync"**:
 
-1. Find the work that has actually changed.
-2. Check whether it works and what evidence is available.
-3. Update the correct GitHub files and project notes.
-4. Update the matching Dropbox documents or folders when appropriate.
-5. Read back each updated source.
-6. Report what synced, what was checked, and anything that failed or still needs approval.
+1. Review the latest work and identify what actually changed.
+2. Check available test results and separate automated checks from hands-on gameplay testing.
+3. Update only the relevant GitHub and Dropbox sources.
+4. Read back each changed source to confirm it was saved.
+5. Report **Changed**, **Saved**, **Checked**, and **Still needed**.
+6. Leave pull requests unmerged unless the user explicitly approves a merge.
 
-Do not copy every file everywhere. Put each item in the place where it belongs. Do not merge a pull request as part of syncing unless the user clearly approves that merge.
+## Current game direction
 
-## Important current direction
+- The game is called **Omnius** as a working name; final game title and branding remain open.
+- **Omnius OS** is the name of the human–AI project workflow, not the game's title.
+- The game is evolving toward a **modern retro-futuristic 2.5D side-scrolling action-platformer**.
+- Aim for the spirit of 16-bit and 32-bit games with modern polish: expressive characters, smooth and weighty animation, layered environments, atmospheric lighting, cinematic moments, and readable arcade action.
+- Keep the scope manageable. Do not turn this into a huge 3D production or make a hard pivot just for technology's sake.
+- Preserve the existing arcade combat vocabulary and useful prototype work: punches, kicks, uppercuts, special attacks, enemy encounters, and boss potential.
+- The first experiment should be one short playable environment where Omnius can run, jump, land, fight a few enemies, and interact with the space.
+- The original Omnius character references remain the anchor for his physique, helmet, cape, personality, and identity.
+- The fiction and the real creative process can reflect each other: the audience helps an AI protagonist grow while a human and AI genuinely collaborate to make the game. Keep this idea playful and subtle rather than explaining the joke constantly.
+- Reference games are sources of broad design lessons only. Omnius must have its own title, world, characters, art, story, menus, and presentation.
 
-- The game is called **Omnius** for now. Do not reuse an old working title as the game's final name.
-- The game should have its own look, story, characters, menus, and identity.
-- Use the approved Omnius character references as the guide for future art.
-- Aim for classic arcade simplicity with modern, satisfying combat.
-- Keep the game fun, readable, and responsive. Do not add features just to make a checklist longer.
-- Treat reference games as inspiration for broad design ideas, not as material to copy.
+## How to report progress
+
+- **Changed:** what was made or updated.
+- **Saved:** where it was written.
+- **Checked:** what was read back or tested, and how.
+- **Still needed:** what remains untested or needs the user's decision.
+
+Made means created. Saved means written. Verified means read back. Tested means a real test was run. Playable means someone actually launched and played it.
 
 ## If something is unclear
 
-Do not guess about important project decisions. Explain what is unclear in plain English and ask the one question that will unblock the work.
+Do not guess about important decisions. Ask one clear question that will unblock the work.
