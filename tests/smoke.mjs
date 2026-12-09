@@ -54,11 +54,11 @@ try {
   await page.waitForFunction(() => document.querySelector('#combo')?.textContent === 'UPPERCUT LAUNCHER', null, {
     timeout: 3000,
   });
-  await page.waitForFunction(() => document.querySelector('#game')?.dataset.pose === 'uppercut-air', null, {
+  await page.waitForFunction(() => document.querySelector('#game')?.dataset.pose === 'uppercut-launch', null, {
     timeout: 1500,
   });
 
-  // The kick-rush combo must visibly travel across the stage, not only announce its name.
+  // Jump must produce a true airborne state and then return to grounded idle.\n  await page.keyboard.press('r');\n  await page.keyboard.press('Space');\n  await page.waitForFunction(() => document.querySelector('#game')?.dataset.airborne === 'true', null, { timeout: 1500 });\n  await page.waitForFunction(() => document.querySelector('#game')?.dataset.airborne === 'false', null, { timeout: 2000 });\n\n  // The kick-rush combo must visibly travel across the stage, not only announce its name.
   await page.keyboard.press('r');
   await page.keyboard.press('k');
   await page.keyboard.press('j');
@@ -104,7 +104,7 @@ try {
     throw new Error(`Browser runtime errors: ${pageErrors.join(' | ')}`);
   }
 
-  console.log('OMNIUS browser smoke test passed: page, canvas, HUD, animated uppercut, traveling kick rush, Atomic input, and restart.');
+  console.log('OMNIUS browser smoke test passed: page, canvas, HUD, armored character runtime, jump/landing, uppercut launcher, traveling kick rush, Atomic input, and restart.');
 } finally {
   await browser.close();
 }
