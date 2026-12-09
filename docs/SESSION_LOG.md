@@ -203,3 +203,10 @@ The M1 animation pass still read as lines and circles for the limbs, with insuff
 
 ### Next review standard
 Judge the character without HUD labels: Omnius should read as a solid armored robot while idle, walking, jumping, punching, kicking, and launching an enemy. If the silhouettes still do not read, revise the art and pose timing before adding more features.
+
+
+## M2 test-harness correction — 2026-12-09
+
+- Corrected a malformed newline escape in `tests/smoke.mjs` that had placed the jump assertions inside a single-line comment.
+- The smoke test now executes the Space-key jump, waits for the airborne state, and then waits for the grounded state.
+- This is a test-harness correction only; it does not itself establish that jump passes. Inspect the GitHub Actions run triggered by this commit before calling M2 verified.
