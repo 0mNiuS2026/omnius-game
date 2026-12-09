@@ -149,3 +149,25 @@ Implement M1 in small playable increments, beginning with responsive input buffe
 
 ### Next action
 Open a pull request, run the repository browser smoke test, inspect any failures, and only merge the tested change after review.
+
+
+## M1 animation correction checkpoint — 2026-12-09
+
+### User feedback addressed
+The previous combat pass was correctly identified as inadequate: moves were primarily communicated by labels and hit effects, while the box-like player and enemies did not visibly perform the advertised actions. This checkpoint prioritizes readable body animation over adding more attack types.
+
+### Implemented on the M1 branch
+- Replaced the box-shaped player drawing with an articulated, armored Omnius figure: helmet/visor, torso/core, shoulders, jointed arms, legs, boots, and a swinging cape.
+- Added distinct animated punch extension, heavy-kick poses, crouch/extension, and recovery.
+- Added a visible rising/jumping uppercut pose and stronger airborne enemy reaction.
+- Added a traveling triple-kick rush that moves Omnius forward while cycling the kicking pose.
+- Replaced the block enemy drawing with a more articulated humanoid silhouette.
+- Added canvas pose/position markers for automated verification; these are diagnostic attributes, not player-facing HUD.
+
+### Verification
+- Updated browser smoke test to require the uppercut animation state and verify that Omnius visibly travels during the kick rush.
+- GitHub Actions result is pending; do not call this verified until the run completes successfully and is inspected.
+- This remains a prototype animation pass using procedural Canvas drawing, not final production sprites or hand-authored frame animation.
+
+### Next review standard
+A viewer should be able to distinguish punches, kicks, the airborne launcher, and the forward-moving kick rush by watching the characters alone, without relying on combo text. If those actions still do not read clearly in browser playback, revise the animation before expanding the combat feature set.
