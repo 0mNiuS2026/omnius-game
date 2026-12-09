@@ -13,7 +13,7 @@ try {
   });
 
   if (!response || !response.ok()) {
-    throw new Error(`Game page failed to load: HTTP ${response?.status() ?? 'no response'}`);
+    throw new Error(`Game page failed to load: HTTP ${response?.status ?? 'no response'}`);
   }
 
   const title = await page.title();
@@ -38,14 +38,30 @@ try {
     throw new Error('Initial player health HUD should display 100.');
   }
 
-  // Confirm that the keyboard special action reaches the game and updates its HUD.
+  // Verify the three-hit light combo and its finishing move.
+  await page.keyboard.press('j');
+  await page.keyboard.press('j');
+  await page.keyboard.press('j');
+  await page.waitForFunction(() => document.querySelector('#combo')?.textContent === 'HOOK FINISH', null, {
+    timeout: 3000,
+  });
+
+  // Reset the input history, then verify a mixed-input launcher combo.
+  await page.keyboard.press('r');
+  await page.keyboard.press('j');
+  await page.keyboard.press('k');
+  await page.keyboard.press('j');
+  await page.waitForFunction(() => document.querySelector('#combo')?.textContent === 'UPPERCUT LAUNCHER', null, {
+    timeout: 3000,
+  });
+
+  // Confirm the Atomic special still works and restart restores the initial HUD.
   await page.keyboard.press('e');
   await page.waitForFunction(() => {
     const status = document.querySelector('#atomic')?.textContent ?? '';
     return status !== 'READY' && status.length > 0;
   }, null, { timeout: 3000 });
 
-  // Restart should restore the initial HUD state.
   await page.keyboard.press('r');
   await page.waitForFunction(() => document.querySelector('#atomic')?.textContent === 'READY', null, {
     timeout: 3000,
@@ -55,7 +71,7 @@ try {
     throw new Error(`Browser runtime errors: ${pageErrors.join(' | ')}`);
   }
 
-  console.log('OMNIUS browser smoke test passed: page, canvas, HUD, Atomic input, and restart.');
+  console.log('OMNIUS browser smoke test passed: page, canvas, HUD, light combo, launcher combo, Atomic input, and restart.');
 } finally {
   await browser.close();
 }
