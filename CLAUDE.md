@@ -1,6 +1,6 @@
 # OMNIUS Project Instructions for Claude
 
-This repository is the canonical source of truth for the OMNIUS game. Use the connected GitHub integration to fetch the current default branch at the start of a project session. Avoid asking the user to copy/paste repository files you can read directly.
+This repository is the canonical source of truth for the OMNIUS game. In sessions where a GitHub tool is connected, fetch the current default branch at the start. In chat sessions without one, Claude cannot read or write the repository: ask the user to paste or attach the files listed below, and never claim to have read a file that was not provided.
 
 Before planning or changing anything, read:
 
@@ -14,8 +14,8 @@ Before planning or changing anything, read:
 ## Current priority
 Continue the character design milestone. The current approved direction is an antenna-free, muscular mechanical-superhero Omnius, based on the classic body construction, exploring a Vision-inspired pearl-white / silver / cool-grey / luminous-blue palette. Keep Omnius' original identity and do not copy Vision or other existing characters. The exact palette and cape/core accents remain open; the new image is not yet generated or approved.
 
-## Connected GitHub workflow
-The repository is public at the user's request. Public visibility enables access but does not guarantee automatic live sync into every chat; use Claude Project's repository connection/sync where available. Never commit secrets, API keys, private data, or personal information. Do not change repository visibility without the user's explicit request.
+## GitHub access and saving
+The repository is public at the user's request. Public visibility does not give every Claude chat the ability to read it; some sessions have no GitHub tool and cannot fetch github.com pages. In that case Claude drafts complete file contents and commit messages, the user or another assistant with repo access (for example ChatGPT) commits them, and the committed text is pasted back so Claude can compare it to the approved text before reporting SAVED. Never commit secrets, API keys, private data, or personal information. Do not change repository visibility without the user's explicit request.
 
 ## Approval and saving
 Follow `docs/APPROVAL_AND_SAVE_WORKFLOW.md` and `docs/skills/omnius-approval-first-save/SKILL.md`:
