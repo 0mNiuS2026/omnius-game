@@ -121,3 +121,31 @@ The user approved moving forward with a compact, unified combat system combining
 
 ### Next action
 Implement M1 in small playable increments, beginning with responsive input buffering and the compact physical combo foundation, then layer in ranged combat, Atomic Burst, replication, and contextual finishers while preserving the existing playable baseline.
+
+
+---
+
+## M1 implementation checkpoint — physical combo foundation (2026-12-09)
+
+### Implemented on branch
+- Created branch `m1/physical-combo-foundation` from current `main` to preserve the known-good baseline.
+- Updated `index.html` with a first playable physical-combat pass:
+  - Three-hit light chain: jab, cross, hook.
+  - Three-hit heavy chain: power kick, backfist, ground breaker.
+  - Mixed combo `J → K → J`: uppercut launcher.
+  - Mixed combo `K → J → K`: triple kick rush.
+  - Visible combo HUD feedback, floating move callouts, hit sparks, hit-stop, knockback, and airborne launcher reaction.
+  - Atomic Burst remains on E; contextual weakened-enemy finisher moves to F; K is now the heavy-attack key.
+- Updated on-screen controls and prototype label.
+
+### Scope deliberately deferred
+- Ranged lasers/projectiles, replication copies, dodge, enemy telegraph redesign, audio, character-specific moves, and balance tuning.
+- Existing prototype controls were reconciled for this first pass: J light, K heavy, E Atomic, F finisher, P pause, R restart. L ranged and Shift dodge are future additions.
+
+### Verification status
+- Code committed to feature branch; readback and automated browser smoke test still pending.
+- This is a first implementation pass, not yet merged into main or labeled tested.
+- Existing main branch and its playable baseline remain unchanged.
+
+### Next action
+Open a pull request, run the repository browser smoke test, inspect any failures, and only merge the tested change after review.
