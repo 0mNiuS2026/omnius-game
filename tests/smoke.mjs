@@ -54,6 +54,24 @@ try {
   await page.waitForFunction(() => document.querySelector('#combo')?.textContent === 'UPPERCUT LAUNCHER', null, {
     timeout: 3000,
   });
+  await page.waitForFunction(() => document.querySelector('#game')?.dataset.pose === 'uppercut-air', null, {
+    timeout: 1500,
+  });
+
+  // The kick-rush combo must visibly travel across the stage, not only announce its name.
+  await page.keyboard.press('r');
+  await page.keyboard.press('k');
+  await page.keyboard.press('j');
+  await page.keyboard.press('k');
+  await page.waitForFunction(() => document.querySelector('#game')?.dataset.pose === 'kick-rush', null, {
+    timeout: 1500,
+  });
+  const rushStartX = Number(await page.locator('#game').getAttribute('data-omnius-x'));
+  await page.waitForTimeout(180);
+  const rushEndX = Number(await page.locator('#game').getAttribute('data-omnius-x'));
+  if (!(rushEndX > rushStartX + 15)) {
+    throw new Error(`Kick rush did not visibly advance Omnius: ${rushStartX} -> ${rushEndX}`);
+  }
 
   // Confirm the Atomic special still works and restart restores the initial HUD.
   await page.keyboard.press('e');
@@ -71,7 +89,7 @@ try {
     throw new Error(`Browser runtime errors: ${pageErrors.join(' | ')}`);
   }
 
-  console.log('OMNIUS browser smoke test passed: page, canvas, HUD, light combo, launcher combo, Atomic input, and restart.');
+  console.log('OMNIUS browser smoke test passed: page, canvas, HUD, animated uppercut, traveling kick rush, Atomic input, and restart.');
 } finally {
   await browser.close();
 }
