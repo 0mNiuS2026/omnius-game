@@ -16,8 +16,9 @@ try {
     throw new Error(`Game page failed to load: HTTP ${response?.status() ?? 'no response'}`);
   }
 
-  if (!page.title().includes('OMNIUS')) {
-    throw new Error(`Unexpected page title: ${page.title()}`);
+  const title = await page.title();
+  if (!title.includes('OMNIUS')) {
+    throw new Error(`Unexpected page title: ${title}`);
   }
 
   const canvas = page.locator('#game');
@@ -42,11 +43,11 @@ try {
   await page.waitForFunction(() => {
     const status = document.querySelector('#atomic')?.textContent ?? '';
     return status !== 'READY' && status.length > 0;
-  }, { timeout: 3000 });
+  }, null, { timeout: 3000 });
 
   // Restart should restore the initial HUD state.
   await page.keyboard.press('r');
-  await page.waitForFunction(() => document.querySelector('#atomic')?.textContent === 'READY', {
+  await page.waitForFunction(() => document.querySelector('#atomic')?.textContent === 'READY', null, {
     timeout: 3000,
   });
 
