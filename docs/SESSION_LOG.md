@@ -92,3 +92,32 @@ Resume the Omnius character comparison sheet once image generation is available 
 ### Open
 - Browser smoke test result: PASSED on the latest main checkpoint; do not assume future runs pass without checking their result.
 - Visor/core colors, cape color, primary vs. alternate colorway; comparison sheet not yet generated; reference art not yet in the repo.
+
+---
+
+## Combat design checkpoint — 2026-12-09
+
+### Approved direction
+The user approved moving forward with a compact, unified combat system combining physical attacks, ranged attacks, combo-triggered moves, signature powers, and contextual finishers.
+
+- Physical combat remains central: light punch chain, heavy chain with punches/kicks/slam, launcher, and satisfying physical moves such as grabs and throws.
+- Ranged combat: eye lasers as a quick lane-aware attack with a possible charged/sweeping hold; a heavier energy projectile may be combo-triggered or unlocked later.
+- Signature powers: Atomic Burst and a Replication Protocol that creates temporary active copies which mirror, coordinate, or swarm with the player.
+- Combo sequences should make special moves accessible without a large list of independent controls. Candidate sequences are examples only; exact inputs and the first subset remain to be prototyped.
+- Finishers become available against sufficiently weakened enemies and use cinematic physical takedowns.
+- Successful combat builds energy for powers; finisher opportunity remains separate from the energy meter unless playtesting suggests otherwise.
+- Explicit constraint: abilities do not backfire or damage Omnius. Comedy belongs in character presentation and enemy reactions, not self-sabotage.
+- Provisional controls: J light, K heavy, L ranged/charged laser, E signature power, F contextual finisher, Shift dodge, P pause, R restart. Reconcile with existing prototype before implementation.
+
+### Files updated
+- `design/OMNIUS_Master_Design_Bible.md` — Section 15 records the approved combat direction.
+- `docs/architecture-and-roadmap.md` — M1 scope expanded to include combat system priorities and staged implementation.
+- `docs/SESSION_LOG.md` — this checkpoint.
+
+### Not changed / not tested
+- `index.html` and playable code remain unchanged.
+- No gameplay implementation or browser test was performed in this documentation checkpoint.
+- Exact combo routes, move balance, resource costs, cooldowns, and final keyboard mappings remain open for prototyping.
+
+### Next action
+Implement M1 in small playable increments, beginning with responsive input buffering and the compact physical combo foundation, then layer in ranged combat, Atomic Burst, replication, and contextual finishers while preserving the existing playable baseline.
