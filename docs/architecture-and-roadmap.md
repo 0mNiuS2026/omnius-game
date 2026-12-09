@@ -25,6 +25,11 @@ The first milestone stays in a single root `index.html` for fast testing and zer
 - Responsive movement and lane changes.
 - Basic attack, enemy telegraph, damage, knockback, hit feedback.
 - Health, score, pause, restart, and a playable loop.
+- **Approved combat direction (2026-12-09):** unified physical, ranged, and signature combat; combo-triggered special moves; active replication copies; contextual finishers; no self-damaging/backfiring abilities.
+- Initial move priorities: three-hit light chain; heavy chain featuring punches/kicks/slam; physical launcher; eye lasers with optional charge; Atomic Burst; one useful replication move; weakened-enemy finishers.
+- Prototype a small number of memorable combo sequences rather than exposing every move on a separate button. Use forgiving input buffering and clear visual/audio feedback.
+- Provisional inputs: J light, K heavy, L ranged/charged laser, E signature power, F contextual finisher, Shift dodge, P pause, R restart. Reconcile with current prototype mappings before coding.
+- Build and test in increments; preserve a known-good playable baseline. Damage, timing, energy costs, cooldowns, and combo windows remain unbalanced until playtested.
 
 ### M2 — Character identities
 - Omnius, T-800, T-1000 selection and distinct movement/attacks.
