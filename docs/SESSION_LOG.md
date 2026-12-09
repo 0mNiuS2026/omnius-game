@@ -67,7 +67,7 @@ Resume the Omnius character comparison sheet once image generation is available 
 - Updated AI handoff, approval workflow, project steward skill, Claude setup guide, and `CLAUDE.md` to reflect public repo visibility and direct GitHub retrieval.
 - Added `.github/workflows/browser-smoke.yml`, `tests/smoke.mjs`, and `.gitignore` entries for temporary test files.
 - Removed `docs/CLAUDE_CONNECTION_TEST.md` and closed issue #1.
-- GitHub Actions browser smoke test was triggered by pushes; the run was still in progress at this log update. Do not count it as passed until the run reports success.
+- GitHub Actions browser smoke test completed successfully on the latest main commit at this checkpoint. See https://github.com/0mNiuS2026/omnius-game/actions/runs/48348205486.
 - The assistant's local container did not have a checked-out repository, so the browser test was not run locally.
 
 ### Relevant commits
@@ -79,3 +79,16 @@ Resume the Omnius character comparison sheet once image generation is available 
 - Session checkpoint: `ae0de8c3`
 - Browser test and workflow: `b5d098dd`, `bf3990cd`, then smoke-test fix `e730f5db`
 - Temporary test removal: `9738f6ef`
+
+## Verification checkpoint — 2026-12-09 (Claude review)
+
+### Verified
+- design/OMNIUS_Master_Design_Bible.md verified through Section 14 (committed text pasted back and compared).
+- design/character/README.md verified against the approved text (read back from main and compared).
+
+### Workflow note
+- Claude chat sessions may have no GitHub tool and cannot fetch github.com pages. Saving works as: Claude drafts, the user approves, the user or ChatGPT commits, and the committed text is pasted back to Claude for comparison before anything is called SAVED.
+
+### Open
+- Browser smoke test result: PASSED on the latest main checkpoint; do not assume future runs pass without checking their result.
+- Visor/core colors, cape color, primary vs. alternate colorway; comparison sheet not yet generated; reference art not yet in the repo.
