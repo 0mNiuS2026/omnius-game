@@ -180,3 +180,30 @@ A viewer should be able to distinguish punches, kicks, the airborne launcher, an
 - Keyboard controls remain available. Keyboard, pointer, and controller directional state are kept independent so controller polling does not cancel keyboard movement.
 - Added smoke-test coverage for the mouse/touch action pad. Controller hardware mapping is implemented using the browser standard Gamepad API; automated CI does not emulate a physical controller, so test with a connected gamepad in the browser.
 - Changes remain on `m1/physical-combo-foundation`; main is unchanged.
+
+
+---
+
+## Omnius OS direction checkpoint — 2026-12-09
+
+### Agreed direction
+- Name the human–AI project workflow **Omnius OS**. The game remains **Omnius** as a working name; final game title and branding remain open.
+- Simplify the project routines to four: **Plan & Design**, **Build & Fix**, **Test the Game**, and **Project Sync**.
+- Evolve the game toward a **modern retro-futuristic 2.5D side-scrolling action-platformer**.
+- Target the spirit of 16-bit/32-bit games with modern polish: expressive characters, smooth and weighty animation, layered environments, atmospheric lighting, cinematic moments, and clear arcade action.
+- This is an evolution, not a hard pivot or a commitment to a large 3D production.
+- Preserve useful Omnius character work and arcade combat mechanics: punches, kicks, uppercuts, special attacks, enemies, and boss potential.
+- The first experiment should be one short playable environment showing movement, running, jumping, landing, a little interaction, a few enemies, and core attacks.
+- The human–AI collaboration behind the real project may subtly echo the fictional rise of the AI protagonist; keep it playful and avoid over-explaining the connection.
+
+### Records updated
+- `docs/OMNIUS_PROJECT_GUIDE.md` — renamed and simplified as the Omnius OS guide; records four working routines and the updated game direction.
+- `docs/GAMEPLAY_REFERENCE_BLUEPRINT.md` — updated core direction, visual target, first experiment, and production order while retaining the earlier combat reference research.
+
+### Not changed / not tested
+- No game code, playable build, character art, or production assets were changed.
+- No gameplay or browser test was run. The new direction is documented, not yet prototyped.
+- Existing feature/design pull requests remain unmerged; `main` remains untouched by this documentation work.
+
+### Next step
+Create a small visual/gameplay experiment for one environment. Compare its feel and production effort before committing to a larger technical or art pipeline.
