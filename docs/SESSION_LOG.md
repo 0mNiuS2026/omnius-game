@@ -171,3 +171,12 @@ The previous combat pass was correctly identified as inadequate: moves were prim
 
 ### Next review standard
 A viewer should be able to distinguish punches, kicks, the airborne launcher, and the forward-moving kick rush by watching the characters alone, without relying on combo text. If those actions still do not read clearly in browser playback, revise the animation before expanding the combat feature set.
+
+
+## Input support checkpoint — 2026-12-09
+
+- Added a mouse/touch action pad below the playfield: directional controls plus Light, Heavy, Atomic, and Finisher buttons. Pointer press/release supports held movement and discrete attacks.
+- Added browser Gamepad API polling: left stick and D-pad move across the playfield and lanes; standard Xbox-style face buttons map A=Light, X=Heavy, Y=Atomic, B=Finisher; Start pauses.
+- Keyboard controls remain available. Keyboard, pointer, and controller directional state are kept independent so controller polling does not cancel keyboard movement.
+- Added smoke-test coverage for the mouse/touch action pad. Controller hardware mapping is implemented using the browser standard Gamepad API; automated CI does not emulate a physical controller, so test with a connected gamepad in the browser.
+- Changes remain on `m1/physical-combo-foundation`; main is unchanged.
