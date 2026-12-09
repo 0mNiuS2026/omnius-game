@@ -43,3 +43,21 @@ The updated master bible and newly created workflow file were committed through 
 - The new white/grey/blue visual has not yet been generated because image generation was temporarily unavailable.
 - Final accent colors, cape color, and whether this becomes the primary look or an alternate form remain open.
 - No production sprites or gameplay code were changed or tested.
+
+
+## Morning checkpoint — 2026-12-09: GitHub/Claude continuity and automation
+
+### Repository status checked
+- Confirmed `main` is default and repository is public at the user's request.
+- Confirmed character README and master bible contain the reconciled antenna-free A+B direction and working palette defaults.
+- No GitHub Actions workflow files or open pull requests were present at review time.
+- Temporary Claude connection test file and open issue #1 were identified.
+
+### Approved housekeeping and automation
+- Correct public/private statements in the handoff and approval-first workflow.
+- Rewrite Claude setup around direct GitHub Project integration to reduce repeated manual file transfer, while stating that public visibility is not automatic live sync.
+- Remove the temporary connection test and close its issue.
+- Add a free GitHub Actions browser smoke test for the root HTML game.
+
+### Next project milestone
+Resume the Omnius character comparison sheet once image generation is available and reference art is re-supplied. No final palette or production sprite sheet has been approved.
