@@ -121,3 +121,62 @@ The user approved moving forward with a compact, unified combat system combining
 
 ### Next action
 Implement M1 in small playable increments, beginning with responsive input buffering and the compact physical combo foundation, then layer in ranged combat, Atomic Burst, replication, and contextual finishers while preserving the existing playable baseline.
+
+
+---
+
+## M1 implementation checkpoint — physical combo foundation (2026-12-09)
+
+### Implemented on branch
+- Created branch `m1/physical-combo-foundation` from current `main` to preserve the known-good baseline.
+- Updated `index.html` with a first playable physical-combat pass:
+  - Three-hit light chain: jab, cross, hook.
+  - Three-hit heavy chain: power kick, backfist, ground breaker.
+  - Mixed combo `J → K → J`: uppercut launcher.
+  - Mixed combo `K → J → K`: triple kick rush.
+  - Visible combo HUD feedback, floating move callouts, hit sparks, hit-stop, knockback, and airborne launcher reaction.
+  - Atomic Burst remains on E; contextual weakened-enemy finisher moves to F; K is now the heavy-attack key.
+- Updated on-screen controls and prototype label.
+
+### Scope deliberately deferred
+- Ranged lasers/projectiles, replication copies, dodge, enemy telegraph redesign, audio, character-specific moves, and balance tuning.
+- Existing prototype controls were reconciled for this first pass: J light, K heavy, E Atomic, F finisher, P pause, R restart. L ranged and Shift dodge are future additions.
+
+### Verification status
+- Code committed to feature branch; readback and automated browser smoke test still pending.
+- This is a first implementation pass, not yet merged into main or labeled tested.
+- Existing main branch and its playable baseline remain unchanged.
+
+### Next action
+Open a pull request, run the repository browser smoke test, inspect any failures, and only merge the tested change after review.
+
+
+## M1 animation correction checkpoint — 2026-12-09
+
+### User feedback addressed
+The previous combat pass was correctly identified as inadequate: moves were primarily communicated by labels and hit effects, while the box-like player and enemies did not visibly perform the advertised actions. This checkpoint prioritizes readable body animation over adding more attack types.
+
+### Implemented on the M1 branch
+- Replaced the box-shaped player drawing with an articulated, armored Omnius figure: helmet/visor, torso/core, shoulders, jointed arms, legs, boots, and a swinging cape.
+- Added distinct animated punch extension, heavy-kick poses, crouch/extension, and recovery.
+- Added a visible rising/jumping uppercut pose and stronger airborne enemy reaction.
+- Added a traveling triple-kick rush that moves Omnius forward while cycling the kicking pose.
+- Replaced the block enemy drawing with a more articulated humanoid silhouette.
+- Added canvas pose/position markers for automated verification; these are diagnostic attributes, not player-facing HUD.
+
+### Verification
+- Updated browser smoke test to require the uppercut animation state and verify that Omnius visibly travels during the kick rush.
+- GitHub Actions result is pending; do not call this verified until the run completes successfully and is inspected.
+- This remains a prototype animation pass using procedural Canvas drawing, not final production sprites or hand-authored frame animation.
+
+### Next review standard
+A viewer should be able to distinguish punches, kicks, the airborne launcher, and the forward-moving kick rush by watching the characters alone, without relying on combo text. If those actions still do not read clearly in browser playback, revise the animation before expanding the combat feature set.
+
+
+## Input support checkpoint — 2026-12-09
+
+- Added a mouse/touch action pad below the playfield: directional controls plus Light, Heavy, Atomic, and Finisher buttons. Pointer press/release supports held movement and discrete attacks.
+- Added browser Gamepad API polling: left stick and D-pad move across the playfield and lanes; standard Xbox-style face buttons map A=Light, X=Heavy, Y=Atomic, B=Finisher; Start pauses.
+- Keyboard controls remain available. Keyboard, pointer, and controller directional state are kept independent so controller polling does not cancel keyboard movement.
+- Added smoke-test coverage for the mouse/touch action pad. Controller hardware mapping is implemented using the browser standard Gamepad API; automated CI does not emulate a physical controller, so test with a connected gamepad in the browser.
+- Changes remain on `m1/physical-combo-foundation`; main is unchanged.
