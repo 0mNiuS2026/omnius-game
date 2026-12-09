@@ -110,3 +110,59 @@ The root `index.html` is an early playable combat slice with lane movement, basi
 - **Readability:** use a dark outline and graphite recesses so the white armor stays legible at gameplay scale.
 - **Still open:** visor/core colors, cape color, whether white/grey/blue is primary or alternate, and whether a white form is a Morph transformation (not a locked mechanic).
 - **Assets:** no concept sheet has been generated yet. The reference images are not in the repo; the user will re-supply them.
+
+
+## 15. Approved combat direction — unified combos, ranged attacks, and replication (2026-12-09)
+**Status:** Approved combat design direction. Exact move timings, damage, input windows, resource costs, and final bindings remain to be implemented and playtested.
+
+### Combat philosophy
+- Combine physical brawling, ranged attacks, and spectacular machine abilities into one compact, learnable moveset.
+- Favor combo sequences that naturally unlock or transition into signature attacks over a large collection of unrelated buttons.
+- Inputs should be forgiving and responsive; players should not need fighting-game-perfect timing to perform satisfying sequences.
+- Omnius is powerful and theatrical. Comedy belongs in personality, enemy reactions, and exaggerated presentation—not in attacks backfiring or damaging Omnius. **No self-sabotaging or backfiring abilities.**
+
+### Core physical combat
+- **Light combo:** a fast three-hit chain built around punches, ending in a stronger finisher.
+- **Heavy combo:** a slower, harder-hitting chain built from crushing punches, kicks, and/or a ground slam; suited to breaking defenses and creating knockback.
+- **Launcher:** a strong physical strike, such as an uppercut, that sends an enemy airborne and creates follow-up opportunities.
+- Preserve satisfying physical attacks—punches, kicks, grabs, throws, and slams—as core combat language, not merely animation between powers.
+
+### Ranged combat
+- **Eye lasers:** quick, lane-aware ranged attack; holding the input may charge a stronger sustained or sweeping beam.
+- **Charged energy blast:** a heavier projectile or palm-fired blast, potentially unlocked through a combo or charge mechanic.
+- Ranged attacks should complement close combat, with clear hit feedback and sensible limits so they do not make melee obsolete.
+
+### Signature abilities
+- **Atomic Burst:** a high-impact area attack that consumes a meaningful resource or uses a carefully tuned cooldown.
+- **Replication Protocol:** creates temporary Omnius copies which actively join combat. Copies may mirror the player's attacks, coordinate strikes, or swarm nearby enemies. Replication must be mechanically useful, not purely decorative.
+- Replication upgrades may later expand copy count, duration, or synchronized attack behavior; these are future possibilities, not initial requirements.
+
+### Combo-triggered special moves
+Combos are the primary way to make the moveset expressive without overloading the controls. Candidate sequences to prototype:
+- `J → J → J`: three-hit punch finisher.
+- `K → K → K`: heavy smash / ground slam.
+- `K → J → K`: multi-kick combination.
+- `J → K → J`: launcher / uppercut.
+- `J → J → L`: laser-enhanced strike or ranged follow-up.
+- `J → K → E`: Atomic-powered combo finisher.
+- A replication-assisted chain that summons copies to mirror or extend the attack string.
+
+These are illustrative candidates, not mandatory moves or final bindings. The first implementation should choose a small, readable subset and make the input buffer forgiving.
+
+### Finishers and resources
+- **Context-sensitive finishers:** become available when an enemy is sufficiently weakened; use cinematic physical takedowns such as a crushing punch, grab-and-throw, or aerial smash.
+- Keep finisher availability distinct from the energy resource used by signature powers unless testing suggests a simpler model.
+- Build energy through successful combat so powers reward active play.
+- Keep the first version focused: light/heavy chains, launcher, eye lasers, Atomic Burst, one useful replication move, and contextual finishers.
+
+### Provisional control concept
+- `J`: light attacks / combo starter.
+- `K`: heavy attacks / combo starter.
+- `L`: ranged attack; hold for charged eye laser.
+- `E`: selected signature power (initially Atomic Burst; replication may be a combo-triggered move or later selectable power).
+- `F`: contextual finisher.
+- `Shift`: dodge; `P`: pause; `R`: restart.
+This mapping is provisional and must be reconciled with existing prototype controls before implementation.
+
+### Next step
+Prepare M1 in small playable increments, preserving the current working baseline. Prioritize responsive input buffering, readable enemy telegraphs, hit-stop/knockback, combo feedback, and a compact initial move list. Tune all values through actual playtesting.
