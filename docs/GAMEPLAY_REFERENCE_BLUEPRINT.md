@@ -1,14 +1,37 @@
 # Gameplay Reference Blueprint
 
 **Project:** Omnius (working project name; final title and branding remain open)  
-**Status:** Design direction agreed; reference study, not an implementation spec  
-**Purpose:** Capture the gameplay and presentation lessons we want to learn from selected beat-'em-ups while keeping Omnius's identity original.
+**Status:** Updated direction agreed for a small visual/gameplay experiment; reference study, not a full implementation spec  
+**Purpose:** Capture gameplay and presentation lessons for Omnius while keeping its identity original and its production scope manageable.
 
 ## Core direction
 
-Build a side-scrolling, lane-aware arcade brawler with the immediacy and readability of a classic arcade game, the expressive character animation and combo flow of modern beat-'em-ups, and a distinctive Omnius identity.
+Build a **modern retro-futuristic 2.5D side-scrolling action-platformer**: the spirit and readability of 16-bit/32-bit games, presented with modern polish, expressive animation, layered environments, atmospheric lighting, and occasional cinematic moments. Keep arcade combat at the heart of the experience.
 
-The guiding phrase is: **classic arcade soul, modern combat, a larger-than-life robot.**
+The guiding phrase is: **classic arcade soul, modern presentation, a larger-than-life robot.**
+
+This is an evolution, not a hard pivot. Preserve useful combat mechanics, character work, and prototype systems where they fit. Do not turn the project into a huge 3D production.
+
+## New visual and gameplay direction
+
+- **Visual target:** Retro-inspired 16-bit/32-bit personality with modern clarity and polish. It should feel nostalgic without looking dated or deliberately low quality.
+- **View:** Primarily side-on 2.5D scrolling. Three-dimensional depth and layered scenery may enrich the presentation, but controls and navigation should remain easy to read.
+- **Character:** Keep the established Omnius physique, helmet, cape, personality, and identity. Improve presence through expressive, weighty movement and clear animation.
+- **World:** Build compact, distinctive environments with parallax layers, atmosphere, interesting silhouettes, and a few memorable cinematic moments.
+- **Action:** Retain punches, kicks, uppercuts, special attacks, enemy encounters, and boss potential. Add running, jumping, landing, and simple environmental interaction.
+- **Scope:** Prioritize one polished, short playable slice over a large world or a complicated 3D pipeline.
+- **Human–AI theme:** The real collaboration between a human and AI can echo the fictional rise of the AI protagonist. Keep the connection playful and subtle rather than constantly explaining it.
+
+## First experiment
+
+Create one short environment that demonstrates:
+1. Omnius entering and moving through the scene.
+2. Running, jumping, and a readable landing.
+3. A small amount of environmental interaction.
+4. A few enemies and the existing core arcade attacks.
+5. One memorable visual or story beat that hints at the larger world.
+
+Use this slice to judge the visual style, controls, camera, animation, and fun before expanding scope.
 
 These games are references for design principles, not templates to copy. Do not reproduce their characters, artwork, animation frames, names, music, UI, level layouts, or other protected expression. Omnius has its own title, branding, world, cast, art direction, and presentation.
 
@@ -139,16 +162,21 @@ For each reference clip, record:
 
 ## Recommended production order
 
-1. Finish and approve the muscular Omnius idle concept using the existing three character references.
-2. Build a small consistent sprite set: idle, walk, jump/land, light punch, heavy attack, uppercut, and kick.
-3. Integrate those sprites into the existing playable prototype without replacing or destabilizing the current movement/combat systems.
-4. Test at actual gameplay scale and tune readability, timing, and impact.
-5. Expand animation coverage and enemy/boss behavior only after the core character reads correctly.
+1. Establish one approved Omnius character look using the existing character references.
+2. Create a small visual prototype of one environment and Omnius moving through it. Choose the simplest art/animation approach that reaches the agreed look.
+3. Add run, jump, land, a simple interaction, and the existing core arcade attacks.
+4. Add a few enemies and one short encounter.
+5. Test at actual gameplay scale. Judge readability, responsiveness, atmosphere, animation, and fun.
+6. Expand the world or technical complexity only after the small slice proves worthwhile.
 
 ## Decisions and open questions
 
 **Agreed:**
 - Use the listed games as reference sources for principles, not as branding or content to copy.
+- Evolve toward a modern retro-futuristic 2.5D side-scrolling action-platformer rather than treating the project as only a traditional brawler.
+- Preserve arcade combat as a central ingredient; this is not a hard pivot or a mandate for a large 3D game.
+- Aim for 16-bit/32-bit-inspired character and world design with modern polish, expressive animation, layered scenery, and cinematic moments.
+- Prove the direction with one short playable environment before expanding production scope.
 - Shredder's Revenge is the leading reference for expressive animation and combat flow.
 - G.I. Joe: Wrath of Cobra is a strong structural reference for stages and encounters.
 - Classic TMNT is useful for arcade clarity and simplicity.
@@ -159,7 +187,8 @@ For each reference clip, record:
 
 **Still open:**
 - Final game title and branding.
-- Final art style and sprite resolution.
+- Exact visual technique: high-detail sprites, 2.5D models, or a carefully mixed approach.
+- Final art style, palette, and sprite/model resolution.
 - Exact controls, combo windows, damage, energy costs, and cooldowns.
 - Whether co-op or additional playable characters are in scope.
 - Which reference mechanics survive playtesting.
