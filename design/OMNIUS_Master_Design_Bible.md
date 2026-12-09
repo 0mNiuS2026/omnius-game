@@ -39,7 +39,9 @@ These are design targets. Balance values remain provisional until playtested.
 Each stage should have a distinct palette, enemy set, hazard, mini-boss or boss, and transition.
 
 ## 6. Character visual direction: Omnius
-- Cyan/blue angular helmet, red optic/visor, small red-tipped antenna.
+*Classic palette. See Sections 13–14 for the current direction.*
+
+- Cyan/blue angular helmet and red optic/visor. **Antenna removed (2026-12-08); do not restore unless the user reopens this decision.** Helmet color may change under the palette exploration in Section 14.
 - Dark graphite/navy mechanical body with segmented synthetic-muscle plates.
 - Gold regal armor and broad shoulders; crimson cape with gold edging.
 - Cyan conduits and red chest core.
@@ -70,13 +72,14 @@ The root `index.html` is an early playable combat slice with lane movement, basi
 - Enemy roster and boss encounters for each tier.
 - Final story sequence and ending.
 - Art pipeline and sprite-sheet integration.
+- Final palette details (visor/core color, cape color, primary vs. alternate colorway) — see Section 14.
 
 
 ## 12. Approved visual direction — character model milestone (2026-12-08)
 **Status:** Approved direction; detailed model remains in development.
 
 - Silhouette **B** is the chosen foundation: broad, imposing, muscular mechanical-hero proportions.
-- Primary color/armor reference: user-provided Omnius character sheet — blue/cyan helmet and energy conduits; red optic, antenna orb, and chest core; dark navy/graphite body; warm gold armor; crimson cape with gold edging.
+- Primary color/armor reference: user-provided Omnius character sheet — blue/cyan helmet and energy conduits; red optic and chest core (antenna removed; see Section 13); dark navy/graphite body; warm gold armor; crimson cape with gold edging.
 - Visual inspiration: classic side-scrolling arcade beat-'em-ups, especially the muscular heroic anatomy, bold readable silhouettes, expressive poses, and physical impact associated with X-Men (1992 arcade game) and G.I. Joe: Wrath of Cobra. Borrow broad principles only; do not reproduce their characters, sprites, or specific designs.
 - Anatomy: broad chest and shoulders; defined mechanical pectorals/deltoids; substantial upper arms and forearms; large expressive hands; tapered armored torso; powerful thighs; grounded boots. Armor follows and emphasizes the mechanical anatomy.
 - Personality: theatrical, confident machine overlord; powerful but capable of comic overconfidence, mishaps, and pratfalls.
@@ -94,4 +97,16 @@ The root `index.html` is an early playable combat slice with lane movement, basi
 - Retain Omnius-specific identity cues during the palette exploration: angular helmet and red visor, distinctive chest/core treatment, gold used selectively only if it supports the revised palette, and the characteristic cape silhouette. Exact visor/core colors and cape color remain open for visual comparison.
 - Keep the original dark navy/graphite, gold, crimson, and cyan classic palette as a possible alternate/classic colorway rather than discarding it.
 - Longer-term possibility: the white/grey/blue treatment may become an alternate form or transformation while the classic palette remains the primary identity. This is a proposed direction to test, not a finalized gameplay mechanic.
-- Next step: generate and compare the A silhouette in the white/grey/blue palette, with no antenna, before locking the final palette or producing production sprites.
+- Next step: generate and compare the merged A+B build (see Section 14) in the white/grey/blue palette, with no antenna, before locking the final palette or producing production sprites.
+
+
+## 14. Reconciliation: A+B merge and open palette items (2026-12-08)
+**Status:** Approved by the user on 2026-12-08 for the A+B merge and antenna removal. Palette values below are working defaults, not locked. This section resolves the A/B ambiguity between Sections 12 and 13.
+
+- **Body:** a merge of B and A. B supplies the broad, imposing, muscular silhouette and proportions. A supplies the classic Omnius construction: segmented mechanical musculature, regal armor, and flowing cape.
+- **Antenna:** removed.
+- **Palette exploration (working defaults, not locked):** pearl-white/silver/cool-grey armor over a dark graphite undersuit, luminous blue conduits and chest core, red visor, crimson cape, and gold used sparingly.
+- **Classic palette:** navy/graphite, gold, crimson and cyan stays as an alternate colorway.
+- **Readability:** use a dark outline and graphite recesses so the white armor stays legible at gameplay scale.
+- **Still open:** visor/core colors, cape color, whether white/grey/blue is primary or alternate, and whether a white form is a Morph transformation (not a locked mechanic).
+- **Assets:** no concept sheet has been generated yet. The reference images are not in the repo; the user will re-supply them.
