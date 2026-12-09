@@ -17,7 +17,13 @@ Use this workflow whenever the user proposes, reviews, approves, rejects, or ask
 Report the exact files changed, commit link, verification performed, remaining unsaved items, and tests not performed. If any asset cannot be uploaded or verified, say so plainly and give the exact next step needed.
 
 ## Free-plan continuity
-Do not rely on ChatGPT memory, conversation history, or Google Drive as the only backup. Save durable project decisions and artifacts to GitHub. Keep the repository private unless the user explicitly asks to change visibility. Avoid unnecessary paid services or build dependencies.
+Do not rely on ChatGPT memory, conversation history, or Google Drive as the only backup. Save durable project decisions and artifacts to GitHub. The repository is currently public at the user's explicit request to support Claude access. Do not change visibility without explicit request. Never commit secrets, API keys, personal data, or private material. Avoid unnecessary paid services or build dependencies.
+
+## Connected AI and free-plan continuity
+- Prefer direct connected GitHub retrieval over asking the user to copy/paste project files.
+- Claude should use its GitHub integration/Project Knowledge to read current files; public visibility alone does not guarantee automatic context refresh.
+- Do not rely on ChatGPT memory, chat history, or Google Drive as the only backup.
+- Avoid unnecessary paid services or build dependencies.
 
 ## Related policy
 See docs/APPROVAL_AND_SAVE_WORKFLOW.md for the full approval, status, backup, and checkpoint procedure.
