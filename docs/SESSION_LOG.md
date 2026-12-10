@@ -316,3 +316,14 @@ Create a small visual/gameplay experiment for one environment. Compare its feel 
 - Current playable slice is an early procedural Canvas proof, not final production sprite art. The next visual pass should increase Omnius's size/detail, improve animation weight, deepen environment composition, and strengthen platform/level design.
 - Added `docs/AI_HANDOFF_2026-12-10_VERTICAL_SLICE.md` as the current checkpoint handoff.
 - No production art was replaced and no unapproved PR was merged during this sync.
+
+
+## Visual refinement checkpoint — 2026-12-10
+
+- Advanced the new `playtest/vertical-slice/index.html` on PR #8 branch `prototype/2-5d-vertical-slice`.
+- Enlarged Omnius's on-screen presentation (1.17x), added layered armor highlights and luminous blue conduits, and increased cape motion.
+- Expanded the clean transit environment with monumental luminous arches, deeper parallax architecture, animated scan light, floor energy channels, and foreground pylons.
+- Updated the vertical-slice README and PR #8 description to document the visual changes and testing state.
+- Latest PR #8 head: `eac32b78953042e700364bc9b0f5d38f96cf1bc0`. PR remains open and unmerged; GitHub currently reports it mergeable. The branch is 11 commits ahead and 2 behind `main`; no merge was attempted.
+- The existing Playwright smoke test remains in the PR, but no new successful Actions run or manual playtest has yet been verified for this latest visual commit. The user should refresh the preview and review the updated scale, silhouette, cape, and environment before further art work.
+- This remains procedural Canvas art, not final production sprites. No production assets or legacy root prototype were changed.
