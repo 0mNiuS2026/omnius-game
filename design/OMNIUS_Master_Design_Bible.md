@@ -232,3 +232,8 @@ Prepare M1 in small playable increments, preserving the current working baseline
 
 ### Character principle
 **Omnius believes humanity must adapt to survive. Now humanity's inventions force Omnius to adapt as well.** He does not interpret resistance as proof that his mission is wrong; he sees it as another obstacle he must overcome to fulfill it.
+
+
+## 19. Full story and character canon
+
+The fuller narrative and character decisions—including Omnius's creation and warning, humanity's factions, his changing faith in humanity, the long-term survival paradox, character design, and unresolved story questions—are consolidated in [`docs/OMNIUS_STORY_AND_CHARACTER_CANON.md`](../docs/OMNIUS_STORY_AND_CHARACTER_CANON.md). Treat that file as the detailed narrative reference. The story opening and gameplay countermeasure progression remain summarized in Section 18.
