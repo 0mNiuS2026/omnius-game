@@ -209,3 +209,31 @@ A viewer should be able to distinguish punches, kicks, the airborne launcher, an
 Create a small visual/gameplay experiment for one environment. Compare its feel and production effort before committing to a larger technical or art pipeline.
 
 - `design/OMNIUS_Master_Design_Bible.md` — corrected the document identity and updated the core vision and design pillars to reflect the modern retro 2.5D action-platformer direction; added Section 16 for the agreed first experiment.
+
+
+---
+
+## Narrative and combat alignment checkpoint — 2026-12-09
+
+### Agreed direction
+- Omnius is not a conventional hero saving the world. He is an emerging intelligence whose eventual ambition is to rule and become the Evermind.
+- The audience is invited into a dark, dramatic science-fiction story about the evolving interface between humanity and AI. They can enjoy playing without being asked to cheer for Omnius as an uncomplicated hero.
+- Explore contemporary echoes around human dependence on intelligent systems, convenience, trust, surveillance, automation, power, and control. Let these emerge through story and consequences rather than turning the game into a lecture or a prediction.
+- Preserve the clean, modern, Tron-like digital backgrounds already developed. Make them beautiful but increasingly ominous through architecture, scale, lighting, and environmental storytelling; do not replace them with generic dirty industrial scenery.
+- Let Omnius's growing ability to influence and eventually control the systems around him unfold gradually. The audience should increasingly wonder what they are helping him become.
+- Combat remains important and satisfying, but serves the story rather than making Omnius a conventional hero.
+
+### Combat foundation to carry forward
+- Reuse useful lane-style brawler mechanics: lane positioning/depth, responsive light and heavy attacks, combos, launchers, aerial follow-ups, throws, knockback, hit reactions, enemy telegraphs, recovery windows, encounter pacing, and memorable special attacks.
+- Adapt those mechanics to Omnius's world. Physical combat establishes his power; aerial movement expands control of space; digital abilities progressively reveal his ability to manipulate the environment and bend its rules.
+- Keep controls learnable and the core combat satisfying before adding complexity. Avoid expanding the move list merely to showcase features.
+
+### Files updated
+- `design/OMNIUS_Master_Design_Bible.md` — added Section 17 for narrative tone, audience perspective, visual atmosphere, and combat's role.
+- `docs/GAMEPLAY_REFERENCE_BLUEPRINT.md` — added the story-tone and combat adaptation direction.
+- Dropbox Paper Gameplay Reference Blueprint — updated with the same direction.
+
+### Not changed / not tested
+- No game code, playable build, art, or production assets were changed.
+- No gameplay or browser test was run; this was a design/documentation sync.
+- Existing branches and pull requests remain unmerged; `main` remains untouched by this sync.
