@@ -140,7 +140,7 @@ function drawOmnius(){
    else if(progress<impact){const q=easeOut((progress-wind)/(impact-wind));extension=- (heavy?13:9)+q*(heavy?75:68);lean= -5+q*(heavy?13:18);armLift=(heavy?8:5)-q*(heavy?5:9);legKick=heavy?q*67:0}
    else {const q=1-easeOut((progress-impact)/(1-impact));extension=q*(heavy?62:59);lean=q*10;legKick=heavy?q*60:0}
  }
- ctx.save();ctx.translate(x+28,y+8);ctx.scale(face*1.333,1.333);
+ ctx.save();ctx.translate(x+28,y+1);ctx.scale(face*1.333,1.333);
  const bob=p.onGround?Math.sin(t)*1.1:0;
  ctx.translate(clamp(p.vx/340,-1,1)*-2+lean,bob);
  const stride=Math.abs(p.vx)>35?Math.sin(t*1.5)*8:0,leg=p.onGround?stride:0;
