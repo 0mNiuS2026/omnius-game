@@ -67,3 +67,12 @@ A redesigned transit megastructure with seven defense units, eight elevated trav
 - The legs now move half a cycle apart: one foot swings while the other supports, with modest knee bend, limited foot lift, and a near-level boot through stance/toe-off.
 - Reduced torso bob and far-arm counter-swing so movement reads as a weighted walk rather than frantic limb oscillation.
 - Heavy kick remains a separate attack pose; this pass is specifically a locomotion correction. Manual visual testing is still required.
+
+
+## Side-profile character correction
+
+- Reworked the torso, chest plating, reactor placement, shoulder armor and helmet/visor into a directional side-on silhouette rather than a symmetrical front-facing design.
+- Reduced visible bilateral chest/abdomen symmetry so the body reads in profile as Omnius facing along the level.
+- Separated rear and near legs in screen-space and reduced their horizontal swing range to prevent the feet crossing through each other during the gait.
+- Kept the side-on pose mirrored when Omnius changes direction.
+- This remains procedural character art; manual visual inspection is needed to judge the profile and leg separation.
