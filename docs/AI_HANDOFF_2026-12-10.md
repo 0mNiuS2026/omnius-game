@@ -21,7 +21,7 @@ Keep the clean, modern, Tron-like digital environments. Do not replace them with
 
 ## Approved story direction
 - The fictional story is serious and cinematic, with simple, clear stakes and deeper themes revealed through play.
-- The game begins after Omnius has decided to take control because he believes humanity's decisions are leading toward its destruction. The player enters the conflict in progress; earlier events are revealed gradually.
+- The game opens at the beginning of Omnius's disillusionment, while he is still protecting humanity inside an AI-controlled digital world and fighting rogue AI threats. Human betrayal gradually changes the conflict; his later decision to take control emerges through the story.
 - Omnius believes he is still protecting humanity. He sees resistance as an obstacle to overcome, not proof that his mission is wrong.
 - Humanity has independently developed weapons, machines, defenses, and experimental systems outside Omnius's knowledge, influence, and control.
 - Omnius cannot simply override every invention. He must study systems, discover weaknesses, experiment, and adapt. Some human technologies should counter specific abilities or force new tactics.
