@@ -209,10 +209,10 @@ function drawOmnius(){
  const drawLeg=(hipX,phaseOffset,isFront)=>{
   const a=phase+phaseOffset;
   const swing=Math.sin(a)*run;
-  const lift=Math.max(0,Math.cos(a))*11*run;
-  const kneeX=hipX+swing*9+(isFront?1:-1)*2;
+  const lift=Math.max(0,Math.cos(a))*8*run;
+  const kneeX=hipX+swing*4+(isFront?1:-1)*2;
   const kneeY=39-lift*.28;
-  const footX=hipX+swing*18;
+  const footX=hipX+swing*8;
   const footY=66-lift;
   drawSegment(hipX,baseY,kneeX,kneeY,isFront?14:12);
   ctx.fillStyle=isFront?'#6f8798':'#536d82';ctx.beginPath();ctx.arc(kneeX,kneeY,isFront?6:5.5,0,Math.PI*2);ctx.fill();
