@@ -1,6 +1,6 @@
 # Omnius — The First Breach
 
-A standalone playable side-scrolling vertical slice exploring the new 2.5D direction. It is intentionally separate from the legacy prototype in the repository root. The primary playtest canvas is widescreen 16:9, with a responsive presentation container up to 1,600 CSS pixels wide.
+A standalone playable side-scrolling vertical slice exploring the new 2.5D direction. It is intentionally separate from the legacy prototype in the repository root. The primary playtest canvas is a true 1280×720 widescreen 16:9 viewport, with a responsive presentation container up to 1,600 CSS pixels wide. The camera reveals 1,280 world units across the scene rather than enlarging the old 960-unit view.
 
 ## Play
 Open the StackBlitz browser project from the PR review link. The root Vite script serves this folder as the app root, so the preview opens the game at `index.html`.
@@ -14,7 +14,7 @@ Open the StackBlitz browser project from the PR review link. The root Vite scrip
 - Touch controls are available on narrow screens.
 
 ## Scope
-An expanded transit-array route with five defense units, five raised traversal platforms, jump, basic attacks, enemy reactions, health, and a signal-gate endpoint. The world spans 3,200 game units; the camera centers Omnius to reveal more environment around him. This is a first gameplay/visual prototype, not final production sprite art or the complete level.
+A redesigned transit megastructure with seven defense units, eight elevated traversal platforms, jump, basic attacks, enemy reactions, health, and a signal-gate endpoint. The world spans 4,300 game units; the 1280×720 camera centers Omnius to reveal more environment around him. Traversal now crosses multiple elevations, exposed service spans, suspended bridge structures and monumental transit arches. This is a first gameplay/visual prototype, not final production sprite art or the complete level.
 
 
 ## Latest visual pass
@@ -25,6 +25,14 @@ An expanded transit-array route with five defense units, five raised traversal p
 - This remains procedural Canvas art, not final production sprite art.
 - The latest visual pass needs a fresh manual playtest after automated checks complete.
 
+
+## Rebuilt environment checkpoint
+
+- Replaced the previous 960×540 internal viewport with a true 1280×720 canvas and 640×360 pixel buffer, preserving the 16:9 ratio.
+- Expanded the level to 4,300 world units, seven defense units and eight raised platforms with varied elevations.
+- Rebuilt the background around monumental transit arches, elevated cross-spans, layered skyline towers, service gantries and foreground pylons. This is a structural/environment redesign, not just a wider page.
+- Updated character/enemy presentation and movement scale for the new viewport.
+- Latest rebuild still needs manual playtesting; the current character remains procedural artwork.
 
 ## Widescreen traversal checkpoint
 
