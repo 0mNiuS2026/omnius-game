@@ -359,3 +359,12 @@ Create a small visual/gameplay experiment for one environment. Compare its feel 
 - Introduced four distinct material/light districts: cold blue transit, oxidized teal, amber service works and violet data vault. Platform materials inherit their district palette.
 - Latest PR #8 head at checkpoint: `b401348e93fdb7ec5b852694f8621ed4580f299f`. PR remains open/unmerged; `main` and legacy prototype remain unchanged.
 - Manual gameplay testing is still required to tune double-jump timing and verify reachability of every route/platform. No claim of manual playtest success.
+
+
+## Movement and articulated combat pass — 2026-12-10
+
+- Addressed feedback that Omnius moved too quickly and attacks looked like rigid geometric limbs extending while the body stayed static.
+- Reduced top horizontal speed from 340 to 215 world units/second, lowered acceleration, reduced attack movement impulse, and slowed defense-unit pursuit.
+- Rebuilt procedural character animation with curved jointed upper/lower arm and thigh/shin segments, visible elbow/knee pivots, coordinated torso/hip lean and rotation through attack phases, counter-swinging far arm, alternating gait and cape trailing. Full character pose mirrors with facing direction.
+- This is still procedural Canvas animation, not a production sprite atlas. Manual gameplay/visual testing is required.
+- Latest PR #8 head after README update: `4f9671a605699fda861f5f300c8232e2a9ba87a7`. PR remains open/unmerged; `main` and legacy prototype unchanged.
