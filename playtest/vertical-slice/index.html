@@ -219,7 +219,7 @@ function drawOmnius(){
  stroke(pose.farShoulderX,pose.farShoulderY,pose.farElbowX,pose.farElbowY,9,'#aabac6');joint(pose.farElbowX,pose.farElbowY,4.2);
  stroke(pose.farElbowX,pose.farElbowY,pose.farHandX,pose.farHandY,8,'#c3d0d9');joint(pose.farHandX,pose.farHandY,4);
  // Body mass: pelvis, waist, chest and neck overlap as one armored construction.
- ctx.save();ctx.rotate(pose.torso);
+ ctx.save();ctx.translate(0,51);ctx.rotate(pose.torso);
  poly([[-12,34],[11,33],[17,49],[11,64],[-10,65],[-17,52]],'#344d62');
  poly([[-14,-26],[-8,-39],[5,-43],[17,-37],[23,-24],[19,-5],[12,13],[6,19],[-10,15],[-18,3],[-17,-13]],'#1c3449');
  poly([[-9,-36],[2,-41],[14,-36],[19,-26],[14,-17],[2,-16],[-9,-22]],'#dce6eb');
