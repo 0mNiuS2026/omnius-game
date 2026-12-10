@@ -348,3 +348,14 @@ Create a small visual/gameplay experiment for one environment. Compare its feel 
 - Latest rebuild has not yet been manually playtested. Automated checks are pending/need verification. Character remains procedural Canvas art; production sprite atlas and expanded combat moves are not yet integrated.
 
 - Final sprite-ground alignment follow-up on the same PR branch: `1bbd27256a8004b8f3440b9c7db5c75c33f22f2b` (Omnius's enlarged sprite aligned to the new ground plane). PR remains open/unmerged.
+
+
+## Traversal and material district refinement — 2026-12-10
+
+- Responded to feedback that elevated surfaces were unreachable and the playable deck/environment lacked variation. Continued work on PR #8 branch `prototype/2-5d-vertical-slice`.
+- Added a second mid-air jump, with a separate energy burst and refresh on landing. The raised route is now intended to be reachable without flight; flight/hover remains a future mobility unlock.
+- Expanded the platform layout to fourteen varied-height surfaces, creating staggered upper/lower route opportunities.
+- Rebuilt the walking surface with segmented deck plating, seams, inset lights, rails, bolts and under-deck trusses.
+- Introduced four distinct material/light districts: cold blue transit, oxidized teal, amber service works and violet data vault. Platform materials inherit their district palette.
+- Latest PR #8 head at checkpoint: `b401348e93fdb7ec5b852694f8621ed4580f299f`. PR remains open/unmerged; `main` and legacy prototype remain unchanged.
+- Manual gameplay testing is still required to tune double-jump timing and verify reachability of every route/platform. No claim of manual playtest success.
