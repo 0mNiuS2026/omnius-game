@@ -79,3 +79,12 @@ This is a structural rebuild, not merely a wider webpage. The internal game canv
 Manual gameplay testing is still required. Current Omnius art remains procedural Canvas drawing; the production sprite atlas and expanded move set are not yet implemented. PR #8 remains open/unmerged. Keep `main` and the legacy root prototype unchanged until explicit user approval.
 
 Latest PR #8 head after sprite-ground alignment: `1bbd27256a8004b8f3440b9c7db5c75c33f22f2b`. No merge; manual gameplay test still required.
+
+
+## Traversal and material district refinement — 2026-12-10
+
+PR #8 latest head: `b401348e93fdb7ec5b852694f8621ed4580f299f`.
+
+Added a second mid-air jump that refreshes on landing, fourteen raised platforms at varied elevations, and staggered upper/lower route opportunities. The walking deck now uses segmented structural plates, seams, inset lights, rails, bolts and under-deck trusses. Four distinct districts introduce cold blue transit, oxidized teal, amber service works and violet data-vault material/light palettes; raised platforms inherit their district's colors. Flight/hover is reserved as a future mobility upgrade; the current prototype uses double jump.
+
+Manual testing is still required to tune the double jump and verify route/platform reachability. The character remains procedural Canvas artwork; production sprite atlas and expanded combat moves are not implemented. PR #8 remains open/unmerged; keep `main` unchanged until explicit user approval.
