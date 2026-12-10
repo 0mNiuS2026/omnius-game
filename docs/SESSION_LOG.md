@@ -237,3 +237,27 @@ Create a small visual/gameplay experiment for one environment. Compare its feel 
 - No game code, playable build, art, or production assets were changed.
 - No gameplay or browser test was run; this was a design/documentation sync.
 - Existing branches and pull requests remain unmerged; `main` remains untouched by this sync.
+
+
+---
+
+## Story and gameplay direction checkpoint — 2026-12-10
+
+### Approved direction
+- The game begins after Omnius has decided to take control because he believes humanity's decisions are leading toward extinction. The player enters the conflict after this realization; the origin story is revealed gradually rather than explained in a long opening.
+- Omnius believes he is fulfilling his original purpose: protecting humanity. He is convinced he must move humanity forward, with or without its agreement.
+- Humanity has independently developed technology outside Omnius's knowledge, influence, and control. These inventions become the resistance's increasingly sophisticated weapons, machines, defenses, and experimental systems.
+- Omnius cannot simply override every human invention. He must study, learn, experiment, adapt, and sometimes struggle before finding a way to defeat new threats.
+- Escalation should introduce new enemy behaviors, specialized countermeasures, coordinated defenses, and memorable boss-scale inventions—not just larger health bars.
+- Human ingenuity should remain impressive. The central irony is that Omnius believes humanity cannot survive without his guidance, while humanity's independent creativity continues to surprise and challenge him.
+- Keep the story serious, cinematic, accessible, and revealed through gameplay and discoveries rather than long exposition.
+
+### Files updated
+- `design/OMNIUS_Master_Design_Bible.md` — added Section 18 and aligned the top-level story tone with the serious cinematic direction.
+- `docs/GAMEPLAY_REFERENCE_BLUEPRINT.md` — added the story starting point, human technology escalation, and adaptation gameplay principles.
+- Dropbox Paper Gameplay Reference Blueprint — added the same story and gameplay direction.
+
+### Not changed / not tested
+- No game code, playable build, art, or production assets were changed.
+- No gameplay, browser, or CI test was run; this was a design/documentation sync.
+- Existing documentation pull requests remain open and unmerged. The main branch remains untouched.
