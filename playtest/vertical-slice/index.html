@@ -131,115 +131,111 @@ function background(){
 function drawCape(x,y,t,face,scale=1){ctx.save();ctx.translate(x,y);ctx.scale(face*scale,scale);const wave=Math.sin(t*4.2)*10+Math.sin(t*2.1)*3;poly([[0,8],[-14,13],[-38,28+wave],[-57,69+wave],[-31,60+wave],[-8,42],[5,25]],'#781c39');poly([[-8,13],[-22,23],[-44,49+wave],[-31,46+wave],[-9,31]],'#d33253');rect(-10,8,9,8,'#f05b70');ctx.restore()}
 function drawOmnius(){
  const p=player,x=Math.round(p.x-camera),y=Math.round(p.y),face=p.face,t=p.anim;
- const strike=p.attack>0,heavy=p.attackType==='heavy';
+ const attacking=p.attack>0,heavy=p.attackType==='heavy';
  const q=p.attackDuration?clamp(p.attackElapsed/p.attackDuration,0,1):0;
  const smooth=v=>v*v*(3-2*v),ease=v=>1-Math.pow(1-v,3);
- let punch=0,kick=0,torsoLean=0,torsoTwist=0;
- if(strike){
-  const wind=heavy?.28:.25,impact=heavy?.62:.58;
-  if(q<wind){const a=smooth(q/wind);punch=-a*.16;kick=heavy?-a*.18:0;torsoLean=-a*.08;torsoTwist=-a*.08}
-  else if(q<impact){const a=ease((q-wind)/(impact-wind));punch=-.16+a*1.12;kick=heavy?a:0;torsoLean=-.08+a*.2;torsoTwist=-.08+a*.18}
-  else {const a=1-smooth((q-impact)/(1-impact));punch=a*.96;kick=heavy?a:0;torsoLean=a*.12;torsoTwist=a*.1}
+ const run=Math.min(1,Math.abs(p.vx)/215),phase=t*2.65;
+ const gait=p.onGround?phase:0;
+ const step=p.onGround?Math.sin(gait)*run:0;
+ const bob=p.onGround?(1-Math.cos(gait*2))*.75*run:Math.sin(t*1.8)*.7;
+ let lean=clamp(p.vx/215,-1,1)*.045;
+ let punch=0,kick=0,guard=0;
+ if(attacking){
+  const wind=heavy?.30:.27,drive=heavy?.68:.62;
+  if(q<wind){const a=smooth(q/wind);lean-=a*.10;guard=-a*.22;}
+  else if(q<drive){const a=ease((q-wind)/(drive-wind));lean+=a*(heavy?.13:.17);punch=a;kick=heavy?a:0;guard=.2+a*.12;}
+  else {const a=1-smooth((q-drive)/(1-drive));lean+=a*.07;punch=a;kick=heavy?a:0;guard=a*.12;}
  }
- const run=Math.min(1,Math.abs(p.vx)/215),cycle=t*.8;
- const stride=p.onGround?Math.sin(cycle)*run:0;
- const bob=p.onGround?Math.abs(Math.sin(cycle*2))*.9*run:Math.sin(t*2)*1.1;
- const bodyLean=torsoLean+(p.onGround?clamp(p.vx/215,-1,1)*.09:clamp(p.vx/215,-1,1)*.035);
- ctx.save();ctx.translate(x+28,y+2);ctx.scale(face*1.333,1.333);
- // All body parts face the movement direction; cape trails behind the shoulders.
- ctx.translate(0,bob);
- const capeWave=Math.sin(t*3.1)*5+Math.sin(t*1.7)*3+run*4+Math.abs(bodyLean)*10;
- poly([[-7,12],[-18,15],[-31,30+capeWave],[-45,55+capeWave],[-61,82+capeWave],[-42,75+capeWave],[-20,55+capeWave],[-4,34]],'#45172d');
- poly([[-10,15],[-22,22],[-41,49+capeWave],[-51,71+capeWave],[-32,60+capeWave],[-12,37]],'#962744');
- poly([[-8,17],[-18,23],[-32,43+capeWave],[-39,60+capeWave],[-23,48+capeWave],[-7,31]],'#dc3658');
- // Torso and pelvis rotate together, giving attacks and movement a real center of mass.
- ctx.save();ctx.translate(0,52);ctx.rotate(bodyLean+torsoTwist);
- // Hip chassis and segmented waist.
- poly([[-17,-3],[16,-3],[19,12],[11,23],[-12,23],[-20,12]],'#1a2d42');
- poly([[-13,0],[13,0],[12,12],[5,18],[-7,18],[-14,11]],'#9eafbd');
- poly([[-8,2],[8,2],[7,12],[0,16],[-7,12]],'#435d72');
- rect(-4,4,8,3,'#52eaff');
- // Side-on torso: narrow rib cage, forward breastplate and tapered abdominal side armor.
- poly([[-12,-39],[-4,-44],[11,-41],[20,-32],[23,-13],[17,3],[-9,4],[-16,-9]],'#263d52');
- poly([[-8,-39],[2,-42],[13,-37],[19,-27],[17,-17],[5,-16],[-5,-23]],'#e6edf1');
- poly([[4,-35],[15,-32],[19,-23],[14,-17],[4,-19]],'#aebfca');
- // A single visible side-abdominal plate gives the torso a readable profile.
- poly([[-8,-17],[12,-17],[16,-5],[9,5],[-7,3],[-12,-5]],'#637d91');
- poly([[-4,-14],[8,-14],[11,-5],[3,0],[-5,-3]],'#dce6eb');
- poly([[1,-2],[11,-2],[9,5],[-1,5]],'#a6b8c5');
- // Reactor is set into the visible side of the chest, not centered like a front-facing emblem.
- poly([[5,-34],[14,-31],[16,-24],[11,-18],[4,-22],[2,-29]],'#102b40');
- poly([[7,-32],[12,-29],[13,-24],[10,-21],[6,-24],[5,-29]],'#35dff5');
- rect(8,-30,3,7,'#d8fcff');rect(10,-20,3,3,'#4beaff');
- poly([[-9,-31],[-4,-29],[-5,-19],[-11,-17]],'#4ceaff');
- // Shoulder armor and collar.
- poly([[-13,-39],[-22,-35],[-25,-25],[-19,-17],[-9,-20],[-5,-31]],'#8299aa');
- poly([[-16,-35],[-21,-30],[-19,-24],[-12,-27]],'#c7d4dd');
- poly([[10,-39],[20,-36],[27,-27],[25,-18],[14,-15],[7,-25]],'#dce6eb');
- poly([[15,-35],[22,-30],[22,-25],[14,-27]],'#f4f7f8');
- // Neck and helmet.
- poly([[-8,-47],[-7,-54],[7,-54],[9,-46],[5,-40],[-5,-40]],'#536b7e');
- rect(-5,-51,10,5,'#172d42');rect(-3,-50,6,2,'#51eaff');
- poly([[-10,-58],[-4,-65],[8,-63],[15,-56],[13,-45],[5,-40],[-8,-43],[-14,-50]],'#dce6eb');
- poly([[-7,-57],[3,-61],[11,-56],[10,-48],[1,-45],[-9,-49]],'#293f54');
- poly([[5,-56],[15,-54],[14,-49],[5,-49]],'#df3b58');rect(6,-54,9,3,'#ff6077');
- poly([[-9,-59],[-4,-64],[8,-62],[14,-56],[6,-57],[-6,-55]],'#f7f9fa');
- // Articulated arms: curved upper-arm and forearm segments with visible elbow pivots.
- const drawSegment=(a,b,c,d,w)=>{ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#20384d';ctx.lineWidth=w+5;ctx.beginPath();ctx.moveTo(a,b);ctx.quadraticCurveTo((a+c)/2,(b+d)/2-2,c,d);ctx.stroke();ctx.strokeStyle='#d9e4eb';ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(a,b);ctx.quadraticCurveTo((a+c)/2,(b+d)/2-2,c,d);ctx.stroke();ctx.strokeStyle='#8299aa';ctx.lineWidth=Math.max(2,w*.28);ctx.beginPath();ctx.moveTo(a+1,b+1);ctx.quadraticCurveTo((a+c)/2,(b+d)/2-2,c+1,d+1);ctx.stroke()};
- const shoulderY=-29;
- const punchAngle=strike&&!heavy?punch:0;
- const elbowX=29+Math.sin(punchAngle)*7,elbowY=-14-Math.cos(punchAngle)*2;
- const fistX=34+Math.sin(punchAngle)*29,fistY=-14-Math.cos(punchAngle)*12;
- // Far arm swings back during movement and counterbalances heavy kicks.
- const farSwing=strike?-.18:stride*.34;
- drawSegment(-15,shoulderY,-24+farSwing*5,-15,9);
- ctx.fillStyle='#40596e';ctx.beginPath();ctx.arc(-31+farSwing*8,-15,6,0,Math.PI*2);ctx.fill();
- drawSegment(-24+farSwing*5,-15,-27+farSwing*8,0,7);
- poly([[-39+farSwing*13,-3],[-29+farSwing*13,-3],[-27+farSwing*13,4],[-38+farSwing*13,5]],'#c6d4de');
- // Near arm changes from guard to curved punch, driven by shoulder, elbow and wrist.
- drawSegment(22,shoulderY,elbowX,elbowY,12);
- ctx.fillStyle='#526c80';ctx.beginPath();ctx.arc(elbowX,elbowY,6,0,Math.PI*2);ctx.fill();
- ctx.fillStyle='#b7c8d3';ctx.beginPath();ctx.arc(elbowX,elbowY,3,0,Math.PI*2);ctx.fill();
- drawSegment(elbowX,elbowY,fistX,fistY,9);
- poly([[fistX-5,fistY-5],[fistX+5,fistY-7],[fistX+10,fistY],[fistX+6,fistY+7],[fistX-5,fistY+5]],'#edf3f6');
- rect(fistX+1,fistY-1,6,3,'#54eaff');
- // Natural alternating gait: modest stride, bent knees and a lifted swing foot.
- // The two legs are half a cycle apart; feet return to the same planted baseline.
- const baseY=17,phase=cycle;
- const drawLeg=(hipX,phaseOffset,isFront)=>{
-  const a=phase+phaseOffset;
+ const line=(a,b,c,d,w,col,edge)=>{ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=edge||'#14283b';ctx.lineWidth=w+5;ctx.beginPath();ctx.moveTo(a,b);ctx.quadraticCurveTo((a+c)*.5,(b+d)*.5-1,c,d);ctx.stroke();ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(a,b);ctx.quadraticCurveTo((a+c)*.5,(b+d)*.5-1,c,d);ctx.stroke();};
+ const joint=(x,y,r,front)=>{ctx.fillStyle='#263e53';ctx.beginPath();ctx.arc(x,y,r+1.5,0,Math.PI*2);ctx.fill();ctx.fillStyle=front?'#b9c9d3':'#758b9d';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.fillStyle='#405b70';ctx.beginPath();ctx.arc(x-1,y-1,r*.43,0,Math.PI*2);ctx.fill();};
+ const boot=(x,y,front,angle)=>{ctx.save();ctx.translate(x,y);ctx.rotate(angle||0);poly([[-8,-4],[7,-5],[15,0],[14,6],[8,9],[-11,8],[-14,3]],front?'#e4edf1':'#899eac');poly([[-12,4],[12,4],[14,8],[-13,8]],'#526d82');rect(1,1,7,2,'#52eaff');ctx.restore();};
+ ctx.save();ctx.translate(x+28,y+1);ctx.scale(face*1.333,1.333);ctx.translate(0,bob);
+ // Cape is a single trailing mass with a deliberate, restrained cloth response.
+ const flutter=Math.sin(t*2.1)*2+run*3;
+ poly([[-9,15],[-19,17],[-31,34+flutter],[-48,59+flutter],[-59,84+flutter],[-42,78+flutter],[-21,57+flutter],[-4,35]],'#42172d');
+ poly([[-12,18],[-23,26],[-43,54+flutter],[-49,72+flutter],[-31,60+flutter],[-12,38]],'#962744');
+ poly([[-9,20],[-19,28],[-32,48+flutter],[-38,62+flutter],[-23,51+flutter],[-7,33]],'#d93658');
+ // FAR LEG: drawn behind the pelvis and kept visibly behind the near-side silhouette.
+ const farHip={x:-5,y:61};
+ let farKnee={x:-10-step*4,y:82-Math.max(0,Math.cos(gait+Math.PI)) * 2*run};
+ let farAnkle={x:-8-step*7,y:105-Math.max(0,Math.cos(gait+Math.PI))*5*run};
+ line(farHip.x,farHip.y,farKnee.x,farKnee.y,11,'#879baa');
+ joint(farKnee.x,farKnee.y,4.5,false);
+ line(farKnee.x,farKnee.y,farAnkle.x,farAnkle.y,8,'#9cabb6');
+ boot(farAnkle.x+2,farAnkle.y, false,0);
+ // FAR ARM counterbalances the gait; it remains behind the chest.
+ const farSwing=step*5;
+ line(-12,31,-19+farSwing*.5,43+farSwing*.3,8,'#8296a6');
+ joint(-19+farSwing*.5,43+farSwing*.3,4,false);
+ line(-19+farSwing*.5,43+farSwing*.3,-18+farSwing,53+farSwing*.5,7,'#9baab5');
+ poly([[-23+farSwing,50+farSwing*.5],[-15+farSwing,50+farSwing*.5],[-13+farSwing,57+farSwing*.5],[-22+farSwing,58+farSwing*.5]],'#9eafbb');
+ // TORSO: a single readable side-facing chest-to-waist silhouette.
+ ctx.save();ctx.translate(0,51);ctx.rotate(lean+(heavy?kick*.035:0));
+ poly([[-13,-25],[-9,-37],[2,-42],[17,-38],[23,-27],[20,-8],[12,8],[7,16],[-10,13],[-17,3],[-17,-12]],'#20384e');
+ poly([[-9,-35],[1,-40],[14,-36],[19,-27],[15,-18],[3,-17],[-7,-23]],'#dbe5eb');
+ poly([[4,-35],[15,-32],[19,-26],[14,-20],[5,-22]],'#aabdc9');
+ poly([[-12,-17],[5,-17],[14,-9],[9,5],[-7,8],[-16,0]],'#667f92');
+ poly([[-7,-13],[4,-13],[9,-5],[2,1],[-8,-2]],'#cbd7df');
+ poly([[2,-2],[11,-2],[8,7],[-2,7]],'#879eae');
+ // Side-mounted reactor, offset toward the forward chest plane.
+ poly([[7,-34],[15,-31],[17,-24],[12,-18],[5,-22],[4,-29]],'#102b40');
+ poly([[9,-31],[13,-28],[14,-24],[11,-21],[7,-24],[7,-28]],'#35e5f6');
+ rect(10,-29,3,6,'#e3ffff');
+ // Back shoulder and front shoulder are different shapes, avoiding front-facing symmetry.
+ poly([[-13,-36],[-22,-32],[-24,-23],[-18,-17],[-10,-21],[-7,-31]],'#71899b');
+ poly([[-17,-32],[-21,-27],[-18,-23],[-12,-27]],'#c0cdd6');
+ poly([[10,-38],[21,-35],[27,-27],[25,-18],[15,-15],[7,-24]],'#e5edf1');
+ poly([[15,-34],[22,-30],[23,-25],[15,-27]],'#ffffff');
+ // Neck and helmet are joined; the visor and brow project forward in profile.
+ poly([[-7,-47],[-6,-55],[7,-55],[10,-46],[5,-40],[-5,-40]],'#435d72');
+ poly([[-10,-61],[-6,-68],[5,-69],[14,-63],[18,-55],[16,-47],[8,-42],[-5,-44],[-12,-51]],'#dce6ec');
+ poly([[-8,-60],[-3,-65],[7,-64],[13,-58],[12,-52],[3,-48],[-7,-51]],'#314a60');
+ poly([[6,-59],[17,-57],[17,-51],[7,-51]],'#df3657');
+ poly([[8,-56],[17,-55],[16,-52],[8,-52]],'#ff7184');
+ poly([[-8,-62],[-4,-67],[6,-67],[13,-62],[4,-61]],'#f7fafb');
+ poly([[15,-61],[20,-58],[17,-55],[14,-57]],'#8ea3b2');
+ ctx.restore();
+ // NEAR LEG: independent foreground limb with a real chamber/extension/recovery kick.
+ const hip={x:7,y:62};
+ let knee,ankle,footAngle=0;
+ if(heavy&&kick>0){
+  const chamber=smooth(clamp(kick*1.25,0,1));
+  const extension=smooth(clamp((q-.38)/.34,0,1));
+  const retract=smooth(clamp((q-.72)/.28,0,1));
+  const thighAngle=-.95*chamber+.18*retract;
+  const shinAngle=-.12*chamber-1.12*extension+1.05*retract;
+  knee={x:hip.x+Math.sin(thighAngle)*24,y:hip.y+Math.cos(thighAngle)*24};
+  ankle={x:knee.x+Math.sin(thighAngle+shinAngle)*24,y:knee.y+Math.cos(thighAngle+shinAngle)*24};
+  footAngle=shinAngle*.42;
+ }else{
+  const a=gait;
   const swing=Math.sin(a)*run;
   const lift=Math.max(0,Math.cos(a))*8*run;
-  const kneeX=hipX+swing*4+(isFront?1:-1)*2;
-  const kneeY=39-lift*.28;
-  const footX=hipX+swing*8;
-  const footY=66-lift;
-  drawSegment(hipX,baseY,kneeX,kneeY,isFront?14:12);
-  ctx.fillStyle=isFront?'#6f8798':'#536d82';ctx.beginPath();ctx.arc(kneeX,kneeY,isFront?6:5.5,0,Math.PI*2);ctx.fill();
-  if(isFront){ctx.fillStyle='#dbe5eb';ctx.beginPath();ctx.arc(kneeX,kneeY,2.7,0,Math.PI*2);ctx.fill()}
-  drawSegment(kneeX,kneeY,footX,footY,isFront?10:9);
-  const toe=clamp(swing*.12,-.12,.12);
-  ctx.save();ctx.translate(footX,footY);ctx.rotate(toe);
-  poly([[-9,-4],[7,-4],[13,2],[10,8],[-11,7],[-14,2]],isFront?'#dce6eb':'#9eafbc');
-  poly([[-10,3],[10,3],[12,7],[-12,7]],'#657e91');
-  rect(0,0,7,2,'#50eaff');
-  ctx.restore();
- };
- const kickAngle=strike&&heavy?kick:0;
- drawLeg(-9,Math.PI*.72,false);
- if(kickAngle>0){
-  const chamber=kickAngle;
-  const kneeX=8+Math.sin(chamber*.72)*28,kneeY=39-Math.sin(chamber*.72)*12;
-  const footX=17+Math.sin(chamber)*40,footY=66-Math.sin(chamber)*27;
-  drawSegment(8,baseY,kneeX,kneeY,14);
-  ctx.fillStyle='#6f8798';ctx.beginPath();ctx.arc(kneeX,kneeY,6,0,Math.PI*2);ctx.fill();
-  drawSegment(kneeX,kneeY,footX,footY,10);
-  poly([[footX-8,footY-5],[footX+8,footY-5],[footX+14,footY+2],[footX+10,footY+8],[footX-11,footY+7]],'#dce6eb');
-  rect(footX+1,footY-1,8,3,'#50eaff');
- }else drawLeg(7,Math.PI*.12,true);
- ctx.restore();
- // Small mechanical details respond to facing and body angle.
- ctx.save();ctx.translate(0,0);ctx.restore();
+  knee={x:hip.x+swing*4+2,y:83-lift*.3};
+  ankle={x:hip.x+swing*8,y:106-lift};
+  footAngle=clamp(-Math.cos(a)*.13*run,-.13,.13);
+ }
+ line(hip.x,hip.y,knee.x,knee.y,13,'#c4d0d9');
+ joint(knee.x,knee.y,5.5,true);
+ line(knee.x,knee.y,ankle.x,ankle.y,9,'#dce6eb');
+ boot(ankle.x+3,ankle.y,true,footAngle);
+ // Near arm: guarded at rest, then shoulder-driven punch with elbow and wrist articulation.
+ const shoulder={x:20,y:27};
+ let elbow={x:27,y:41},wrist={x:20,y:49};
+ if(attacking&&!heavy){
+  const wind=smooth(clamp(q/.27,0,1));
+  const drive=ease(clamp((q-.27)/.35,0,1));
+  const recover=1-smooth(clamp((q-.62)/.38,0,1));
+  const reach=drive*recover;
+  elbow={x:25+reach*12-wind*3,y:39-wind*3-reach*3};
+  wrist={x:20+reach*35-wind*2,y:43-wind*7-reach*5};
+ }
+ line(shoulder.x,shoulder.y,elbow.x,elbow.y,11,'#c9d5dd');
+ joint(elbow.x,elbow.y,5.5,true);
+ line(elbow.x,elbow.y,wrist.x,wrist.y,8,'#e2eaf0');
+ poly([[wrist.x-5,wrist.y-5],[wrist.x+4,wrist.y-7],[wrist.x+10,wrist.y-2],[wrist.x+9,wrist.y+5],[wrist.x+1,wrist.y+7],[wrist.x-6,wrist.y+2]],'#eef4f7');
+ rect(wrist.x+1,wrist.y-1,6,2,'#50eaff');
+ // Attack recovery leaves the arm in a compact guard instead of dropping to the side.
  ctx.restore();
 }
 function drawEnemy(e){const x=Math.round(e.x-camera),y=Math.round(e.y);if(e.dead)return;ctx.save();ctx.translate(x+28,y);ctx.scale(e.face*1.333,1.333);rect(-21,62,44,5,'#020a15');poly([[-14,16],[12,16],[16,48],[10,59],[-12,59],[-17,47]],e.type?'#4d2d49':'#6d3446');poly([[-12,19],[-8,11],[9,11],[14,20],[10,34],[-10,34]],'#c1a3a8');poly([[-9,20],[9,20],[9,27],[-9,27]],'#331b2a');rect(-8,22,16,3,'#ff405e');poly([[-15,40],[-7,38],[-5,56],[-13,59]],'#9d9aa7');poly([[5,38],[14,40],[15,57],[7,58]],'#9d9aa7');poly([[-17,57],[-5,57],[-3,63],[-19,63]],'#d6c6c5');poly([[7,57],[18,57],[20,63],[5,63]],'#d6c6c5');poly([[-17,25],[-24,31],[-20,43],[-12,40]],'#9b8c9a');poly([[15,25],[23,31],[20,43],[13,40]],'#9b8c9a');rect(-17,-2,34,4,'#251a2a');rect(-17,-2,34*(e.hp/e.max),4,'#ff536c');ctx.restore()}
