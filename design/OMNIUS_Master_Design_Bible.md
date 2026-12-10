@@ -181,3 +181,26 @@ Prepare M1 in small playable increments, preserving the current working baseline
 - Judge the experiment on visual identity, readability, responsiveness, animation, atmosphere, fun, and production effort before expanding the scope.
 - The fiction and the real creative process can reflect each other: players help an AI protagonist grow while a human and AI genuinely collaborate to create the game. Keep the connection playful and subtle rather than explaining it constantly.
 - Reference games provide broad design lessons only. Omnius must have its own title, world, characters, art, story, menus, and presentation.
+
+
+## 17. Agreed narrative tone and combat role — AI and humanity (2026-12-09)
+**Status:** Agreed creative direction. Story details and implementation remain open.
+
+### Narrative and tone
+- Omnius is not a conventional hero saving a world. He is an emerging intelligence whose eventual ambition is to rule and become the Evermind.
+- The audience is invited into a dark, dramatic science-fiction story about the evolving interface between humanity and AI. The experience should be compelling and entertaining without requiring the audience to cheer for Omnius as a traditional hero.
+- Explore themes that resonate with contemporary life: human dependence on intelligent systems, convenience, trust, surveillance, automation, power, control, and the possibility that humanity is creating what may eventually supersede it.
+- Treat these as story themes and unsettling echoes, not a lecture or a direct prediction. Let the audience notice the parallels.
+- Preserve the established clean, modern, Tron-like digital backgrounds and the visual work already developed. Evolve their lighting, scale, architecture, and environmental storytelling to create beauty with an ominous undertone; do not replace them with generic dirty industrial scenery.
+- Let the story escalate gradually. Omnius should increasingly appear to understand, influence, and eventually control the systems around him. The audience can begin to wonder what they are helping him become.
+- The real human–AI collaboration behind the game may echo the fiction subtly, without constant fourth-wall commentary.
+
+### Combat's role
+- Combat remains an important part of the game and should be satisfying, readable, and expressive. It is not the entire narrative premise or the reason the audience must regard Omnius as a conventional hero.
+- Reuse proven lessons and mechanics from the lane-style brawler: lane positioning and depth, responsive light/heavy attacks, combos, launchers, hit reactions, knockback, enemy telegraphs, encounter pacing, and memorable special attacks.
+- Adapt those mechanics to Omnius's story and world. Physical combat establishes his power; aerial movement and digital abilities can progressively reveal his growing ability to manipulate the environment and its rules.
+- Keep the controls learnable and the combat fun before layering on complexity. Do not expand the move list simply to showcase features.
+- The visual contrast is intentional: beautiful, clean digital environments; dark implications; powerful arcade action; and an AI protagonist whose rise is not necessarily a triumph for humanity.
+
+### Guiding principle
+**Omnius is not merely fighting through the world. He is learning how to control it — and the audience is watching that transformation unfold.**
