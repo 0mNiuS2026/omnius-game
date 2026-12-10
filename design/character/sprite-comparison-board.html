@@ -3,43 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OMNIUS — Sprite Direction Comparison</title>
+<title>OMNIUS — Sprite Direction Review</title>
 <style>
-:root{color-scheme:dark;--bg:#101319;--panel:#1b222c;--ink:#f1f4f7;--muted:#aeb8c5;--gold:#d7b46a;--line:#394453}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-main{max-width:1500px;margin:auto;padding:36px 24px 56px}h1{margin:0 0 8px;font-size:clamp(30px,5vw,52px);letter-spacing:.04em}h2{font-size:22px;margin:0 0 8px}p{color:var(--muted)}.intro{max-width:900px;margin:0 0 28px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.card header{padding:18px 18px 8px}.tag{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.art{height:440px;background:#090c11;display:flex;align-items:center;justify-content:center;padding:12px}.art img{max-width:100%;max-height:100%;object-fit:contain}
-.body{padding:12px 18px 20px}.body ul{padding-left:20px;color:var(--muted)}.body li{margin:5px 0}
-.direction{margin-top:24px;padding:22px;border:1px solid var(--gold);border-radius:16px;background:#211f1a}.direction h2{color:var(--gold)}
-.footer{margin-top:24px;font-size:13px;color:var(--muted)}
-@media(max-width:950px){.grid{grid-template-columns:1fr}.art{height:520px}}
+:root{color-scheme:dark;--bg:#0b111c;--panel:#151f2d;--ink:#eef5ff;--muted:#a9bbcf;--cyan:#45dfff;--line:#31465d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#18304b 0,#0b111c 58%);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1200px;margin:auto;padding:32px 22px 56px}h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:8px 0 12px;letter-spacing:.04em}h2{font-size:22px;margin:0 0 8px}p{color:var(--muted)}.intro{max-width:850px}
+nav{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 30px}nav a{color:#06131c;background:var(--cyan);padding:10px 15px;border-radius:8px;font-weight:750;text-decoration:none}nav a.secondary{background:#26394e;color:var(--ink);border:1px solid #48617a}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:linear-gradient(160deg,#1b2a3b,#121b28);border:1px solid var(--line);border-radius:16px;overflow:hidden}.card header{padding:18px 20px 0}.tag{font-size:12px;color:var(--cyan);font-weight:800;letter-spacing:.14em;text-transform:uppercase}.art{min-height:250px;display:flex;align-items:center;justify-content:center;padding:12px;background:radial-gradient(ellipse at 50% 75%,#1b3c55 0,transparent 58%)}.art img{max-width:100%;max-height:360px;object-fit:contain}.body{padding:4px 20px 22px}.body ul{padding-left:20px;color:var(--muted)}.body li{margin:6px 0}
+.spec{margin-top:24px;padding:22px;border:1px solid #42627c;border-radius:14px;background:#111e2d}.spec h2{color:var(--cyan)}.spec strong{color:var(--ink)}.footer{margin-top:22px;font-size:13px;color:#91a5ba}
+@media(max-width:780px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body><main>
-<div class="tag">Omnius // Wrath of Cobra Wall · Character design</div>
-<h1>Sprite Direction Comparison</h1>
-<p class="intro">A reference board comparing the three source directions before production sprite work. These are the original project images, not newly generated sprites. The goal is to decide which visual language and body proportions should guide the first in-game idle, walk, jump and attack animations.</p>
+<div class="tag">Omnius // Character Art · Review build</div>
+<h1>16/32-bit Sprite Direction</h1>
+<p class="intro">Two pixel-art interpretations of the cinematic character directions: the first emphasizes the imposing cinematic power build; the second keeps more of classic Omnius's distinctive identity. Both use the current working visual direction: pearl-white and silver armor, graphite mechanical recesses, blue energy, red visor, crimson cape, and restrained gold.</p>
+<nav>
+<a href="https://htmlpreview.github.io/?https://github.com/0mNiuS2026/omnius-game/blob/main/index.html" target="_blank" rel="noopener">Play current game preview</a>
+<a class="secondary" href="https://github.com/0mNiuS2026/omnius-game/pull/4" target="_blank" rel="noopener">Review this change in GitHub</a>
+</nav>
 <section class="grid">
 <article class="card">
-<header><div class="tag">Option A</div><h2>AI God — Power & Mass</h2></header>
-<div class="art"><img src="https://raw.githubusercontent.com/0mNiuS2026/omnius-game/main/design/character/072e3614-b367-40ee-97da-79d431c2bfe9.jpeg" alt="AI God character reference"></div>
-<div class="body"><ul><li>Primary reference for physique: broad shoulders, huge arms and forearms, thick legs.</li><li>Strong, imposing silhouette that reads clearly at gameplay scale.</li><li>Use as the anatomy and physical-presence foundation.</li></ul></div>
+<header><div class="tag">Direction A</div><h2>Cinematic Power</h2></header>
+<div class="art"><img src="https://raw.githubusercontent.com/0mNiuS2026/omnius-game/main/design/character/072e3614-b367-40ee-97da-79d431c2bfe9.jpeg" alt="Cinematic power character reference"></div>
+<div class="body"><ul><li>Broad shoulders, massive arms and forearms, powerful legs.</li><li>Strong, clean silhouette that reads instantly in side-on gameplay.</li><li>Keep the muscular mass and heroic stance without making him boss-sized.</li></ul></div>
 </article>
 <article class="card">
-<header><div class="tag">Option B</div><h2>Humanoid — Mechanical Refinement</h2></header>
-<div class="art"><img src="https://raw.githubusercontent.com/0mNiuS2026/omnius-game/main/design/character/be45f1ae-26d8-42ef-a5f8-6ba0849fa76a.jpeg" alt="Humanoid character reference"></div>
-<div class="body"><ul><li>Cleaner silver/white armor panels and refined mechanical construction.</li><li>Use as a secondary influence for plating, joints and cyan/blue accents.</li><li>Keep the muscular mass from Option A; do not let this become a slim silhouette.</li></ul></div>
-</article>
-<article class="card">
-<header><div class="tag">Option C</div><h2>Original Omnius — Identity & Animation</h2></header>
-<div class="art"><img src="https://raw.githubusercontent.com/0mNiuS2026/omnius-game/main/Omnius%20character%20art.jpg" alt="Original Omnius sprite and animation reference sheet"></div>
-<div class="body"><ul><li>Preserve the established Omnius head, crest, proportions, personality and arcade readability.</li><li>Use as the source for expressive poses and animation language.</li><li>Retain the playful, theatrical overlord personality.</li></ul></div>
+<header><div class="tag">Direction C</div><h2>Classic Omnius Identity</h2></header>
+<div class="art"><img src="https://raw.githubusercontent.com/0mNiuS2026/omnius-game/main/Omnius%20character%20art.jpg" alt="Classic Omnius character and sprite reference"></div>
+<div class="body"><ul><li>Retain the recognizable Omnius helmet language and original character identity.</li><li>Use the classic construction as the source for expressive poses, cape movement and animation character.</li><li>No antenna; keep the serious, commanding personality.</li></ul></div>
 </article>
 </section>
-<section class="direction"><div class="tag">Proposed blend · for approval</div><h2>Muscular mechanical god, rendered as a readable cartoon arcade sprite</h2>
-<p>Lead with Option A’s powerful physique and silhouette. Layer in Option B’s cleaner silver/white mechanical armor details, keeping graphite/black as the dominant structure, gold trim, red cape and visor, and restrained cyan energy accents. Preserve Option C’s Omnius identity, head/crest design, proportions and expressive animation style. The result should feel imposing and muscular without losing the charm and personality of the original.</p>
-<p><strong>First production checkpoint:</strong> create one gameplay-sized idle sprite and get visual approval before building the full animation set. Then produce walk, jump, light punch, heavy attack, uppercut and kick poses using the same model.</p></section>
-<p class="footer">Status: design comparison / direction proposal only. No final sprite artwork has been produced or approved yet. Source images remain unchanged in the repository.</p>
+<section class="spec"><h2>Gameplay-scale target</h2>
+<p><strong>Heroic, not oversized:</strong> target roughly 1.5–1.7× the height of a standard grunt, matching the readable hero scale of the middle comparison. He should feel like the central playable hero—not a tiny chibi sprite and not a screen-filling boss.</p>
+<p><strong>Sprite treatment:</strong> 16/32-bit pixel-art rendering with clear clusters, strong outer silhouette, segmented mechanical musculature, cape shape, and enough face/chest contrast to read at normal gameplay zoom. Simplify micro-detail rather than shrinking the character.</p>
+<p><strong>Next review asset:</strong> one consistent model at actual game scale, shown in idle, walk, jump/land, punch, and kick poses. Keep each pose on the same proportions and baseline. This board is a direction comparison, not a production sprite sheet.</p></section>
+<p class="footer">Status: direction updated to the current story/character canon. The image references above are the existing source references; no source art has been altered. The new pixel-art comparison concept is shown in this chat and is not yet committed as a repository asset.</p>
 </main></body></html>
