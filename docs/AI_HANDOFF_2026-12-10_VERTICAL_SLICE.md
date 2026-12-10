@@ -77,3 +77,5 @@ PR #8 latest head: `a306fb1dee9fad66a38e6b8b829e3bce55606aed`.
 This is a structural rebuild, not merely a wider webpage. The internal game canvas is now 1280×720 with a 640×360 pixel buffer, preserving 16:9 and showing 1,280 world units across the camera. The route spans 4,300 units with seven defense units and eight raised platforms at varied elevations. Environment composition now includes monumental transit arches, elevated cross-spans, layered skyline towers, service gantries, foreground pylons and deeper structural layers. Player/enemy presentation and movement values were adjusted for the new viewport.
 
 Manual gameplay testing is still required. Current Omnius art remains procedural Canvas drawing; the production sprite atlas and expanded move set are not yet implemented. PR #8 remains open/unmerged. Keep `main` and the legacy root prototype unchanged until explicit user approval.
+
+Latest PR #8 head after sprite-ground alignment: `1bbd27256a8004b8f3440b9c7db5c75c33f22f2b`. No merge; manual gameplay test still required.
