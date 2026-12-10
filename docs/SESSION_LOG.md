@@ -327,3 +327,12 @@ Create a small visual/gameplay experiment for one environment. Compare its feel 
 - Latest PR #8 head: `eac32b78953042e700364bc9b0f5d38f96cf1bc0`. PR remains open and unmerged; GitHub currently reports it mergeable. The branch is 11 commits ahead and 2 behind `main`; no merge was attempted.
 - The existing Playwright smoke test remains in the PR, but no new successful Actions run or manual playtest has yet been verified for this latest visual commit. The user should refresh the preview and review the updated scale, silhouette, cape, and environment before further art work.
 - This remains procedural Canvas art, not final production sprites. No production assets or legacy root prototype were changed.
+
+
+## Widescreen traversal checkpoint — 2026-12-10
+
+- Continued PR #8 on `prototype/2-5d-vertical-slice`; expanded the standalone playable array from 2,420 to 3,200 world units, centered the camera on Omnius, added two traversal platforms, and expanded the defense roster from two to five units.
+- Widened the responsive game presentation to a maximum of 1,600 CSS pixels while preserving the 16:9 gameplay canvas. This is an expanded 16:9 playtest, not yet adaptive 16:10 or 21:9/32:9 support.
+- PR #8 latest head: `20bf02b3c4ae79501619e42c1f7aa5a512f521cf`. PR remains open and unmerged; `main` and the legacy prototype remain unchanged.
+- GitHub check runs for the latest commit were queued at checkpoint time; no successful run or manual gameplay test has been verified for this update.
+- Broader combat moves and production sprite atlas remain planned; current playable character and attacks are still procedural Canvas art.
