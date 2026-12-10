@@ -1,0 +1,11 @@
+{
+  "name": "omnius-vertical-slice",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "vite playtest/vertical-slice --host 0.0.0.0"
+  },
+  "devDependencies": {
+    "vite": "^6.4.1"
+  }
+}
