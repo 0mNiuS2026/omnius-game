@@ -20,7 +20,7 @@ This is an evolution, not a hard pivot. Preserve useful combat mechanics, charac
 - **World:** Build compact, distinctive environments with parallax layers, atmosphere, interesting silhouettes, and a few memorable cinematic moments.
 - **Action:** Retain punches, kicks, uppercuts, special attacks, enemy encounters, and boss potential. Add running, jumping, landing, and simple environmental interaction.
 - **Scope:** Prioritize one polished, short playable slice over a large world or a complicated 3D pipeline.
-- **Human–AI theme:** The real collaboration between a human and AI can echo the fictional rise of the AI protagonist. Keep the connection playful and subtle rather than constantly explaining it.
+- **Human–AI theme:** The real collaboration between a human and AI can echo the fictional rise of the AI protagonist. Keep this connection subtle and secondary to the serious fictional story.
 
 ## First experiment
 
@@ -29,7 +29,7 @@ Create one short environment that demonstrates:
 2. Running, jumping, and a readable landing.
 3. A small amount of environmental interaction.
 4. A few enemies and the existing core arcade attacks.
-5. One memorable visual or story beat that hints at the larger world.
+5. One memorable story beat that introduces a human-built system Omnius cannot immediately control, hinting at his need to study and adapt.
 
 Use this slice to judge the visual style, controls, camera, animation, and fun before expanding scope.
 
@@ -145,7 +145,7 @@ These games are references for design principles, not templates to copy. Do not 
 - Replication Protocol: temporary copies that actively join and coordinate attacks.
 - Contextual finishers against weakened enemies.
 
-**Design guardrail:** No attacks should backfire or damage Omnius. Comedy comes from his personality, theatrical confidence, and enemy reactions—not self-sabotage.
+**Design guardrail:** No attacks should backfire or damage Omnius. Omnius can be theatrical and expressive, but the fictional story remains serious and cinematic.
 
 ## What to evaluate when studying footage
 
