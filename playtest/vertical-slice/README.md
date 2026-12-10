@@ -7,7 +7,7 @@ Open the StackBlitz browser project from the PR review link. The root Vite scrip
 
 ## Controls
 - Move: A/D or Left/Right arrows
-- Jump: Space
+- Jump / double jump: Space (press again while airborne)
 - Light strike: J
 - Heavy strike: K
 - Restart: R
@@ -40,3 +40,13 @@ A redesigned transit megastructure with seven defense units, eight elevated trav
 - The camera centers Omnius and the transit array is extended to 3,200 world units, with five defense units and five raised platforms.
 - 16:10, 21:9 and 32:9 adaptive camera layouts are future work and have not been implemented or verified.
 - The expanded route has not yet been manually playtested. Current character art and combat remain procedural Canvas work, not a production sprite atlas.
+
+
+## Traversal and environment refinement
+
+- Added a true second mid-air jump with a separate burst effect. The second jump refreshes on landing on either the main deck or a raised platform.
+- Added fourteen elevated platforms at varied heights, creating staggered upper and lower traversal opportunities rather than a single row of obstacles.
+- Reworked the main walking surface into segmented structural deck plates with visible seams, inset lights, bolts, rails and deep under-deck trusses.
+- Added four distinct transit districts with separate material palettes: cold blue transit, oxidized teal, amber-lit service works and violet data-vault architecture. Raised platforms inherit their district's material and lighting accents.
+- Flight/hover remains a future mobility unlock; the current playtest uses double jump so the elevated route is reachable without introducing a permanent flight ability yet.
+- Manual playtesting is still required to tune the jumps and validate every route.
