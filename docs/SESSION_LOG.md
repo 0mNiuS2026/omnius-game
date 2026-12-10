@@ -301,3 +301,18 @@ Create a small visual/gameplay experiment for one environment. Compare its feel 
 - Linked the canon from the Master Design Bible and current AI handoff. Older conversations are now treated as historical idea archives, not the current source of truth.
 - No ending, faction names, final palette, or unresolved story details were invented or locked by this consolidation.
 - Documentation only; no game code, production art, or playable build changed. The updates are on the existing documentation review branch and are not merged to `main`.
+
+
+---
+
+## Playable vertical slice checkpoint and project sync — 2026-12-10
+
+- Confirmed PR #5 (Gameplay Reference Blueprint) and PR #6 (project guide and consolidated story/character canon) are merged into `main`. This supersedes older session-log statements that they remained open.
+- Created a new, separate playable side-scrolling vertical slice at `playtest/vertical-slice/index.html` on PR #8 branch `prototype/2-5d-vertical-slice`; the legacy root `index.html` remains unchanged on `main`.
+- PR #8 head checkpoint: `7373ef5b566392ff1c08b1d3062a5202d4d4f89f`. It includes the standalone game, touch controls, pixel-resolution rendering, platforms, two defense units, and a GitHub Pages deployment workflow.
+- GitHub Actions Playwright smoke test for PR #8 completed successfully. The user also manually opened and played the build in Chrome through StackBlitz's fallback project link; StackBlitz preview-only mode failed its WebContainer browser check.
+- GitHub Pages workflow is present in PR #8 but has not yet deployed. Pages must use GitHub Actions as its source after PR #8 is merged. Intended URL is `https://0mNiuS2026.github.io/omnius-game/`; do not describe it as live until deployment is verified.
+- PR #8 remains open and unmerged. PRs #3, #4, and #7 remain open and unmerged. PR #4 requires visual-board revision to match current canon before approval.
+- Current playable slice is an early procedural Canvas proof, not final production sprite art. The next visual pass should increase Omnius's size/detail, improve animation weight, deepen environment composition, and strengthen platform/level design.
+- Added `docs/AI_HANDOFF_2026-12-10_VERTICAL_SLICE.md` as the current checkpoint handoff.
+- No production art was replaced and no unapproved PR was merged during this sync.
