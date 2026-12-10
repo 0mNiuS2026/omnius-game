@@ -82,7 +82,7 @@ The root `index.html` is an early playable combat slice with lane movement, basi
 - Primary color/armor reference: user-provided Omnius character sheet — blue/cyan helmet and energy conduits; red optic and chest core (antenna removed; see Section 13); dark navy/graphite body; warm gold armor; crimson cape with gold edging.
 - Visual inspiration: classic side-scrolling arcade beat-'em-ups, especially the muscular heroic anatomy, bold readable silhouettes, expressive poses, and physical impact associated with X-Men (1992 arcade game) and G.I. Joe: Wrath of Cobra. Borrow broad principles only; do not reproduce their characters, sprites, or specific designs.
 - Anatomy: broad chest and shoulders; defined mechanical pectorals/deltoids; substantial upper arms and forearms; large expressive hands; tapered armored torso; powerful thighs; grounded boots. Armor follows and emphasizes the mechanical anatomy.
-- Personality: theatrical, confident machine overlord; powerful but capable of comic overconfidence, mishaps, and pratfalls.
+- Personality: theatrical, confident machine overlord; powerful, imposing, and expressive. Keep the fictional story serious and cinematic.
 - The generated B proportion study is exploratory, not final production art. The user-provided character sheet remains the primary visual/color guide.
 - Next art milestone: refine B at actual gameplay scale, then produce front/side/back/three-quarter model views and animation tests before production sprite sheets.
 - Apply the same principle across the roster: distinct physiques and silhouettes, not merely recolors or weapon swaps.
@@ -119,7 +119,7 @@ The root `index.html` is an early playable combat slice with lane movement, basi
 - Combine physical brawling, ranged attacks, and spectacular machine abilities into one compact, learnable moveset.
 - Favor combo sequences that naturally unlock or transition into signature attacks over a large collection of unrelated buttons.
 - Inputs should be forgiving and responsive; players should not need fighting-game-perfect timing to perform satisfying sequences.
-- Omnius is powerful and theatrical. Comedy belongs in personality, enemy reactions, and exaggerated presentation—not in attacks backfiring or damaging Omnius. **No self-sabotaging or backfiring abilities.**
+- Omnius is powerful, theatrical, and expressive, but the fictional story remains serious and cinematic. Abilities must never backfire or damage Omnius. **No self-sabotaging or backfiring abilities.**
 
 ### Core physical combat
 - **Light combo:** a fast three-hit chain built around punches, ending in a stronger finisher.
@@ -177,9 +177,9 @@ Prepare M1 in small playable increments, preserving the current working baseline
 - Keep Omnius's established muscular mechanical physique, helmet, cape, personality, and identity as the character-art anchor.
 - Preserve useful combat work: punches, kicks, uppercuts, special attacks, enemy encounters, and boss potential. Add straightforward running, jumping, landing, and a little environmental interaction.
 - Keep the production manageable. Choose the simplest art and animation approach that achieves the intended look; do not add technical complexity for its own sake.
-- **First experiment:** one short playable environment showing Omnius entering, moving, running, jumping, landing, interacting with the space, and fighting a few enemies with the existing core attacks. Include one memorable visual or story beat.
+- **First experiment:** one short playable environment showing Omnius entering, moving, running, jumping, landing, interacting with the space, and fighting a few enemies with the existing core attacks. Its memorable story beat should introduce a human-built system Omnius cannot immediately control, hinting at the need to study and adapt.
 - Judge the experiment on visual identity, readability, responsiveness, animation, atmosphere, fun, and production effort before expanding the scope.
-- The fiction and the real creative process can reflect each other: players help an AI protagonist grow while a human and AI genuinely collaborate to create the game. Keep the connection playful and subtle rather than explaining it constantly.
+- The fiction and the real creative process can reflect each other subtly: players help an AI protagonist grow while a human and AI collaborate to create the game. Keep this connection secondary to the serious fictional story.
 - Reference games provide broad design lessons only. Omnius must have its own title, world, characters, art, story, menus, and presentation.
 
 
