@@ -59,3 +59,12 @@ After the user confirms the new scene direction, improve the new vertical slice 
 4. Replace procedural character shapes with a small coherent sprite-sheet workflow when the proportions and animation direction are approved.
 5. Preserve the serious, cinematic tone and established story canon.
 
+
+
+## Widescreen traversal checkpoint — 2026-12-10
+
+PR #8 latest head: `20bf02b3c4ae79501619e42c1f7aa5a512f521cf`.
+
+The playable transit array has been expanded from 2,420 to 3,200 world units. The camera now centers Omnius, two additional platforms extend traversal, and the encounter roster now has five defense units distributed along the route. The presentation container can grow to 1,600 CSS pixels while the game remains a 16:9 canvas. This is the primary widescreen target; adaptive 16:10 and 21:9/32:9 layouts have not been implemented or verified.
+
+The broader moveset (combos, uppercut, roundhouse, aerial attacks, grabs/throws, defense, energy and system abilities) is design scope only, not implemented. The current character is still procedural Canvas artwork. Latest automated checks were queued, and this commit has not been manually playtested. PR #8 remains open/unmerged; keep `main` playable and unchanged until explicit user approval.
