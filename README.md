@@ -1,9 +1,9 @@
-# OMNIUS // Wrath of Cobra Wall
+# OMNIUS // Character & Combat Test
 
 A browser-based arcade lane-brawler set inside a computer system. This repository is the source of truth for the game, its design, code, assets, and release notes.
 
-## Play the current prototype
-Open [index.html](./index.html) locally in a modern browser, or enable GitHub Pages for a hosted build. The current file is an early playable combat slice—not the finished game.
+## Play the current review build
+Open the browser playtest directly in StackBlitz: [Launch Omnius M2 Character & Combat Test](https://stackblitz.com/github/0mNiuS2026/omnius-game/tree/review/browser-playtest?title=Omnius%20M2%20Character%20%26%20Combat%20Test). No repository download or local HTML launch is required. The page is a focused character/combat sandbox, not yet the approved final side-scrolling level. The game code remains versioned in this repository.
 
 ## Project principles
 - Keep the first playable version in HTML, CSS, and JavaScript so it is easy to run and iterate on.
