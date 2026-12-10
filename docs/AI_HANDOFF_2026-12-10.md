@@ -15,6 +15,10 @@ Omnius is evolving into a **modern retro-futuristic 2.5D side-scrolling action-a
 
 Keep the clean, modern, Tron-like digital environments. Do not replace them with generic dirty industrial scenery.
 
+## Detailed story and character reference
+- Read `docs/OMNIUS_STORY_AND_CHARACTER_CANON.md` for the consolidated narrative arc, character psychology and visual direction, factions, long-term paradox, progression expression, and unresolved questions.
+- This canon supersedes older chat drafts as the current reference. Older conversations may be consulted for a specific idea, but should not silently override approved decisions.
+
 ## Approved story direction
 - The fictional story is serious and cinematic, with simple, clear stakes and deeper themes revealed through play.
 - The game begins after Omnius has decided to take control because he believes humanity's decisions are leading toward its destruction. The player enters the conflict in progress; earlier events are revealed gradually.
