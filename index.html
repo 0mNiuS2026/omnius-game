@@ -15,12 +15,13 @@ canvas{width:100%;height:auto;display:block;border:2px solid #2d526a;border-radi
 </head>
 <body>
 <main>
-<header><div><h1>OMNIUS // WRATH OF COBRA WALL</h1><p>Prototype 04 — Living character · Jump + physical combat</p></div><button id="restart">Restart run [R]</button></header>
+<header><div><h1>OMNIUS // CHARACTER & COMBAT TEST</h1><p>M2 Review Build — Character presence · Jump · Physical combat</p></div><button id="restart">Restart run [R]</button></header>
+<div class="controls" style="margin:0 0 10px;padding:10px 12px;border:1px solid #39728c;border-radius:8px;background:#0d1928"><b>REVIEW NOTE</b> This is a legacy 3-lane combat sandbox used to judge Omnius’s character, jump and attack animations. It is not the new 2.5D side-scrolling game direction.</div>
 <div class="hud"><div class="stat">HP <span id="hp">100</span></div><div class="stat">SCORE <span id="score">0</span></div><div class="stat">TEST <span id="stage">MOVEMENT & COMBAT</span></div><div class="stat">SPECIAL <span id="atomic">READY</span></div><div class="stat">COMBO <span id="combo">—</span></div></div>
 <canvas id="game" width="960" height="540" aria-label="OMNIUS game canvas"></canvas>
-<div class="controls"><span><b>Keyboard</b> A/D or ←/→ move · W/S or ↑/↓ lane · SPACE jump · J light · K heavy · E Atomic · F finisher · P pause</span><span><b>Controller</b> Left stick / D-pad move · A light · X heavy · Y Atomic · B finisher · Start pause</span></div>
+<div class="controls"><span><b>Keyboard</b> A/D or ←/→ move · W/S or ↑/↓ depth lane · SPACE jump · J light · K heavy · E Atomic · F finisher · P pause</span><span><b>Controller</b> Left stick / D-pad move · A light · X heavy · Y Atomic · B finisher · Start pause</span></div>
 <div class="input-panel" aria-label="Mouse and touch game controls">
- <div class="pad"><button data-key="a" aria-label="Move left">◀</button><button data-key="w" aria-label="Move up a lane">▲</button><button data-key="s" aria-label="Move down a lane">▼</button><button data-key="d" aria-label="Move right">▶</button></div>
+ <div class="pad"><button data-key="a" aria-label="Move left">◀</button><button data-key="w" aria-label="Move up a depth lane">▲</button><button data-key="s" aria-label="Move down a depth lane">▼</button><button data-key="d" aria-label="Move right">▶</button></div>
  <div class="action-pad"><button data-key="j">LIGHT<br><small>J</small></button><button data-key="k">HEAVY<br><small>K</small></button><button data-key="e">ATOMIC<br><small>E</small></button><button data-key="f">FINISH<br><small>F</small></button><button data-key=" ">JUMP<br><small>SPACE</small></button></div>
 </div>
 <div class="input-status" id="inputStatus" role="status">Mouse/touch controls ready · Connect a controller and press any button</div>
