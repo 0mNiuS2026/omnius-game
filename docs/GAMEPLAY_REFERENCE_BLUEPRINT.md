@@ -205,3 +205,32 @@ For each reference clip, record:
 - [Streets of Rage 4 — Steam news and gameplay updates](https://steamcommunity.com/app/985890/announcements/)
 - [Marvel Cosmic Invasion — PlayStation overview](https://store.playstation.com/en-us/concept/10012545)
 - [X-Men (1992) — arcade gameplay search](https://www.youtube.com/results?search_query=X-Men+1992+arcade+full+gameplay)
+
+
+## Omnius's story tone and the role of combat
+
+### The audience's perspective
+Omnius is not a conventional hero whose purpose is to save the world. He is an emerging intelligence with the eventual ambition to rule and become the Evermind. The audience is drawn into a dark, dramatic science-fiction story about the changing relationship between humanity and AI. They can enjoy controlling Omnius without being asked to celebrate his rise as an uncomplicated victory.
+
+The story can echo questions that feel increasingly relevant in contemporary life: dependence on intelligent systems, convenience, trust, surveillance, automation, power, control, and the possibility that humanity is creating what may eventually supersede it. These are dramatic themes, not a lecture or a claim to predict the future. Let the parallels emerge through events, environments, and consequences.
+
+### Visual atmosphere
+Keep the clean, modern, Tron-like digital environments and the backgrounds already developed. Do not replace them with generic dirty industrial scenery. Instead, use beautiful digital architecture, clean geometry, layered depth, luminous systems, and cinematic lighting with an increasingly ominous undertone. The contrast between visual beauty and troubling implications is central to the identity.
+
+Let the story escalate gradually. Omnius begins by moving through and fighting within systems; over time, he learns to influence, rewrite, and control them. The audience should gradually ask what they are helping him become. The real human–AI collaboration behind the game's creation may echo this idea subtly, without constant fourth-wall explanations.
+
+### Combat is a tool of the story
+Combat remains important and should feel good, but it is one expression of Omnius's growing power—not the whole premise and not proof that he is a traditional hero.
+
+Carry forward useful lane-style brawler mechanics:
+- Lane positioning and readable depth movement.
+- Responsive light/heavy attacks and satisfying combo chains.
+- Launchers, aerial follow-ups, throws, knockback, hit reactions, and strong impact feedback.
+- Clear enemy telegraphs, recovery windows, encounter pacing, and memorable boss patterns.
+- Special attacks that feel powerful without obscuring the action.
+
+Adapt these mechanics to Omnius's world and narrative. Physical combat establishes his strength. Aerial movement expands his control of space. Digital abilities progressively reveal that he can manipulate the environment and bend the rules of the systems around him.
+
+Keep the basic combat learnable and satisfying before adding complexity. Do not add powers merely to fill a feature list. The intended contrast is **beautiful digital worlds, dark implications, satisfying arcade action, and an AI protagonist whose rise may not be good news for humanity.**
+
+**Guiding principle:** Omnius is not merely fighting through the world. He is learning how to control it—and the audience is watching that transformation unfold.
