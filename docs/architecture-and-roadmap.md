@@ -17,6 +17,15 @@ The first milestone stays in a single root `index.html` for fast testing and zer
 - `game/assets/` — art/audio/font assets with source credits.
 
 ## Milestones
+
+## Current story and first playable experiment
+
+The approved story begins after Omnius has decided to take control because he believes humanity's decisions are leading toward its destruction. The player enters the conflict in progress; earlier events are revealed through environments, encounters, and discoveries.
+
+Humanity has independently developed weapons, machines, defenses, and experimental systems outside Omnius's knowledge or control. Omnius cannot simply override them. Encounters should make him study systems, discover weaknesses, experiment, and adapt. Escalation comes from new behaviors, specialized countermeasures, coordinated defenses, and memorable boss inventions—not inflated health bars.
+
+The first playable experiment is one compact environment that demonstrates movement, running, jumping, landing, a little interaction, and a few enemies. Its story beat introduces a human-built system Omnius cannot immediately control. Keep the fictional story serious and cinematic, with clear stakes and minimal exposition.
+
 ### M0 — Repository foundation
 - Repository structure, design bible, architecture, roadmap, issue templates.
 - A root HTML file that runs without installing dependencies.
