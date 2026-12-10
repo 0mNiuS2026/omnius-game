@@ -67,7 +67,7 @@ particles=particles.filter(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=500*dt;p.life-=dt
 camera=clamp(player.x-300,0,worldW-W);shake=Math.max(0,shake-30*dt);flash=Math.max(0,flash-dt);
 if(player.hp<=0){state='end';ui.endTitle.textContent='SYSTEM FAILURE';ui.endText.textContent='The defense array overwhelmed Omnius. Adaptation is required. Try again.';ui.end.hidden=false}
 if(player.x>worldW-210){state='end';ui.endTitle.textContent='SIGNAL REACHED';ui.endText.textContent='Omnius reaches the sealed transit gate. The human-built defense remains active — but its architecture is no longer entirely unknown.';ui.end.hidden=false}
-ui.healthFill.style.width=clamp(player.hp,0,100)+'%';ui.healthText.textContent=Math.max(0,Math.ceil(player.hp))+'%';
+ui.healthFill.style.width=clamp(player.hp,0,100)+'%';ui.healthText.textContent=Math.max(0,Math.ceil(player.hp))+'%';canvas.dataset.playerX=Math.round(player.x);canvas.dataset.playerY=Math.round(player.y);canvas.dataset.playerHp=Math.max(0,Math.ceil(player.hp));
 }
 function background(){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#071529');g.addColorStop(.55,'#0b2840');g.addColorStop(1,'#081522');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
 for(let layer=0;layer<3;layer++){const par=[.12,.28,.48][layer],step=[170,230,310][layer],offset=-(camera*par%step);for(let x=offset-step;x<W+step;x+=step){const base=[350,385,416][layer],height=[190,245,110][layer];rect(x,base-height,step-16,height,['#0a2035','#0c2b43','#10364c'][layer]);rect(x+18,base-height+15,step-54,3,'#1b536c');for(let y=base-height+32;y<base-20;y+=25)for(let wx=x+20;wx<x+step-32;wx+=34)rect(wx,y,8,12,layer===2?'#23647b':'#153e59');if(layer===1){rect(x+step-38,base-height-24,4,24,'#3ed7ed');rect(x+step-44,base-height-27,16,3,'#3ed7ed')}}}
