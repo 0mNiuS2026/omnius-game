@@ -57,7 +57,7 @@ When the user says **"Run Omnius OS"**, **"Sync Omnius"**, or **"Project Sync"**
 - The first experiment should be one short playable environment where Omnius can run, jump, land, fight a few enemies, and interact with the space. Its story beat introduces a human-built system he cannot immediately control, forcing him to study and adapt.
 - The original Omnius character references remain the anchor for his physique, helmet, cape, personality, and identity.
 - The game's fictional story is serious and cinematic; keep the real human–AI creative connection subtle and never let it turn the story into a joke.
-- **Story starting point:** The game begins after Omnius has decided to take control because he believes humanity's decisions are leading toward its destruction. The player enters the conflict in progress; earlier events are revealed gradually.
+- **Story starting point:** The game opens as Omnius's disillusionment with humanity begins. He is still protecting civilization inside an AI-controlled digital world, fighting rogue AI threats. Human betrayal gradually turns the conflict, and his later decision to take control emerges through the story.
 - **Omnius's purpose:** He believes he is still protecting humanity. Resistance is an obstacle he thinks he must overcome, not proof that his mission is wrong.
 - **Human resistance:** Humanity has independently developed weapons, machines, defenses, and experimental systems outside Omnius's knowledge or control.
 - **Adaptation:** Omnius cannot simply override every invention. He must study systems, discover weaknesses, experiment, and adapt; some threats should counter specific abilities or force new tactics.
