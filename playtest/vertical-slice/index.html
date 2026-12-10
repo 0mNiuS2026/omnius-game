@@ -146,8 +146,8 @@ function drawOmnius(){
   hipX:0,hipY:0,torso:0,headX:0,headY:0,
   farHipX:-5,farHipY:61,farKneeX:-8,farKneeY:83,farFootX:-8,farFootY:106,
   nearHipX:7,nearHipY:61,nearKneeX:9,nearKneeY:83,nearFootX:10,nearFootY:106,
-  farShoulderX:-12,farShoulderY:30,farElbowX:-19,farElbowY:43,farHandX:-18,farHandY:54,
-  nearShoulderX:19,nearShoulderY:29,nearElbowX:24,nearElbowY:41,nearHandX:24,nearHandY:50
+  farShoulderX:-12,farShoulderY:60,farElbowX:-19,farElbowY:72,farHandX:-18,farHandY:83,
+  nearShoulderX:19,nearShoulderY:60,nearElbowX:24,nearElbowY:72,nearHandX:24,nearHandY:82
  };
  const apply=(to,k)=>Object.assign(pose,blend(pose,to,k));
  // Authored neutral stance: balanced feet, soft knees, elbows held close to the torso.
@@ -161,8 +161,8 @@ function drawOmnius(){
    farFootX:-8-s*9*moving,farFootY:106-lift*8*moving,
    nearKneeX:9+s*5*moving,nearKneeY:83-Math.max(0,Math.cos(phase+Math.PI))*3*moving,
    nearFootX:10+s*9*moving,nearFootY:106-Math.max(0,Math.cos(phase+Math.PI))*8*moving,
-   farElbowX:-19-s*3*moving,farHandX:-18-s*5*moving,
-   nearElbowX:24+s*3*moving,nearHandX:24+s*5*moving
+   farElbowX:-19-s*3*moving,farHandY:83,farHandX:-18-s*5*moving,
+   nearElbowX:24+s*3*moving,nearHandY:82,nearHandX:24+s*5*moving
   },1);
  }
  // Jump uses four explicit body poses: anticipation, launch, tuck and landing compression.
@@ -170,40 +170,40 @@ function drawOmnius(){
   const k=smooth(1-p.jumpSquat/.11);
   apply({hipY:8*k,torso:-.10*k,nearKneeX:15*k,nearKneeY:78,nearFootX:13*k,nearFootY:99,
    farKneeX:-12,farKneeY:78,farFootX:-12,farFootY:99,
-   nearElbowX:26,nearElbowY:37,nearHandX:29,nearHandY:44,
-   farElbowX:-21,farElbowY:39,farHandX:-24,farHandY:47},1);
+   nearElbowX:26,nearElbowY:68,nearHandX:29,nearHandY:75,
+   farElbowX:-21,farElbowY:70,farHandX:-24,farHandY:78},1);
  }else if(!p.onGround){
   const rising=p.vy<0;
   apply(rising?
    {hipY:-4,torso:-.06,nearKneeX:15,nearKneeY:80,nearFootX:21,nearFootY:92,
     farKneeX:-13,farKneeY:79,farFootX:-20,farFootY:92,
-    nearElbowX:28,nearElbowY:20,nearHandX:35,nearHandY:28,
-    farElbowX:-23,farElbowY:20,farHandX:-29,farHandY:28}:
+    nearElbowX:28,nearElbowY:51,nearHandX:35,nearHandY:59,
+    farElbowX:-23,farElbowY:51,farHandX:-29,farHandY:59}:
    {hipY:2,torso:.04,nearKneeX:15,nearKneeY:78,nearFootX:18,nearFootY:98,
     farKneeX:-13,farKneeY:79,farFootX:-17,farFootY:99,
-    nearElbowX:27,nearElbowY:25,nearHandX:32,nearHandY:34,
-    farElbowX:-22,farElbowY:25,farHandX:-27,farHandY:34},1);
+    nearElbowX:27,nearElbowY:56,nearHandX:32,nearHandY:65,
+    farElbowX:-22,farElbowY:56,farHandX:-27,farHandY:65},1);
  }
  if(p.landingSquash>0){
   const k=clamp01(p.landingSquash/.36);
   apply({hipY:7*k,torso:.07*k,nearKneeX:14,nearKneeY:79,nearFootY:106,
    farKneeX:-13,farKneeY:79,farFootY:106,
-   nearElbowX:29,nearElbowY:34,nearHandX:35,nearHandY:43,
-   farElbowX:-23,farElbowY:34,farHandX:-29,farHandY:43},smooth(k));
+   nearElbowX:29,nearElbowY:65,nearHandX:35,nearHandY:74,
+   farElbowX:-23,farElbowY:65,farHandX:-29,farHandY:74},smooth(k));
  }
  // Combat is a sequence of designed silhouettes, not a per-limb sweep.
  if(p.attack>0&&p.attackType==='light'){
-  if(q<.24)apply({torso:-.12,nearElbowX:11,nearElbowY:38,nearHandX:4,nearHandY:44,farElbowX:-23,farElbowY:39,farHandX:-27,farHandY:48},smooth(q/.24));
-  else if(q<.58)apply({torso:.16,hipX:3,nearElbowX:34,nearElbowY:25,nearHandX:54,nearHandY:23,farElbowX:-25,farElbowY:34,farHandX:-31,farHandY:42},smooth((q-.24)/.34));
-  else apply({torso:.04,nearElbowX:25,nearElbowY:35,nearHandX:29,nearHandY:44},1-smooth((q-.58)/.42));
+  if(q<.24)apply({torso:-.12,nearElbowX:11,nearElbowY:69,nearHandX:4,nearHandY:75,farElbowX:-23,farElbowY:70,farHandX:-27,farHandY:79},smooth(q/.24));
+  else if(q<.58)apply({torso:.16,hipX:3,nearElbowX:34,nearElbowY:56,nearHandX:54,nearHandY:54,farElbowX:-25,farElbowY:65,farHandX:-31,farHandY:73},smooth((q-.24)/.34));
+  else apply({torso:.04,nearElbowX:25,nearElbowY:66,nearHandX:29,nearHandY:75},1-smooth((q-.58)/.42));
  }
  if(p.attack>0&&p.attackType==='heavy'){
   if(q<.25)apply({torso:-.14,hipY:3,nearKneeX:13,nearKneeY:75,nearFootX:18,nearFootY:99,
-   nearElbowX:28,nearElbowY:24,nearHandX:35,nearHandY:31},smooth(q/.25));
+   nearElbowX:28,nearElbowY:55,nearHandX:35,nearHandY:62},smooth(q/.25));
   else if(q<.62)apply({torso:.13,hipX:2,nearKneeX:28,nearKneeY:52,nearFootX:52,nearFootY:55,
-   nearElbowX:30,nearElbowY:26,nearHandX:37,nearHandY:32},smooth((q-.25)/.37));
+   nearElbowX:30,nearElbowY:57,nearHandX:37,nearHandY:63},smooth((q-.25)/.37));
   else apply({torso:.02,nearKneeX:14,nearKneeY:79,nearFootX:18,nearFootY:101,
-   nearElbowX:25,nearElbowY:35,nearHandX:29,nearHandY:44},1-smooth((q-.62)/.38));
+   nearElbowX:25,nearElbowY:66,nearHandX:29,nearHandY:75},1-smooth((q-.62)/.38));
  }
  const ox=x+28,oy=y+1+pose.hipY;
  ctx.save();ctx.translate(ox,oy);ctx.scale(face*1.333,1.333);
