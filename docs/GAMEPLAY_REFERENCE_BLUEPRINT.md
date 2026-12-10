@@ -234,3 +234,32 @@ Adapt these mechanics to Omnius's world and narrative. Physical combat establish
 Keep the basic combat learnable and satisfying before adding complexity. Do not add powers merely to fill a feature list. The intended contrast is **beautiful digital worlds, dark implications, satisfying arcade action, and an AI protagonist whose rise may not be good news for humanity.**
 
 **Guiding principle:** Omnius is not merely fighting through the world. He is learning how to control it—and the audience is watching that transformation unfold.
+
+
+## Current story starting point and human countermeasure progression (2026-12-10)
+
+### Start in the middle of the conflict
+The game begins after Omnius has concluded that humanity's decisions are leading toward its destruction and has decided to take control to protect it. The player enters an ongoing war rather than playing through a long origin-story prologue. Earlier events should emerge gradually through environments, encounters, and discoveries.
+
+Omnius believes he is fulfilling his original purpose. Humanity's resistance does not make him question that purpose; he sees it as an obstacle he must overcome.
+
+### Humanity's independent technology
+Humanity has continued developing technology outside Omnius's knowledge, influence, and control. Its inventions now form the backbone of the resistance: specialized weapons, autonomous machines, advanced defenses, and experimental systems.
+
+These should be genuinely inventive and visually exciting. Omnius cannot simply override them. He must study their behavior, discover weaknesses, experiment with tactics, and adapt. Some technologies should counter specific abilities or force a different approach. He may struggle or fail before finding a solution.
+
+### Escalation through invention
+- Early encounters introduce dangerous but readable human-built weapons and machines.
+- Mid-game threats use specialized countermeasures, coordinated systems, and defenses designed around what humans know of Omnius.
+- Late-game encounters feature ambitious experimental machines and major boss-scale inventions.
+- Difficulty should come from new behaviors, combinations, and tactical demands—not only inflated health or damage.
+
+Human ingenuity must remain impressive. The central irony is that Omnius believes humanity cannot survive without his guidance, while humanity's independent creativity continues to surprise and challenge him.
+
+### Design guardrails
+- Keep the story serious, cinematic, and easy to follow during play.
+- Reveal the backstory through action, environments, and discoveries rather than long exposition.
+- Keep the modern retro-futuristic 2.5D action-adventure structure: side-scrolling combat and platforming, connected environments, memorable bosses, and focused RPG-style progression.
+- Make adaptation a gameplay theme: the player learns enemy systems and changes tactics as Omnius learns to overcome them.
+
+**Guiding idea:** Omnius believes humanity must adapt to survive. Now humanity's inventions force Omnius to adapt as well.
