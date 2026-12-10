@@ -375,3 +375,11 @@ Create a small visual/gameplay experiment for one environment. Compare its feel 
 - Corrected the over-fast gait cycle on PR #8 branch `prototype/2-5d-vertical-slice`: the animation clock had been multiplied by another high cycle factor, making leg motion frantic.
 - Replaced it with a slower alternating cycle, half-cycle leg offset, modest knee bend, limited swing-foot lift, near-level boot stance/toe-off, and reduced torso bob/far-arm swing.
 - Latest PR #8 head: `03f1e6b26ebc1f7f9d22bd38c7fdeedd00e05478`. Manual visual testing is still required. PR remains open/unmerged; `main` unchanged.
+
+
+## Side-profile character correction — 2026-12-10
+
+- Responded to feedback that Omnius appeared flat/front-facing and his legs crossed in front of his body.
+- Reworked chest/torso plating, reactor placement, shoulder armor and helmet/visor to emphasize a directional side-on silhouette; reduced bilateral symmetry.
+- Separated rear and near legs in screen-space and reduced their horizontal swing range to prevent crossing during the gait.
+- Latest PR #8 head: `682127206d4a992e24972ed90e644521dbc90f38`. Manual visual inspection still required. PR remains open/unmerged; `main` unchanged.
