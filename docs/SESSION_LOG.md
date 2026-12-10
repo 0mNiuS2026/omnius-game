@@ -290,3 +290,14 @@ Create a small visual/gameplay experiment for one environment. Compare its feel 
 - Added the current story and first playable experiment to the architecture roadmap.
 - Added `docs/AI_HANDOFF_2026-12-10.md` as the current cross-assistant handoff and marked the December 8 handoff as historical/superseded.
 - No game code or production assets changed. These documentation changes remain on the documentation branch and require PR review; `main` remains untouched.
+
+
+---
+
+## Story and character canon consolidation — 2026-12-10
+
+- Created `docs/OMNIUS_STORY_AND_CHARACTER_CANON.md` to preserve the complete story arc and character direction developed so far: Omnius's creation and usefulness, his warning about humanity's future, human exploitation of the crisis, his intervention and increased authority, his changing relationship with humanity, the opposing human factions, independent human invention, the survival paradox, and unresolved ending.
+- Consolidated Omnius's physical identity, approved A+B body direction, antenna removal, current palette exploration, personality, and combat/mobility/system-control progression.
+- Linked the canon from the Master Design Bible and current AI handoff. Older conversations are now treated as historical idea archives, not the current source of truth.
+- No ending, faction names, final palette, or unresolved story details were invented or locked by this consolidation.
+- Documentation only; no game code, production art, or playable build changed. The updates are on the existing documentation review branch and are not merged to `main`.
