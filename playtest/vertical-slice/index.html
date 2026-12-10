@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>OMNIUS — The First Breach | Playable Vertical Slice</title>
+<style>
+:root{color-scheme:dark;--cyan:#54eaff;--ice:#d9f4ff;--red:#d92f52}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#050b17;color:#e8f5ff;font:14px/1.4 system-ui,Segoe UI,sans-serif}
+body{display:grid;place-items:center;padding:18px}
+main{width:min(100%,1160px)}header{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:0 0 12px;flex-wrap:wrap}
+.brand{font-size:clamp(19px,3vw,28px);letter-spacing:.2em;font-weight:800;color:#e9faff;text-shadow:0 0 18px #3ddcff66}
+.sub{color:#8aa9c2;margin-top:4px;letter-spacing:.06em}.tag{border:1px solid #286078;color:#7ceaff;padding:6px 10px;border-radius:99px;font-size:11px;letter-spacing:.12em}
+.frame{border:1px solid #28617b;background:#071321;box-shadow:0 22px 80px #000b,0 0 34px #008cc322;border-radius:10px;overflow:hidden}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;image-rendering:pixelated;background:#071321;touch-action:none}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;background:linear-gradient(90deg,#0a1929,#0b2235);border-bottom:1px solid #1e526a}
+.hud strong{color:#eafaff;letter-spacing:.12em}.meter{display:inline-flex;gap:7px;align-items:center;color:#91afc6;font-size:11px;letter-spacing:.1em}.bar{width:130px;height:7px;background:#172b3c;border:1px solid #34556c;border-radius:9px;overflow:hidden}.fill{height:100%;width:100%;background:linear-gradient(90deg,#2ce4ff,#a4f4ff);transition:width .12s}
+.objective{color:#b7d3e5;font-size:12px}.objective b{color:#67eaff}
+.footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 4px;color:#8ba9c0;font-size:12px}.footer b{color:#dff6ff}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.key{display:inline-block;border:1px solid #34556c;border-bottom-width:2px;border-radius:4px;padding:3px 7px;color:#e4faff;background:#10263a;font-size:11px}
+.touch{display:none;justify-content:space-between;gap:10px;padding:12px;background:#091827}.touchgroup{display:flex;gap:7px}.touch button{width:52px;height:46px;background:#12334a;color:#dffaff;border:1px solid #39748d;border-radius:7px;font-weight:700;touch-action:none}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#020915b8;backdrop-filter:blur(4px);text-align:center;padding:24px}
+.overlay[hidden]{display:none}.panel{max-width:540px;border:1px solid #39748d;background:linear-gradient(145deg,#10283b,#071321);padding:28px;border-radius:10px;box-shadow:0 0 55px #00bce433}
+.panel h2{margin:0 0 8px;font-size:clamp(23px,4vw,38px);letter-spacing:.12em}.panel p{color:#a9c5d8;line-height:1.65}.panel button{background:#b8f5ff;color:#04111e;border:0;border-radius:5px;padding:12px 22px;font-weight:900;letter-spacing:.12em;cursor:pointer}
+.stage{position:relative}.small{color:#7296ae;font-size:11px;letter-spacing:.1em}
+@media(max-width:680px){body{padding:8px}.touch{display:flex}.footer{font-size:11px}.bar{width:85px}.tag{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="brand">OMNIUS</div><div class="sub">THE FIRST BREACH · PLAYABLE VERTICAL SLICE</div></div><div class="tag">PROTOTYPE 01 / SIDE-SCROLLING 2.5D</div></header>
+<section class="frame">
+<div class="hud"><strong>AEGIS TRANSIT ARRAY</strong><div class="meter">INTEGRITY <span class="bar"><span id="healthFill" class="fill"></span></span><span id="healthText">100%</span></div><div class="objective" id="objective">OBJECTIVE: <b>Reach the signal gate</b></div></div>
+<div class="stage"><canvas id="game" width="960" height="540" aria-label="Playable Omnius side-scrolling game"></canvas>
+<div class="overlay" id="intro"><div class="panel"><div class="small">OMNIUS SYSTEMS · INCIDENT 001</div><h2>THE FIRST BREACH</h2><p>A human-built defense network has gone dark. Your systems cannot override it. Advance, study its defenses, and reach the transit gate.</p><p><span class="key">A</span> <span class="key">D</span> move · <span class="key">SPACE</span> jump · <span class="key">J</span> strike · <span class="key">K</span> heavy attack</p><button id="start">ENTER THE ARRAY</button></div></div>
+<div class="overlay" id="end" hidden><div class="panel"><div class="small">AEGIS TRANSIT ARRAY</div><h2 id="endTitle">SIGNAL REACHED</h2><p id="endText">The defense network is still active. Omnius has found a way through.</p><button id="again">PLAY AGAIN</button></div></div>
+</div>
+<div class="touch"><div class="touchgroup"><button data-hold="left">◀</button><button data-hold="right">▶</button></div><div class="touchgroup"><button data-tap="jump">JUMP</button><button data-tap="light">STRIKE</button><button data-tap="heavy">HEAVY</button></div></div>
+</section>
+<div class="footer"><div class="controls"><span><b>MOVE</b> <span class="key">A</span> <span class="key">D</span> / arrows</span><span><b>JUMP</b> <span class="key">SPACE</span></span><span><b>STRIKE</b> <span class="key">J</span></span><span><b>HEAVY</b> <span class="key">K</span></span><span><b>RESTART</b> <span class="key">R</span></span></div><span>Built to test the new visual direction · No editor or download required</span></div>
+</main>
+<script>
+(()=>{
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+const W=960,H=540,worldW=2420,ground=438;
+const ui={healthFill:document.getElementById('healthFill'),healthText:document.getElementById('healthText'),objective:document.getElementById('objective'),intro:document.getElementById('intro'),end:document.getElementById('end'),endTitle:document.getElementById('endTitle'),endText:document.getElementById('endText')};
+const keys=new Set(),held=new Set();let state='intro',last=0,camera=0,elapsed=0,shake=0,flash=0,particles=[],projectiles=[],enemies=[],player;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
+const poly=(pts,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);ctx.closePath();ctx.fill()};
+function reset(){player={x:100,y:ground-92,vx:0,vy:0,w:42,h:92,hp:100,face:1,onGround:true,attack:0,attackType:'',attackHit:false,invuln:0,anim:0,airDash:0};camera=0;elapsed=0;shake=0;flash=0;particles=[];projectiles=[];enemies=[makeEnemy(710,0),makeEnemy(1290,1)];state='intro';ui.healthFill.style.width='100%';ui.healthText.textContent='100%';ui.objective.innerHTML='OBJECTIVE: <b>Reach the signal gate</b>';ui.intro.hidden=false;ui.end.hidden=true}
+function makeEnemy(x,type){return {x,y:ground-64,w:42,h:64,hp:type?115:85,max:type?115:85,type,face:-1,attack:1.4+Math.random(),stun:0,dead:false,anim:0}}
+function burst(x,y,color,n=10){for(let i=0;i<n;i++)particles.push({x,y,vx:(Math.random()-.5)*260,vy:(Math.random()-.7)*250,life:.25+Math.random()*.55,max:.8,color,size:2+Math.random()*3})}
+function startAttack(type){if(state!=='play'||player.attack>0)return;player.attack=type==='heavy'?.55:.34;player.attackType=type;player.attackHit=false;player.anim=0}
+function hit(e,damage,force){if(e.dead||e.stun>0)return;e.hp-=damage;e.stun=.34;e.x+=player.face*force;shake=5;flash=.12;burst(e.x+e.w/2,e.y+25,'#54eaff',12);if(e.hp<=0){e.dead=true;burst(e.x+e.w/2,e.y+e.h/2,'#ff536d',26);ui.objective.innerHTML='OBJECTIVE: <b>Defense unit neutralized</b>'}}
+function jump(){if(state==='play'&&player.onGround){player.vy=-510;player.onGround=false;burst(player.x+20,ground-3,'#63dffb',6)}}
+function attack(){if(state!=='play'||player.attack<=0)return;const range=player.attackType==='heavy'?90:76;enemies.forEach(e=>{if(e.dead||player.attackHit)return;const dx=(e.x+e.w/2)-(player.x+player.w/2);if(Math.abs(dx)<range&&dx*player.face> -12&&Math.abs((e.y+e.h)-(player.y+player.h))<70){hit(e,player.attackType==='heavy'?62:38,player.attackType==='heavy'?44:24);player.attackHit=true}})}
+function inputAction(k){if(k===' '||k==='space'){jump();return}if(k==='j'){startAttack('light');return}if(k==='k'){startAttack('heavy');return}if(k==='r'){reset();state='play';ui.intro.hidden=true}}
+function update(dt){if(state!=='play')return;elapsed+=dt;player.anim+=dt*9;player.attack=Math.max(0,player.attack-dt);player.invuln=Math.max(0,player.invuln-dt);if(player.attack>0)attack();
+let dir=(keys.has('d')||keys.has('arrowright')||held.has('right')?1:0)-(keys.has('a')||keys.has('arrowleft')||held.has('left')?1:0);if(dir){player.face=dir;player.vx+=dir*1900*dt}else player.vx*=Math.pow(.0008,dt);player.vx=clamp(player.vx,-255,255);player.x=clamp(player.x+player.vx*dt,0,worldW-100);
+player.vy+=1320*dt;player.y+=player.vy*dt;if(player.y+player.h>=ground){if(!player.onGround&&player.vy>160)burst(player.x+20,ground-2,'#69dff9',9);player.y=ground-player.h;player.vy=0;player.onGround=true}else player.onGround=false;
+enemies.forEach(e=>{if(e.dead)return;e.anim+=dt*6;e.stun=Math.max(0,e.stun-dt);if(e.stun>0)return;const dx=(player.x+20)-(e.x+20);e.face=dx<0?-1:1;if(Math.abs(dx)<310){e.x+=Math.sign(dx)*Math.min(55*dt,Math.abs(dx))}if(Math.abs(dx)<52&&Math.abs(player.y-e.y)<75){e.attack-=dt;if(e.attack<=0&&player.invuln<=0){player.hp-=10;player.invuln=.85;player.vx=-e.face*190;shake=8;burst(player.x+20,player.y+48,'#ff526d',10);e.attack=1.5}}});
+projectiles=projectiles.filter(p=>{p.x+=p.vx*dt;p.life-=dt;if(Math.abs(p.x-(player.x+20))<18&&p.life>0&&player.invuln<=0){player.hp-=8;player.invuln=.7;return false}return p.life>0});
+particles=particles.filter(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=500*dt;p.life-=dt;return p.life>0});
+camera=clamp(player.x-300,0,worldW-W);shake=Math.max(0,shake-30*dt);flash=Math.max(0,flash-dt);
+if(player.hp<=0){state='end';ui.endTitle.textContent='SYSTEM FAILURE';ui.endText.textContent='The defense array overwhelmed Omnius. Adaptation is required. Try again.';ui.end.hidden=false}
+if(player.x>worldW-210){state='end';ui.endTitle.textContent='SIGNAL REACHED';ui.endText.textContent='Omnius reaches the sealed transit gate. The human-built defense remains active — but its architecture is no longer entirely unknown.';ui.end.hidden=false}
+ui.healthFill.style.width=clamp(player.hp,0,100)+'%';ui.healthText.textContent=Math.max(0,Math.ceil(player.hp))+'%';
+}
+function background(){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#071529');g.addColorStop(.55,'#0b2840');g.addColorStop(1,'#081522');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+for(let layer=0;layer<3;layer++){const par=[.12,.28,.48][layer],step=[170,230,310][layer],offset=-(camera*par%step);for(let x=offset-step;x<W+step;x+=step){const base=[350,385,416][layer],height=[190,245,110][layer];rect(x,base-height,step-16,height,['#0a2035','#0c2b43','#10364c'][layer]);rect(x+18,base-height+15,step-54,3,'#1b536c');for(let y=base-height+32;y<base-20;y+=25)for(let wx=x+20;wx<x+step-32;wx+=34)rect(wx,y,8,12,layer===2?'#23647b':'#153e59');if(layer===1){rect(x+step-38,base-height-24,4,24,'#3ed7ed');rect(x+step-44,base-height-27,16,3,'#3ed7ed')}}}
+rect(0,ground,W,H-ground,'#07111e');rect(0,ground,W,5,'#43d8ed');for(let x=-(camera%120);x<W;x+=120){rect(x,ground+15,78,2,'#16415a');rect(x+14,ground+34,28,3,'#0d2c41')}
+for(let x=-(camera*.7%280);x<W;x+=280){rect(x+30,90,2,220,'#1b5a72');rect(x+22,90,18,3,'#49dff4');rect(x+12,300,38,2,'#1c667e')}
+}
+function drawCape(x,y,t,face,scale=1){ctx.save();ctx.translate(x,y);ctx.scale(face*scale,scale);const wave=Math.sin(t*5)*7;poly([[0,8],[-14,13],[-38,28+wave],[-57,69+wave],[-31,60+wave],[-8,42],[5,25]],'#781c39');poly([[-8,13],[-22,23],[-44,49+wave],[-31,46+wave],[-9,31]],'#d33253');rect(-10,8,9,8,'#f05b70');ctx.restore()}
+function drawOmnius(){const p=player,x=Math.round(p.x-camera),y=Math.round(p.y),face=p.face,t=p.anim;ctx.save();ctx.translate(x+21,y);ctx.scale(1,1);const bob=p.onGround?Math.sin(t)*1.5:0;ctx.translate(0,bob);
+rect(-9,88,25,5,'#020a14');drawCape(0,13,t,face,1);
+const stride=Math.abs(p.vx)>30?Math.sin(t*1.5)*7:0;const leg= p.onGround?stride:0;
+poly([[-12,59],[-3,58],[-5,78+leg],[-12,86+leg],[-20,86+leg],[-19,80],[-12,77]],'#687f91');poly([[3,58],[13,59],[14,78-leg],[22,83-leg],[20,89-leg],[6,87-leg],[2,79]],'#8fa5b6');poly([[-19,82+leg],[-8,82+leg],[-5,90+leg],[-24,90+leg]],'#d9e6ed');poly([[8,83-leg],[19,82-leg],[26,89-leg],[5,90-leg]],'#d9e6ed');
+poly([[-15,25],[13,24],[17,56],[9,65],[-13,64],[-20,54]],'#26394b');poly([[-17,26],[-10,18],[11,18],[18,28],[11,50],[0,56],[-12,49]],'#e2e9ed');poly([[-13,28],[-7,22],[9,22],[14,29],[8,42],[-8,42]],'#91a8b8');poly([[-8,26],[5,26],[9,35],[-9,35]],'#1c3449');poly([[-6,29],[5,29],[6,33],[-7,33]],'#50e9ff');rect(-3,45,8,8,'#27dff5');rect(-1,47,4,4,'#eaffff');
+poly([[-18,25],[-29,28],[-34,44],[-29,51],[-20,46],[-14,35]],'#d8e2e8');poly([[-31,42],[-39,46],[-38,55],[-29,58],[-23,51]],'#9db1be');poly([[15,25],[25,27],[31,41],[26,49],[17,44],[11,34]],'#d8e2e8');poly([[25,41],[34,44],[35,53],[27,57],[21,49]],'#a9bbc7');poly([[-37,51],[-27,52],[-25,60],[-34,64],[-40,59]],'#e1e8ec');poly([[26,50],[36,49],[40,58],[34,64],[25,60]],'#e1e8ec');
+poly([[-10,4],[-7,-4],[7,-4],[13,4],[10,20],[-10,20],[-15,12]],'#dfe8ed');poly([[-11,5],[-6,-1],[7,-1],[12,6],[7,15],[-8,15]],'#283c4d');poly([[-8,7],[8,7],[8,11],[-8,11]],'#e13d59');rect(-8,8,16,3,'#ff526c');rect(-3,-3,6,4,'#b9e9f4');
+if(p.attack>0){const reach=p.attackType==='heavy'?57:46;const ax=face*(24+reach*.45);poly([[face*22,30],[ax,25],[ax+face*8,31],[face*22,42]],'#dce6eb');poly([[ax-4,24],[ax+face*10,22],[ax+face*13,34],[ax,39]],'#a8bdc9');if(p.attackType==='heavy'){ctx.globalAlpha=.75;poly([[ax,20],[ax+face*30,27],[ax+face*24,38],[ax,34]],'#4ceaff');ctx.globalAlpha=1}else{rect(ax+face*7,28,8,3,'#4ceaff')}}
+ctx.restore()}
+function drawEnemy(e){const x=Math.round(e.x-camera),y=Math.round(e.y);if(e.dead)return;ctx.save();ctx.translate(x+21,y);ctx.scale(e.face,1);rect(-21,62,44,5,'#020a15');poly([[-14,16],[12,16],[16,48],[10,59],[-12,59],[-17,47]],e.type?'#4d2d49':'#6d3446');poly([[-12,19],[-8,11],[9,11],[14,20],[10,34],[-10,34]],'#c1a3a8');poly([[-9,20],[9,20],[9,27],[-9,27]],'#331b2a');rect(-8,22,16,3,'#ff405e');poly([[-15,40],[-7,38],[-5,56],[-13,59]],'#9d9aa7');poly([[5,38],[14,40],[15,57],[7,58]],'#9d9aa7');poly([[-17,57],[-5,57],[-3,63],[-19,63]],'#d6c6c5');poly([[7,57],[18,57],[20,63],[5,63]],'#d6c6c5');poly([[-17,25],[-24,31],[-20,43],[-12,40]],'#9b8c9a');poly([[15,25],[23,31],[20,43],[13,40]],'#9b8c9a');rect(-17,-2,34,4,'#251a2a');rect(-17,-2,34*(e.hp/e.max),4,'#ff536c');ctx.restore()}
+function draw(){ctx.save();if(shake)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);background();enemies.forEach(drawEnemy);drawOmnius();particles.forEach(p=>{ctx.globalAlpha=clamp(p.life/p.max,0,1);rect(p.x-camera,p.y,p.size,p.size,p.color)});ctx.globalAlpha=1;
+const gateX=worldW-130-camera;rect(gateX,185,18,253,'#164a65');rect(gateX-14,185,46,7,'#54eaff');rect(gateX-8,202,34,3,'#a9f6ff');for(let y=220;y<430;y+=28)rect(gateX-6,y,30,2,'#287b94');
+if(flash){ctx.globalAlpha=flash*1.7;rect(0,0,W,H,'#9ff8ff');ctx.globalAlpha=1}ctx.restore();
+}
+function loop(ts){const dt=Math.min((ts-last)/1000||0,.033);last=ts;if(state==='play')update(dt);draw();requestAnimationFrame(loop)}
+window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if([' ','arrowleft','arrowright','arrowup','arrowdown'].includes(k))e.preventDefault();if(!keys.has(k)){keys.add(k);if(k===' '||k==='j'||k==='k'||k==='r')inputAction(k)}});window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>{keys.clear();held.clear()});
+document.getElementById('start').onclick=()=>{reset();state='play';ui.intro.hidden=true};document.getElementById('again').onclick=()=>{reset();state='play';ui.intro.hidden=true};
+document.querySelectorAll('[data-hold]').forEach(b=>{const k=b.dataset.hold;['pointerdown'].forEach(ev=>b.addEventListener(ev,e=>{e.preventDefault();held.add(k)}));['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>held.delete(k)))});
+document.querySelectorAll('[data-tap]').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();const k=b.dataset.tap;if(k==='jump')jump();if(k==='light')startAttack('light');if(k==='heavy')startAttack('heavy')}));
+reset();requestAnimationFrame(loop);
+})();
+</script>
+</body></html>
