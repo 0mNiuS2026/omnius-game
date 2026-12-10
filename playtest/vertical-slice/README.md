@@ -50,3 +50,12 @@ A redesigned transit megastructure with seven defense units, eight elevated trav
 - Added four distinct transit districts with separate material palettes: cold blue transit, oxidized teal, amber-lit service works and violet data-vault architecture. Raised platforms inherit their district's material and lighting accents.
 - Flight/hover remains a future mobility unlock; the current playtest uses double jump so the elevated route is reachable without introducing a permanent flight ability yet.
 - Manual playtesting is still required to tune the jumps and validate every route.
+
+
+## Movement and articulated combat pass
+
+- Reduced Omnius's top movement speed from 340 to 215 world units/second and lowered horizontal acceleration. Attack input adds less horizontal impulse. Defense-unit pursuit speed is reduced as well.
+- Replaced the rigid arm/leg extension poses with curved, jointed limb animation: upper arm and forearm articulate around a visible elbow; thighs and shins bend around knee pivots; fists and boots follow the animated wrist/ankle positions.
+- Added coordinated torso lean and rotation during wind-up, strike and recovery. The shoulder line, chest, waist and hips now move together instead of leaving the body static while a limb sticks out.
+- Added a counter-swinging far arm, alternating leg gait, and cape trailing motion during locomotion. The full character pose is mirrored with facing direction.
+- The animation is still procedural Canvas work, not a final hand-authored sprite atlas. Manual visual and control testing is needed to assess whether the new articulation reads naturally.
