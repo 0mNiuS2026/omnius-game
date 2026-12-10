@@ -159,35 +159,31 @@ function drawOmnius(){
  poly([[-13,0],[13,0],[12,12],[5,18],[-7,18],[-14,11]],'#9eafbd');
  poly([[-8,2],[8,2],[7,12],[0,16],[-7,12]],'#435d72');
  rect(-4,4,8,3,'#52eaff');
- // Chest silhouette: broad pectorals, tapered abdomen and separate plates.
- poly([[-19,-36],[-12,-43],[11,-43],[20,-34],[18,-8],[12,2],[-12,2],[-20,-10]],'#263d52');
- poly([[-18,-34],[-10,-41],[-1,-39],[-3,-22],[-15,-17],[-21,-24]],'#eef3f5');
- poly([[2,-39],[12,-40],[19,-32],[17,-20],[7,-16],[2,-25]],'#d4e0e7');
- poly([[-12,-33],[-6,-38],[0,-35],[0,-19],[-11,-16],[-17,-24]],'#c4d2dc');
- poly([[2,-35],[10,-37],[15,-29],[12,-19],[3,-17],[1,-24]],'#f4f7f8');
- // Defined abdominal segments instead of one dark belly mass.
- poly([[-11,-14],[11,-14],[12,-2],[7,5],[-8,5],[-13,-2]],'#637d91');
- poly([[-8,-12],[-1,-12],[-1,-4],[-7,-3]],'#dce6eb');
- poly([[2,-12],[9,-12],[8,-3],[2,-2]],'#c3d2dc');
- poly([[-7,-1],[7,-1],[6,6],[-6,6]],'#a6b8c5');
- // Reactor, sternum ribs and branching energy channels.
- poly([[-6,-34],[6,-34],[9,-25],[5,-14],[0,-10],[-6,-15],[-9,-25]],'#102b40');
- poly([[-3,-31],[3,-31],[6,-25],[3,-17],[0,-14],[-4,-18],[-6,-25]],'#35dff5');
- rect(-2,-29,4,10,'#d8fcff');rect(-1,-16,3,4,'#4beaff');
- poly([[-13,-32],[-8,-28],[-10,-18],[-15,-16]],'#4ceaff');
- poly([[13,-32],[8,-28],[10,-18],[15,-16]],'#4ceaff');
+ // Side-on torso: narrow rib cage, forward breastplate and tapered abdominal side armor.
+ poly([[-12,-39],[-4,-44],[11,-41],[20,-32],[23,-13],[17,3],[-9,4],[-16,-9]],'#263d52');
+ poly([[-8,-39],[2,-42],[13,-37],[19,-27],[17,-17],[5,-16],[-5,-23]],'#e6edf1');
+ poly([[4,-35],[15,-32],[19,-23],[14,-17],[4,-19]],'#aebfca');
+ // A single visible side-abdominal plate gives the torso a readable profile.
+ poly([[-8,-17],[12,-17],[16,-5],[9,5],[-7,3],[-12,-5]],'#637d91');
+ poly([[-4,-14],[8,-14],[11,-5],[3,0],[-5,-3]],'#dce6eb');
+ poly([[1,-2],[11,-2],[9,5],[-1,5]],'#a6b8c5');
+ // Reactor is set into the visible side of the chest, not centered like a front-facing emblem.
+ poly([[5,-34],[14,-31],[16,-24],[11,-18],[4,-22],[2,-29]],'#102b40');
+ poly([[7,-32],[12,-29],[13,-24],[10,-21],[6,-24],[5,-29]],'#35dff5');
+ rect(8,-30,3,7,'#d8fcff');rect(10,-20,3,3,'#4beaff');
+ poly([[-9,-31],[-4,-29],[-5,-19],[-11,-17]],'#4ceaff');
  // Shoulder armor and collar.
- poly([[-17,-39],[-25,-37],[-33,-29],[-31,-18],[-21,-15],[-15,-24]],'#9eb2c1');
- poly([[-20,-36],[-26,-32],[-29,-24],[-23,-21],[-17,-28]],'#edf3f6');
- poly([[17,-39],[25,-37],[33,-29],[31,-18],[21,-15],[15,-24]],'#c5d4de');
- poly([[20,-36],[26,-32],[29,-24],[23,-21],[17,-28]],'#f4f7f8');
+ poly([[-13,-39],[-22,-35],[-25,-25],[-19,-17],[-9,-20],[-5,-31]],'#8299aa');
+ poly([[-16,-35],[-21,-30],[-19,-24],[-12,-27]],'#c7d4dd');
+ poly([[10,-39],[20,-36],[27,-27],[25,-18],[14,-15],[7,-25]],'#dce6eb');
+ poly([[15,-35],[22,-30],[22,-25],[14,-27]],'#f4f7f8');
  // Neck and helmet.
  poly([[-8,-47],[-7,-54],[7,-54],[9,-46],[5,-40],[-5,-40]],'#536b7e');
  rect(-5,-51,10,5,'#172d42');rect(-3,-50,6,2,'#51eaff');
- poly([[-13,-57],[-8,-64],[8,-64],[14,-57],[12,-44],[7,-39],[-8,-40],[-15,-48]],'#dce6eb');
- poly([[-10,-56],[-6,-61],[7,-61],[11,-55],[8,-45],[-8,-45],[-12,-50]],'#293f54');
- poly([[-9,-54],[9,-54],[10,-50],[-9,-49]],'#df3b58');rect(-8,-53,16,3,'#ff6077');
- poly([[-12,-58],[-7,-64],[7,-64],[13,-58],[8,-56],[-8,-56]],'#f7f9fa');
+ poly([[-10,-58],[-4,-65],[8,-63],[15,-56],[13,-45],[5,-40],[-8,-43],[-14,-50]],'#dce6eb');
+ poly([[-7,-57],[3,-61],[11,-56],[10,-48],[1,-45],[-9,-49]],'#293f54');
+ poly([[5,-56],[15,-54],[14,-49],[5,-49]],'#df3b58');rect(6,-54,9,3,'#ff6077');
+ poly([[-9,-59],[-4,-64],[8,-62],[14,-56],[6,-57],[-6,-55]],'#f7f9fa');
  // Articulated arms: curved upper-arm and forearm segments with visible elbow pivots.
  const drawSegment=(a,b,c,d,w)=>{ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#20384d';ctx.lineWidth=w+5;ctx.beginPath();ctx.moveTo(a,b);ctx.quadraticCurveTo((a+c)/2,(b+d)/2-2,c,d);ctx.stroke();ctx.strokeStyle='#d9e4eb';ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(a,b);ctx.quadraticCurveTo((a+c)/2,(b+d)/2-2,c,d);ctx.stroke();ctx.strokeStyle='#8299aa';ctx.lineWidth=Math.max(2,w*.28);ctx.beginPath();ctx.moveTo(a+1,b+1);ctx.quadraticCurveTo((a+c)/2,(b+d)/2-2,c+1,d+1);ctx.stroke()};
  const shoulderY=-29;
@@ -196,9 +192,9 @@ function drawOmnius(){
  const fistX=34+Math.sin(punchAngle)*29,fistY=-14-Math.cos(punchAngle)*12;
  // Far arm swings back during movement and counterbalances heavy kicks.
  const farSwing=strike?-.18:stride*.34;
- drawSegment(-22,shoulderY,-31+farSwing*8,-15,11);
+ drawSegment(-15,shoulderY,-24+farSwing*5,-15,9);
  ctx.fillStyle='#40596e';ctx.beginPath();ctx.arc(-31+farSwing*8,-15,6,0,Math.PI*2);ctx.fill();
- drawSegment(-31+farSwing*8,-15,-34+farSwing*13,0,9);
+ drawSegment(-24+farSwing*5,-15,-27+farSwing*8,0,7);
  poly([[-39+farSwing*13,-3],[-29+farSwing*13,-3],[-27+farSwing*13,4],[-38+farSwing*13,5]],'#c6d4de');
  // Near arm changes from guard to curved punch, driven by shoulder, elbow and wrist.
  drawSegment(22,shoulderY,elbowX,elbowY,12);
@@ -230,7 +226,7 @@ function drawOmnius(){
   ctx.restore();
  };
  const kickAngle=strike&&heavy?kick:0;
- drawLeg(-8,Math.PI,false);
+ drawLeg(-9,Math.PI*.72,false);
  if(kickAngle>0){
   const chamber=kickAngle;
   const kneeX=8+Math.sin(chamber*.72)*28,kneeY=39-Math.sin(chamber*.72)*12;
@@ -240,7 +236,7 @@ function drawOmnius(){
   drawSegment(kneeX,kneeY,footX,footY,10);
   poly([[footX-8,footY-5],[footX+8,footY-5],[footX+14,footY+2],[footX+10,footY+8],[footX-11,footY+7]],'#dce6eb');
   rect(footX+1,footY-1,8,3,'#50eaff');
- }else drawLeg(8,0,true);
+ }else drawLeg(7,Math.PI*.12,true);
  ctx.restore();
  // Small mechanical details respond to facing and body angle.
  ctx.save();ctx.translate(0,0);ctx.restore();
