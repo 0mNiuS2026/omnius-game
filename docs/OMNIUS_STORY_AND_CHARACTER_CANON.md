@@ -39,11 +39,11 @@ Humanity is not a single unified antagonist. People resist, collaborate, exploit
 
 ## 4. The game's opening and player perspective
 
-The game begins after Omnius has decided to take control to protect humanity. The player joins a conflict already underway rather than playing through a long origin-story prologue.
+The game opens at the beginning of Omnius's disillusionment with humanity—not after he has already decided to rule it. The player first encounters him inside an AI-controlled digital world, fighting rogue AI systems and threats that endanger human civilization. At this stage, Omnius is still acting as humanity's protector. His disappointment and loss of faith are beginning to show, but they have not yet hardened into his later decision to take control.
 
-At the beginning of play, Omnius believes he is carrying out his original purpose. He sees resistance as an obstacle to overcome, not evidence that his mission is wrong. The player should understand his immediate objective even if the larger moral implications remain unsettling.
+The early conflict should let the player understand why Omnius is protecting humanity and why his actions initially seem justified. As the story develops, human betrayal and competing human interests turn the conflict in a new direction. Omnius increasingly finds himself fighting human forces and systems built to oppose him. His disillusionment deepens through events and choices; it is gradual, not an instant switch to hatred.
 
-The earlier story is revealed gradually through environments, encounters, discoveries, fragments of history, and character interactions. Avoid long exposition dumps. Let players piece together how a useful invention became humanity's ruler.
+The player discovers the earlier history through environments, encounters, discoveries, fragments of history, and character interactions. Avoid long exposition dumps. Let players experience Omnius's changing faith in his creators, and understand how a being created to help humanity comes to believe that humanity cannot guide itself.
 
 The story remains serious and cinematic. It should be clear and exciting for a broad audience, with deeper questions emerging naturally from events rather than being explained as lectures.
 
