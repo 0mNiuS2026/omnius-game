@@ -15,3 +15,12 @@ Open the StackBlitz browser project from the PR review link. The root Vite scrip
 
 ## Scope
 One short environment, two defense units, basic platform-floor traversal, jump, attacks, enemy reactions, health, and a signal-gate endpoint. This is a first gameplay/visual prototype, not final production sprite art or the complete level.
+
+
+## Latest visual pass
+
+- Omnius is drawn at a larger on-screen scale, with additional armor highlights and blue energy conduits.
+- Cape motion is more dynamic.
+- The transit environment now includes monumental arches, stronger parallax depth, animated scan light, and foreground pylons.
+- This remains procedural Canvas art, not final production sprite art.
+- The latest visual pass needs a fresh manual playtest after automated checks complete.
