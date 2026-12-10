@@ -346,3 +346,5 @@ Create a small visual/gameplay experiment for one environment. Compare its feel 
 - Rebuilt environment architecture with monumental transit arches, elevated cross-spans, layered skyline towers, service gantries, foreground pylons and understructure.
 - Latest PR #8 head: `a306fb1dee9fad66a38e6b8b829e3bce55606aed`. PR remains open and unmerged; `main` and the legacy prototype remain unchanged.
 - Latest rebuild has not yet been manually playtested. Automated checks are pending/need verification. Character remains procedural Canvas art; production sprite atlas and expanded combat moves are not yet integrated.
+
+- Final sprite-ground alignment follow-up on the same PR branch: `1bbd27256a8004b8f3440b9c7db5c75c33f22f2b` (Omnius's enlarged sprite aligned to the new ground plane). PR remains open/unmerged.
