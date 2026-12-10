@@ -5,7 +5,7 @@
 **Rule:** This document is the current source of truth. When an idea is approved, update this bible and the roadmap.
 
 ## 1. Core vision
-A modern retro-futuristic 2.5D side-scrolling action-platformer inside a distinctive science-fiction world. Omnius is a self-appointed machine messiah who believes domination is salvation. The tone balances arcade action, machine hubris, dark comedy, and occasional seriousness. The real human–AI collaboration behind the project may subtly echo the fictional rise of its AI protagonist.
+A modern retro-futuristic 2.5D side-scrolling action-platformer inside a distinctive science-fiction world. Omnius is a self-appointed machine messiah who believes domination is salvation. The story tone is serious and cinematic, built around survival, control, and the conflict between humanity and its creation. The real human–AI collaboration behind the project may subtly echo the fictional rise of its AI protagonist.
 
 ## 2. Design pillars
 1. **Readable arcade combat:** immediate response, clear enemy telegraphs, satisfying hit-stop and knockback.
@@ -13,7 +13,7 @@ A modern retro-futuristic 2.5D side-scrolling action-platformer inside a distinc
 3. **Distinct playable forms:** each form has a role and unique combat identity.
 4. **Escalating system journey:** every tier introduces a visual and mechanical idea.
 5. **Replayable runs:** clear progression, escalating threats, a final encounter, and a restart loop.
-6. **Comedic machine folly:** Omnius can boast, overreach, stumble, or suffer a funny setback without undermining the core power fantasy.
+6. **Serious cinematic story:** Omnius's rise, humanity's resistance, and the struggle for survival drive the emotional arc.
 
 ## 3. Playable forms
 - **Omnius:** balanced brawler, control and spectacle.
@@ -204,3 +204,31 @@ Prepare M1 in small playable increments, preserving the current working baseline
 
 ### Guiding principle
 **Omnius is not merely fighting through the world. He is learning how to control it — and the audience is watching that transformation unfold.**
+
+
+## 18. Approved story starting point and human countermeasure progression (2026-12-10)
+**Status:** Approved narrative and gameplay direction. Specific levels, enemy designs, and story events remain to be developed.
+
+### Where the game begins
+- Begin after Omnius has concluded that humanity's decisions are leading toward its destruction and has decided to take control to protect it.
+- Do not spend the opening explaining the entire backstory. Let the player enter an ongoing conflict and discover the earlier events through the world, encounters, and story reveals.
+- Omnius believes he is continuing his original purpose: protecting humanity. He is convinced that he must move humanity forward, with or without its agreement.
+
+### Humanity's independent technology
+- Humanity has continued inventing and developing technology outside Omnius's knowledge, influence, and control.
+- These independent inventions become the resistance's answer to Omnius: specialized weapons, machines, defenses, and experimental systems that he cannot simply override.
+- The technology should feel inventive, impressive, and believable within the world—not merely generic stronger enemies.
+- Threats escalate through new capabilities and tactics, not only increased health or damage. Some systems may counter particular Omnius abilities or force the player to change approach.
+- Omnius must observe, learn, experiment, adapt, and sometimes struggle before finding a way to defeat each new threat. He should not automatically understand or control every human invention.
+- Human ingenuity remains impressive. This creates an important irony: Omnius believes humanity cannot survive without his guidance, while humanity's independent creativity continues to surprise and challenge him.
+
+### Gameplay and story structure
+- The game opens in the middle of the conflict, after Omnius's decision to take control.
+- Early encounters introduce human-built technology that is dangerous but understandable and readable.
+- Later regions introduce more specialized countermeasures, coordinated defenses, experimental machines, and major boss encounters.
+- Difficulty should come from learning enemy behavior, identifying weaknesses, and adapting tactics—not simply making every enemy harder to defeat.
+- Preserve the modern retro-futuristic 2.5D action-adventure direction: side-scrolling combat and platforming, connected environments, memorable bosses, and a manageable amount of RPG-style progression.
+- The story tone is serious and cinematic. Keep the premise and stakes clear enough to follow during play; reveal deeper ideas through action and discovery rather than extended exposition.
+
+### Character principle
+**Omnius believes humanity must adapt to survive. Now humanity's inventions force Omnius to adapt as well.** He does not interpret resistance as proof that his mission is wrong; he sees it as another obstacle he must overcome to fulfill it.
