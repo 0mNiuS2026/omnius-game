@@ -180,3 +180,33 @@ A viewer should be able to distinguish punches, kicks, the airborne launcher, an
 - Keyboard controls remain available. Keyboard, pointer, and controller directional state are kept independent so controller polling does not cancel keyboard movement.
 - Added smoke-test coverage for the mouse/touch action pad. Controller hardware mapping is implemented using the browser standard Gamepad API; automated CI does not emulate a physical controller, so test with a connected gamepad in the browser.
 - Changes remain on `m1/physical-combo-foundation`; main is unchanged.
+
+
+## M2 living-character and jump checkpoint — 2026-12-09
+
+### User feedback addressed
+The M1 animation pass still read as lines and circles for the limbs, with insufficient idle life, repetitive attack silhouettes, and no player-controlled jump. M2 is a focused rebuild of the character renderer and core physical movement rather than another attack-label pass.
+
+### Implemented on branch `m2/living-character-jump-combat`
+- Rebuilt Omnius with filled, layered armor forms: plated thighs and greaves, shaped boots, pelvis/abdomen, broad chest and shoulder armor, forearm plates, gauntlets, helmet/visor, and a multi-panel animated cape.
+- Added continuous idle breathing, chest/core pulsing, subtle head/torso motion, cape sway, and a distinct locomotion cycle.
+- Added different visual poses for jab, cross, hook, side kick, backfist, axe kick, launcher, and kick rush.
+- Added player-controlled jump with takeoff, airborne state, gravity, landing compression, and mouse/touch plus controller support (Space / LB).
+- Uppercut now visibly lifts Omnius while launching the enemy; enemies use filled armor silhouettes too.
+- Preserved existing keyboard, mouse/touch, controller, Atomic, finisher, restart, and stage systems.
+
+### Verification status
+- Added smoke-test assertions for the player jump/landing cycle and updated the launcher pose assertion.
+- Browser CI has not yet been run for this M2 branch; do not describe the implementation as tested until the workflow completes successfully.
+- Physical controller input still requires a real controller/browser test.
+- This is still procedural Canvas prototype art, not final production sprite animation. The intent is to establish a more readable solid-character foundation before expanding combat further.
+
+### Next review standard
+Judge the character without HUD labels: Omnius should read as a solid armored robot while idle, walking, jumping, punching, kicking, and launching an enemy. If the silhouettes still do not read, revise the art and pose timing before adding more features.
+
+
+## M2 test-harness correction — 2026-12-09
+
+- Corrected a malformed newline escape in `tests/smoke.mjs` that had placed the jump assertions inside a single-line comment.
+- The smoke test now executes the Space-key jump, waits for the airborne state, and then waits for the grounded state.
+- This is a test-harness correction only; it does not itself establish that jump passes. Inspect the GitHub Actions run triggered by this commit before calling M2 verified.
