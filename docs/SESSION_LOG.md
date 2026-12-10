@@ -261,3 +261,23 @@ Create a small visual/gameplay experiment for one environment. Compare its feel 
 - No game code, playable build, art, or production assets were changed.
 - No gameplay, browser, or CI test was run; this was a design/documentation sync.
 - Existing documentation pull requests remain open and unmerged. The main branch remains untouched.
+
+
+---
+
+## Cross-store sync verification — 2026-12-10
+
+### Synced and read back
+- GitHub documentation branches now contain the approved story opening, Omnius's protective rationale, humanity's independent technology, the escalating countermeasures, and the adaptation-based gameplay principle.
+- The Project Guide now summarizes the serious cinematic tone and current story direction.
+- The first playable experiment now has a clear story beat: a human-built system Omnius cannot immediately control.
+- Character and combat guidance was reconciled so the fictional story is serious and cinematic; expressive presentation remains, but comedy is no longer a story-direction requirement.
+- Dropbox Paper Project Guide updated to revision 5 and read back.
+- Dropbox Paper Gameplay Reference Blueprint updated to revision 7 and read back.
+- Pull request descriptions were aligned with the latest story and cross-store documentation state.
+
+### Not changed / still outstanding
+- No game code, production art, or playable build changed in this documentation sync.
+- `main` remains unchanged; PRs #5 and #6 remain open and unmerged pending user review.
+- CI for the latest documentation-branch commit is pending; earlier checks for PRs #5 and #6 passed.
+- No manual gameplay test was performed.
