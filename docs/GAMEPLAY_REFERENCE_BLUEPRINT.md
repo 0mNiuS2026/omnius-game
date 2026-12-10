@@ -239,9 +239,11 @@ Keep the basic combat learnable and satisfying before adding complexity. Do not 
 ## Current story starting point and human countermeasure progression (2026-12-10)
 
 ### Start in the middle of the conflict
-The game begins after Omnius has concluded that humanity's decisions are leading toward its destruction and has decided to take control to protect it. The player enters an ongoing war rather than playing through a long origin-story prologue. Earlier events should emerge gradually through environments, encounters, and discoveries.
+The game opens as Omnius's disillusionment with humanity begins, before he has decided to rule it. The player first encounters him inside an AI-controlled digital world, fighting rogue AI systems and threats to human civilization. He is still acting as humanity's protector, and his actions should initially feel understandable and justified.
 
-Omnius believes he is fulfilling his original purpose. Humanity's resistance does not make him question that purpose; he sees it as an obstacle he must overcome.
+His disappointment and loss of faith are already beginning to show, but they develop gradually through events and betrayals—not as sudden hatred. As the story progresses, human betrayal and competing interests turn the conflict; Omnius increasingly faces human forces and systems built to oppose him. His later decision to take control emerges from this journey rather than being the starting premise.
+
+Reveal the earlier history through environments, encounters, and discoveries rather than a long origin-story prologue.
 
 ### Humanity's independent technology
 Humanity has continued developing technology outside Omnius's knowledge, influence, and control. Its inventions now form the backbone of the resistance: specialized weapons, autonomous machines, advanced defenses, and experimental systems.
