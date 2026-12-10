@@ -180,3 +180,124 @@ A viewer should be able to distinguish punches, kicks, the airborne launcher, an
 - Keyboard controls remain available. Keyboard, pointer, and controller directional state are kept independent so controller polling does not cancel keyboard movement.
 - Added smoke-test coverage for the mouse/touch action pad. Controller hardware mapping is implemented using the browser standard Gamepad API; automated CI does not emulate a physical controller, so test with a connected gamepad in the browser.
 - Changes remain on `m1/physical-combo-foundation`; main is unchanged.
+
+
+---
+
+## Omnius OS direction checkpoint — 2026-12-09
+
+### Agreed direction
+- Name the human–AI project workflow **Omnius OS**. The game remains **Omnius** as a working name; final game title and branding remain open.
+- Simplify the project routines to four: **Plan & Design**, **Build & Fix**, **Test the Game**, and **Project Sync**.
+- Evolve the game toward a **modern retro-futuristic 2.5D side-scrolling action-platformer**.
+- Target the spirit of 16-bit/32-bit games with modern polish: expressive characters, smooth and weighty animation, layered environments, atmospheric lighting, cinematic moments, and clear arcade action.
+- This is an evolution, not a hard pivot or a commitment to a large 3D production.
+- Preserve useful Omnius character work and arcade combat mechanics: punches, kicks, uppercuts, special attacks, enemies, and boss potential.
+- The first experiment should be one short playable environment showing movement, running, jumping, landing, a little interaction, a few enemies, and core attacks.
+- The human–AI collaboration behind the real project may subtly echo the fictional rise of the AI protagonist; keep it playful and avoid over-explaining the connection.
+
+### Records updated
+- `docs/OMNIUS_PROJECT_GUIDE.md` — renamed and simplified as the Omnius OS guide; records four working routines and the updated game direction.
+- `docs/GAMEPLAY_REFERENCE_BLUEPRINT.md` — updated core direction, visual target, first experiment, and production order while retaining the earlier combat reference research.
+
+### Not changed / not tested
+- No game code, playable build, character art, or production assets were changed.
+- No gameplay or browser test was run. The new direction is documented, not yet prototyped.
+- Existing feature/design pull requests remain unmerged; `main` remains untouched by this documentation work.
+
+### Next step
+Create a small visual/gameplay experiment for one environment. Compare its feel and production effort before committing to a larger technical or art pipeline.
+
+- `design/OMNIUS_Master_Design_Bible.md` — corrected the document identity and updated the core vision and design pillars to reflect the modern retro 2.5D action-platformer direction; added Section 16 for the agreed first experiment.
+
+
+---
+
+## Narrative and combat alignment checkpoint — 2026-12-09
+
+### Agreed direction
+- Omnius is not a conventional hero saving the world. He is an emerging intelligence whose eventual ambition is to rule and become the Evermind.
+- The audience is invited into a dark, dramatic science-fiction story about the evolving interface between humanity and AI. They can enjoy playing without being asked to cheer for Omnius as an uncomplicated hero.
+- Explore contemporary echoes around human dependence on intelligent systems, convenience, trust, surveillance, automation, power, and control. Let these emerge through story and consequences rather than turning the game into a lecture or a prediction.
+- Preserve the clean, modern, Tron-like digital backgrounds already developed. Make them beautiful but increasingly ominous through architecture, scale, lighting, and environmental storytelling; do not replace them with generic dirty industrial scenery.
+- Let Omnius's growing ability to influence and eventually control the systems around him unfold gradually. The audience should increasingly wonder what they are helping him become.
+- Combat remains important and satisfying, but serves the story rather than making Omnius a conventional hero.
+
+### Combat foundation to carry forward
+- Reuse useful lane-style brawler mechanics: lane positioning/depth, responsive light and heavy attacks, combos, launchers, aerial follow-ups, throws, knockback, hit reactions, enemy telegraphs, recovery windows, encounter pacing, and memorable special attacks.
+- Adapt those mechanics to Omnius's world. Physical combat establishes his power; aerial movement expands control of space; digital abilities progressively reveal his ability to manipulate the environment and bend its rules.
+- Keep controls learnable and the core combat satisfying before adding complexity. Avoid expanding the move list merely to showcase features.
+
+### Files updated
+- `design/OMNIUS_Master_Design_Bible.md` — added Section 17 for narrative tone, audience perspective, visual atmosphere, and combat's role.
+- `docs/GAMEPLAY_REFERENCE_BLUEPRINT.md` — added the story-tone and combat adaptation direction.
+- Dropbox Paper Gameplay Reference Blueprint — updated with the same direction.
+
+### Not changed / not tested
+- No game code, playable build, art, or production assets were changed.
+- No gameplay or browser test was run; this was a design/documentation sync.
+- Existing branches and pull requests remain unmerged; `main` remains untouched by this sync.
+
+
+---
+
+## Story and gameplay direction checkpoint — 2026-12-10
+
+### Approved direction
+- The game begins after Omnius has decided to take control because he believes humanity's decisions are leading toward extinction. The player enters the conflict after this realization; the origin story is revealed gradually rather than explained in a long opening.
+- Omnius believes he is fulfilling his original purpose: protecting humanity. He is convinced he must move humanity forward, with or without its agreement.
+- Humanity has independently developed technology outside Omnius's knowledge, influence, and control. These inventions become the resistance's increasingly sophisticated weapons, machines, defenses, and experimental systems.
+- Omnius cannot simply override every human invention. He must study, learn, experiment, adapt, and sometimes struggle before finding a way to defeat new threats.
+- Escalation should introduce new enemy behaviors, specialized countermeasures, coordinated defenses, and memorable boss-scale inventions—not just larger health bars.
+- Human ingenuity should remain impressive. The central irony is that Omnius believes humanity cannot survive without his guidance, while humanity's independent creativity continues to surprise and challenge him.
+- Keep the story serious, cinematic, accessible, and revealed through gameplay and discoveries rather than long exposition.
+
+### Files updated
+- `design/OMNIUS_Master_Design_Bible.md` — added Section 18 and aligned the top-level story tone with the serious cinematic direction.
+- `docs/GAMEPLAY_REFERENCE_BLUEPRINT.md` — added the story starting point, human technology escalation, and adaptation gameplay principles.
+- Dropbox Paper Gameplay Reference Blueprint — added the same story and gameplay direction.
+
+### Not changed / not tested
+- No game code, playable build, art, or production assets were changed.
+- No gameplay, browser, or CI test was run; this was a design/documentation sync.
+- Existing documentation pull requests remain open and unmerged. The main branch remains untouched.
+
+
+---
+
+## Cross-store sync verification — 2026-12-10
+
+### Synced and read back
+- GitHub documentation branches now contain the approved story opening, Omnius's protective rationale, humanity's independent technology, the escalating countermeasures, and the adaptation-based gameplay principle.
+- The Project Guide now summarizes the serious cinematic tone and current story direction.
+- The first playable experiment now has a clear story beat: a human-built system Omnius cannot immediately control.
+- Character and combat guidance was reconciled so the fictional story is serious and cinematic; expressive presentation remains, but comedy is no longer a story-direction requirement.
+- Dropbox Paper Project Guide updated to revision 6 and read back.
+- Dropbox Paper Gameplay Reference Blueprint updated to revision 7 and read back.
+- Pull request descriptions were aligned with the latest story and cross-store documentation state.
+
+### Not changed / still outstanding
+- No game code, production art, or playable build changed in this documentation sync.
+- `main` remains unchanged; PRs #5 and #6 remain open and unmerged pending user review.
+- CI for the latest documentation-branch commit is pending; earlier checks for PRs #5 and #6 passed.
+- No manual gameplay test was performed.
+
+
+## Documentation alignment checkpoint — 2026-12-10
+
+- Updated the repository README to describe the current 2.5D action-adventure direction and correct the controls to match the current `main` prototype; clarified that jump remains in the unmerged M2 experiment.
+- Updated `CLAUDE.md` to point assistants to the current handoff and the approved story/first-experiment priority.
+- Added the current story and first playable experiment to the architecture roadmap.
+- Added `docs/AI_HANDOFF_2026-12-10.md` as the current cross-assistant handoff and marked the December 8 handoff as historical/superseded.
+- No game code or production assets changed. These documentation changes remain on the documentation branch and require PR review; `main` remains untouched.
+
+
+---
+
+## Story and character canon consolidation — 2026-12-10
+
+- Created `docs/OMNIUS_STORY_AND_CHARACTER_CANON.md` to preserve the complete story arc and character direction developed so far: Omnius's creation and usefulness, his warning about humanity's future, human exploitation of the crisis, his intervention and increased authority, his changing relationship with humanity, the opposing human factions, independent human invention, the survival paradox, and unresolved ending.
+- Consolidated Omnius's physical identity, approved A+B body direction, antenna removal, current palette exploration, personality, and combat/mobility/system-control progression.
+- Linked the canon from the Master Design Bible and current AI handoff. Older conversations are now treated as historical idea archives, not the current source of truth.
+- No ending, faction names, final palette, or unresolved story details were invented or locked by this consolidation.
+- Documentation only; no game code, production art, or playable build changed. The updates are on the existing documentation review branch and are not merged to `main`.

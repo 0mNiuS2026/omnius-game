@@ -1,3 +1,5 @@
+> **Historical snapshot:** This handoff reflects the project state as of December 8–9, 2026. It is superseded by [`AI_HANDOFF_2026-12-10.md`](./AI_HANDOFF_2026-12-10.md). Read the current handoff before continuing.
+
 # OMNIUS — AI Handoff Brief
 **Updated:** 2026-12-09  
 **Purpose:** Give another AI assistant (for example, Claude) enough context to continue the OMNIUS game project without relying on prior ChatGPT conversation history.

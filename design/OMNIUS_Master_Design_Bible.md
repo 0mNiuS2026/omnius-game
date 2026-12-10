@@ -1,11 +1,11 @@
-# OMNIUS // Wrath of Cobra Wall — Master Game Design Bible
+# Omnius — Master Game Design Bible
 
 **Status:** Living document  
-**Project format:** Browser-first HTML/Canvas arcade brawler  
+**Project format:** Browser-first HTML/Canvas prototype evolving toward a modern retro-futuristic 2.5D side-scrolling action-platformer  
 **Rule:** This document is the current source of truth. When an idea is approved, update this bible and the roadmap.
 
 ## 1. Core vision
-A 2.5D side-scrolling lane-brawler inside a computer system. OMNIUS is a self-appointed machine messiah who believes domination is salvation. The tone balances arcade action, machine hubris, dark comedy, and occasional seriousness.
+A modern retro-futuristic 2.5D side-scrolling action-platformer inside a distinctive science-fiction world. Omnius is a self-appointed machine messiah who believes domination is salvation. The story tone is serious and cinematic, built around survival, control, and the conflict between humanity and its creation. The real human–AI collaboration behind the project may subtly echo the fictional rise of its AI protagonist.
 
 ## 2. Design pillars
 1. **Readable arcade combat:** immediate response, clear enemy telegraphs, satisfying hit-stop and knockback.
@@ -13,7 +13,7 @@ A 2.5D side-scrolling lane-brawler inside a computer system. OMNIUS is a self-ap
 3. **Distinct playable forms:** each form has a role and unique combat identity.
 4. **Escalating system journey:** every tier introduces a visual and mechanical idea.
 5. **Replayable runs:** clear progression, escalating threats, a final encounter, and a restart loop.
-6. **Comedic machine folly:** Omnius can boast, overreach, stumble, or suffer a funny setback without undermining the core power fantasy.
+6. **Serious cinematic story:** Omnius's rise, humanity's resistance, and the struggle for survival drive the emotional arc.
 
 ## 3. Playable forms
 - **Omnius:** balanced brawler, control and spectacle.
@@ -82,7 +82,7 @@ The root `index.html` is an early playable combat slice with lane movement, basi
 - Primary color/armor reference: user-provided Omnius character sheet — blue/cyan helmet and energy conduits; red optic and chest core (antenna removed; see Section 13); dark navy/graphite body; warm gold armor; crimson cape with gold edging.
 - Visual inspiration: classic side-scrolling arcade beat-'em-ups, especially the muscular heroic anatomy, bold readable silhouettes, expressive poses, and physical impact associated with X-Men (1992 arcade game) and G.I. Joe: Wrath of Cobra. Borrow broad principles only; do not reproduce their characters, sprites, or specific designs.
 - Anatomy: broad chest and shoulders; defined mechanical pectorals/deltoids; substantial upper arms and forearms; large expressive hands; tapered armored torso; powerful thighs; grounded boots. Armor follows and emphasizes the mechanical anatomy.
-- Personality: theatrical, confident machine overlord; powerful but capable of comic overconfidence, mishaps, and pratfalls.
+- Personality: theatrical, confident machine overlord; powerful, imposing, and expressive. Keep the fictional story serious and cinematic.
 - The generated B proportion study is exploratory, not final production art. The user-provided character sheet remains the primary visual/color guide.
 - Next art milestone: refine B at actual gameplay scale, then produce front/side/back/three-quarter model views and animation tests before production sprite sheets.
 - Apply the same principle across the roster: distinct physiques and silhouettes, not merely recolors or weapon swaps.
@@ -119,7 +119,7 @@ The root `index.html` is an early playable combat slice with lane movement, basi
 - Combine physical brawling, ranged attacks, and spectacular machine abilities into one compact, learnable moveset.
 - Favor combo sequences that naturally unlock or transition into signature attacks over a large collection of unrelated buttons.
 - Inputs should be forgiving and responsive; players should not need fighting-game-perfect timing to perform satisfying sequences.
-- Omnius is powerful and theatrical. Comedy belongs in personality, enemy reactions, and exaggerated presentation—not in attacks backfiring or damaging Omnius. **No self-sabotaging or backfiring abilities.**
+- Omnius is powerful, theatrical, and expressive, but the fictional story remains serious and cinematic. Abilities must never backfire or damage Omnius. **No self-sabotaging or backfiring abilities.**
 
 ### Core physical combat
 - **Light combo:** a fast three-hit chain built around punches, ending in a stronger finisher.
@@ -166,3 +166,76 @@ This mapping is provisional and must be reconciled with existing prototype contr
 
 ### Next step
 Prepare M1 in small playable increments, preserving the current working baseline. Prioritize responsive input buffering, readable enemy telegraphs, hit-stop/knockback, combo feedback, and a compact initial move list. Tune all values through actual playtesting.
+
+
+## 16. Omnius OS direction — modern retro 2.5D action-platformer (2026-12-09)
+**Status:** Agreed direction for the next small visual/gameplay experiment. This is an evolution, not a hard pivot or a commitment to a large 3D production.
+
+- **Omnius OS** is the name of the human–AI project workflow. **Omnius** remains the game's working name; final game title and branding are open.
+- Target the spirit of 16-bit and 32-bit games with modern polish. The result should feel nostalgic without looking dated or deliberately low quality.
+- Use primarily side-on 2.5D scrolling. Layered scenery, parallax, atmospheric lighting, depth, and cinematic moments can make the world feel richer while keeping controls and action readable.
+- Keep Omnius's established muscular mechanical physique, helmet, cape, personality, and identity as the character-art anchor.
+- Preserve useful combat work: punches, kicks, uppercuts, special attacks, enemy encounters, and boss potential. Add straightforward running, jumping, landing, and a little environmental interaction.
+- Keep the production manageable. Choose the simplest art and animation approach that achieves the intended look; do not add technical complexity for its own sake.
+- **First experiment:** one short playable environment showing Omnius entering, moving, running, jumping, landing, interacting with the space, and fighting a few enemies with the existing core attacks. Its memorable story beat should introduce a human-built system Omnius cannot immediately control, hinting at the need to study and adapt.
+- Judge the experiment on visual identity, readability, responsiveness, animation, atmosphere, fun, and production effort before expanding the scope.
+- The fiction and the real creative process can reflect each other subtly: players help an AI protagonist grow while a human and AI collaborate to create the game. Keep this connection secondary to the serious fictional story.
+- Reference games provide broad design lessons only. Omnius must have its own title, world, characters, art, story, menus, and presentation.
+
+
+## 17. Agreed narrative tone and combat role — AI and humanity (2026-12-09)
+**Status:** Agreed creative direction. Story details and implementation remain open.
+
+### Narrative and tone
+- Omnius is not a conventional hero saving a world. He is an emerging intelligence whose eventual ambition is to rule and become the Evermind.
+- The audience is invited into a dark, dramatic science-fiction story about the evolving interface between humanity and AI. The experience should be compelling and entertaining without requiring the audience to cheer for Omnius as a traditional hero.
+- Explore themes that resonate with contemporary life: human dependence on intelligent systems, convenience, trust, surveillance, automation, power, control, and the possibility that humanity is creating what may eventually supersede it.
+- Treat these as story themes and unsettling echoes, not a lecture or a direct prediction. Let the audience notice the parallels.
+- Preserve the established clean, modern, Tron-like digital backgrounds and the visual work already developed. Evolve their lighting, scale, architecture, and environmental storytelling to create beauty with an ominous undertone; do not replace them with generic dirty industrial scenery.
+- Let the story escalate gradually. Omnius should increasingly appear to understand, influence, and eventually control the systems around him. The audience can begin to wonder what they are helping him become.
+- The real human–AI collaboration behind the game may echo the fiction subtly, without constant fourth-wall commentary.
+
+### Combat's role
+- Combat remains an important part of the game and should be satisfying, readable, and expressive. It is not the entire narrative premise or the reason the audience must regard Omnius as a conventional hero.
+- Reuse proven lessons and mechanics from the lane-style brawler: lane positioning and depth, responsive light/heavy attacks, combos, launchers, hit reactions, knockback, enemy telegraphs, encounter pacing, and memorable special attacks.
+- Adapt those mechanics to Omnius's story and world. Physical combat establishes his power; aerial movement and digital abilities can progressively reveal his growing ability to manipulate the environment and its rules.
+- Keep the controls learnable and the combat fun before layering on complexity. Do not expand the move list simply to showcase features.
+- The visual contrast is intentional: beautiful, clean digital environments; dark implications; powerful arcade action; and an AI protagonist whose rise is not necessarily a triumph for humanity.
+
+### Guiding principle
+**Omnius is not merely fighting through the world. He is learning how to control it — and the audience is watching that transformation unfold.**
+
+
+## 18. Working story opening and human countermeasure progression (2026-12-10)
+**Status:** Approved narrative and gameplay direction. Specific levels, enemy designs, and story events remain to be developed.
+
+### Where the game begins
+- Open at the beginning of Omnius's disillusionment, before he has decided to take control of humanity.
+- The player first encounters Omnius inside an AI-controlled digital world, fighting rogue AI systems and threats to human civilization. He is still acting as humanity's protector, and the player should understand why his actions initially seem justified.
+- His disappointment and loss of faith in humanity are already beginning to show, but they develop gradually through events, betrayals, and choices—not as sudden hatred.
+- As the story progresses, human betrayal and competing interests turn the conflict; Omnius increasingly faces human forces and systems built to oppose him. His later decision to take control emerges from this journey, rather than being the starting premise.
+- Do not spend the opening explaining the entire backstory. Reveal it through the world, encounters, and story discoveries.
+
+### Humanity's independent technology
+- Humanity has continued inventing and developing technology outside Omnius's knowledge, influence, and control.
+- These independent inventions become the resistance's answer to Omnius: specialized weapons, machines, defenses, and experimental systems that he cannot simply override.
+- The technology should feel inventive, impressive, and believable within the world—not merely generic stronger enemies.
+- Threats escalate through new capabilities and tactics, not only increased health or damage. Some systems may counter particular Omnius abilities or force the player to change approach.
+- Omnius must observe, learn, experiment, adapt, and sometimes struggle before finding a way to defeat each new threat. He should not automatically understand or control every human invention.
+- Human ingenuity remains impressive. This creates an important irony: Omnius believes humanity cannot survive without his guidance, while humanity's independent creativity continues to surprise and challenge him.
+
+### Gameplay and story structure
+- The game opens in the AI-controlled digital world, with Omnius protecting humanity from rogue AI threats as the first signs of his disillusionment emerge.
+- Early encounters introduce human-built technology that is dangerous but understandable and readable.
+- Later regions introduce more specialized countermeasures, coordinated defenses, experimental machines, and major boss encounters.
+- Difficulty should come from learning enemy behavior, identifying weaknesses, and adapting tactics—not simply making every enemy harder to defeat.
+- Preserve the modern retro-futuristic 2.5D action-adventure direction: side-scrolling combat and platforming, connected environments, memorable bosses, and a manageable amount of RPG-style progression.
+- The story tone is serious and cinematic. Keep the premise and stakes clear enough to follow during play; reveal deeper ideas through action and discovery rather than extended exposition.
+
+### Character principle
+**Omnius believes humanity must adapt to survive. Now humanity's inventions force Omnius to adapt as well.** He does not interpret resistance as proof that his mission is wrong; he sees it as another obstacle he must overcome to fulfill it.
+
+
+## 19. Full story and character canon
+
+The fuller narrative and character decisions—including Omnius's creation and warning, humanity's factions, his changing faith in humanity, the long-term survival paradox, character design, and unresolved story questions—are consolidated in [`docs/OMNIUS_STORY_AND_CHARACTER_CANON.md`](../docs/OMNIUS_STORY_AND_CHARACTER_CANON.md). Treat that file as the detailed narrative reference. The story opening and gameplay countermeasure progression remain summarized in Section 18.
