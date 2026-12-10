@@ -281,3 +281,12 @@ Create a small visual/gameplay experiment for one environment. Compare its feel 
 - `main` remains unchanged; PRs #5 and #6 remain open and unmerged pending user review.
 - CI for the latest documentation-branch commit is pending; earlier checks for PRs #5 and #6 passed.
 - No manual gameplay test was performed.
+
+
+## Documentation alignment checkpoint — 2026-12-10
+
+- Updated the repository README to describe the current 2.5D action-adventure direction and correct the controls to match the current `main` prototype; clarified that jump remains in the unmerged M2 experiment.
+- Updated `CLAUDE.md` to point assistants to the current handoff and the approved story/first-experiment priority.
+- Added the current story and first playable experiment to the architecture roadmap.
+- Added `docs/AI_HANDOFF_2026-12-10.md` as the current cross-assistant handoff and marked the December 8 handoff as historical/superseded.
+- No game code or production assets changed. These documentation changes remain on the documentation branch and require PR review; `main` remains untouched.
