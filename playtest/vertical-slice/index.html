@@ -135,11 +135,11 @@ function drawCape(x,y,t,face,scale=1){ctx.save();ctx.translate(x,y);ctx.scale(fa
 function drawOmnius(){
  const p=player,x=Math.round(p.x-camera),y=Math.round(p.y),face=p.face,t=p.anim;
  const attacking=p.attack>0,heavy=p.attackType==='heavy';
+ const smooth=v=>v*v*(3-2*v),ease=v=>1-Math.pow(1-v,3);
  const squash=p.jumpPending?1-.13*smooth(clamp(1-p.jumpSquat/.13,0,1)):1-p.landingSquash*.48;
  const airborne=!p.onGround&&!p.jumpPending;
  const airTuck=airborne?clamp(Math.abs(p.vy)/720,0,1):0;
  const q=p.attackDuration?clamp(p.attackElapsed/p.attackDuration,0,1):0;
- const smooth=v=>v*v*(3-2*v),ease=v=>1-Math.pow(1-v,3);
  const run=Math.min(1,Math.abs(p.vx)/215),phase=t*2.65;
  const gait=p.onGround?phase:0;
  const step=p.onGround?Math.sin(gait)*run:0;
@@ -165,16 +165,16 @@ function drawOmnius(){
  const farHip={x:-5,y:61};
  let farKnee={x:-10-step*4,y:82-Math.max(0,Math.cos(gait+Math.PI)) * 2*run};
  let farAnkle={x:-8-step*7,y:105-Math.max(0,Math.cos(gait+Math.PI))*5*run};
- line(farHip.x,farHip.y,farKnee.x,farKnee.y,11,'#879baa');
+ line(farHip.x,farHip.y,farKnee.x,farKnee.y,12,'#aebec9');
  joint(farKnee.x,farKnee.y,4.5,false);
- line(farKnee.x,farKnee.y,farAnkle.x,farAnkle.y,8,'#9cabb6');
- boot(farAnkle.x+2,farAnkle.y, false,0);
+ line(farKnee.x,farKnee.y,farAnkle.x,farAnkle.y,9,'#c3d0d9');
+ boot(farAnkle.x+2,farAnkle.y, true,0);
  // FAR ARM counterbalances the gait; it remains behind the chest.
  const farSwing=step*5+(airborne?-airTuck*2:0);
- line(-12,31,-19+farSwing*.5,43+farSwing*.3,8,'#8296a6');
+ line(-12,31,-19+farSwing*.5,43+farSwing*.3,9,'#aebec9');
  joint(-19+farSwing*.5,43+farSwing*.3,4,false);
- line(-19+farSwing*.5,43+farSwing*.3,-18+farSwing,53+farSwing*.5,7,'#9baab5');
- poly([[-23+farSwing,50+farSwing*.5],[-15+farSwing,50+farSwing*.5],[-13+farSwing,57+farSwing*.5],[-22+farSwing,58+farSwing*.5]],'#9eafbb');
+ line(-19+farSwing*.5,43+farSwing*.3,-18+farSwing,53+farSwing*.5,8,'#c3d0d9');
+ poly([[-23+farSwing,50+farSwing*.5],[-15+farSwing,50+farSwing*.5],[-13+farSwing,57+farSwing*.5],[-22+farSwing,58+farSwing*.5]],'#dce6eb');
  // TORSO: a single readable side-facing chest-to-waist silhouette.
  ctx.save();ctx.translate(0,51);ctx.rotate(lean+(heavy?kick*.035:0));
  poly([[-13,-25],[-9,-37],[2,-42],[17,-38],[23,-27],[20,-8],[12,8],[7,16],[-10,13],[-17,3],[-17,-12]],'#20384e');
@@ -208,8 +208,8 @@ function drawOmnius(){
   const chamber=smooth(clamp(kick*1.25,0,1));
   const extension=smooth(clamp((q-.38)/.34,0,1));
   const retract=smooth(clamp((q-.72)/.28,0,1));
-  const thighAngle=-.95*chamber+.18*retract;
-  const shinAngle=-.12*chamber-1.12*extension+1.05*retract;
+  const thighAngle=.82*chamber-.12*retract;
+  const shinAngle=.10*chamber+.92*extension-.82*retract;
   knee={x:hip.x+Math.sin(thighAngle)*24,y:hip.y+Math.cos(thighAngle)*24};
   ankle={x:knee.x+Math.sin(thighAngle+shinAngle)*24,y:knee.y+Math.cos(thighAngle+shinAngle)*24};
   footAngle=shinAngle*.42;
@@ -227,7 +227,7 @@ function drawOmnius(){
  boot(ankle.x+3,ankle.y,true,footAngle);
  // Near arm: guarded at rest, then shoulder-driven punch with elbow and wrist articulation.
  const shoulder={x:20,y:27};
- let elbow={x:27,y:41},wrist={x:20,y:49};
+ let elbow={x:27,y:40},wrist={x:24,y:48};
  if(attacking&&!heavy){
   const wind=smooth(clamp(q/.27,0,1));
   const drive=ease(clamp((q-.27)/.35,0,1));
@@ -236,7 +236,7 @@ function drawOmnius(){
   elbow={x:25+reach*12-wind*3,y:39-wind*3-reach*3};
   wrist={x:20+reach*35-wind*2,y:43-wind*7-reach*5};
  }
- line(shoulder.x,shoulder.y,elbow.x,elbow.y,11,'#c9d5dd');
+ line(shoulder.x,shoulder.y,elbow.x,elbow.y,11,'#d6e1e8');
  joint(elbow.x,elbow.y,5.5,true);
  line(elbow.x,elbow.y,wrist.x,wrist.y,8,'#e2eaf0');
  poly([[wrist.x-5,wrist.y-5],[wrist.x+4,wrist.y-7],[wrist.x+10,wrist.y-2],[wrist.x+9,wrist.y+5],[wrist.x+1,wrist.y+7],[wrist.x-6,wrist.y+2]],'#eef4f7');
