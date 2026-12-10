@@ -41,8 +41,11 @@ jobs:
           cat /tmp/omnius-http.log
           exit 1
 
-      - name: Run browser smoke test
+      - name: Run legacy prototype browser smoke test
         run: node tests/smoke.mjs
+
+      - name: Run new vertical-slice browser smoke test
+        run: node tests/vertical-slice-smoke.mjs
 
       - name: Stop local static server
         if: always()

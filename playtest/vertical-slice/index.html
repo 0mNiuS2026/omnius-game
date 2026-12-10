@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>OMNIUS — The First Breach | Playable Vertical Slice</title>
+<style>
+:root{color-scheme:dark;--cyan:#54eaff;--ice:#d9f4ff;--red:#d92f52}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#050b17;color:#e8f5ff;font:14px/1.4 system-ui,Segoe UI,sans-serif}
+body{display:grid;place-items:center;padding:18px}
+main{width:min(96vw,1600px)}header{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:0 0 12px;flex-wrap:wrap}
+.brand{font-size:clamp(19px,3vw,28px);letter-spacing:.2em;font-weight:800;color:#e9faff;text-shadow:0 0 18px #3ddcff66}
+.sub{color:#8aa9c2;margin-top:4px;letter-spacing:.06em}.tag{border:1px solid #286078;color:#7ceaff;padding:6px 10px;border-radius:99px;font-size:11px;letter-spacing:.12em}
+.frame{border:1px solid #28617b;background:#071321;box-shadow:0 22px 80px #000b,0 0 34px #008cc322;border-radius:10px;overflow:hidden}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;image-rendering:pixelated;background:#071321;touch-action:none}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;background:linear-gradient(90deg,#0a1929,#0b2235);border-bottom:1px solid #1e526a}
+.hud strong{color:#eafaff;letter-spacing:.12em}.meter{display:inline-flex;gap:7px;align-items:center;color:#91afc6;font-size:11px;letter-spacing:.1em}.bar{width:130px;height:7px;background:#172b3c;border:1px solid #34556c;border-radius:9px;overflow:hidden}.fill{height:100%;width:100%;background:linear-gradient(90deg,#2ce4ff,#a4f4ff);transition:width .12s}
+.objective{color:#b7d3e5;font-size:12px}.objective b{color:#67eaff}
+.footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 4px;color:#8ba9c0;font-size:12px}.footer b{color:#dff6ff}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.key{display:inline-block;border:1px solid #34556c;border-bottom-width:2px;border-radius:4px;padding:3px 7px;color:#e4faff;background:#10263a;font-size:11px}
+.touch{display:none;justify-content:space-between;gap:10px;padding:12px;background:#091827}.touchgroup{display:flex;gap:7px}.touch button{width:52px;height:46px;background:#12334a;color:#dffaff;border:1px solid #39748d;border-radius:7px;font-weight:700;touch-action:none}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#020915b8;backdrop-filter:blur(4px);text-align:center;padding:24px}
+.overlay[hidden]{display:none}.panel{max-width:540px;border:1px solid #39748d;background:linear-gradient(145deg,#10283b,#071321);padding:28px;border-radius:10px;box-shadow:0 0 55px #00bce433}
+.panel h2{margin:0 0 8px;font-size:clamp(23px,4vw,38px);letter-spacing:.12em}.panel p{color:#a9c5d8;line-height:1.65}.panel button{background:#b8f5ff;color:#04111e;border:0;border-radius:5px;padding:12px 22px;font-weight:900;letter-spacing:.12em;cursor:pointer}
+.stage{position:relative}.small{color:#7296ae;font-size:11px;letter-spacing:.1em}
+@media(max-width:680px){body{padding:8px}.touch{display:flex}.footer{font-size:11px}.bar{width:85px}.tag{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="brand">OMNIUS</div><div class="sub">THE FIRST BREACH · PLAYABLE VERTICAL SLICE</div></div><div class="tag">PROTOTYPE 04 / MULTI-ROUTE TRAVERSAL</div></header>
+<section class="frame">
+<div class="hud"><strong>AEGIS TRANSIT ARRAY</strong><div class="meter">INTEGRITY <span class="bar"><span id="healthFill" class="fill"></span></span><span id="healthText">100%</span></div><div class="objective" id="objective">OBJECTIVE: <b>Reach the signal gate</b></div></div>
+<div class="stage"><canvas id="game" width="1280" height="720" aria-label="Playable Omnius side-scrolling game"></canvas>
+<div class="overlay" id="intro"><div class="panel"><div class="small">OMNIUS SYSTEMS · INCIDENT 001</div><h2>THE FIRST BREACH</h2><p>A human-built defense network has gone dark. Your systems cannot override it. Traverse the elevated transit structure, cross its exposed service spans, study the defense network, and reach the sealed gate.</p><p><span class="key">A</span> <span class="key">D</span> move · <span class="key">SPACE</span> jump again in air · <span class="key">J</span> punch · <span class="key">K</span> kick</p><button id="start">ENTER THE ARRAY</button></div></div>
+<div class="overlay" id="end" hidden><div class="panel"><div class="small">AEGIS TRANSIT ARRAY</div><h2 id="endTitle">SIGNAL REACHED</h2><p id="endText">The defense network is still active. Omnius has found a way through.</p><button id="again">PLAY AGAIN</button></div></div>
+</div>
+<div class="touch"><div class="touchgroup"><button data-hold="left">◀</button><button data-hold="right">▶</button></div><div class="touchgroup"><button data-tap="jump">JUMP</button><button data-tap="light">STRIKE</button><button data-tap="heavy">KICK</button></div></div>
+</section>
+<div class="footer"><div class="controls"><span><b>MOVE</b> <span class="key">A</span> <span class="key">D</span> / arrows</span><span><b>JUMP / DOUBLE JUMP</b> <span class="key">SPACE ×2</span></span><span><b>STRIKE</b> <span class="key">J</span></span><span><b>KICK</b> <span class="key">K</span></span><span><b>RESTART</b> <span class="key">R</span></span></div><span>Double jump · Distinct transit districts · Multi-level routes</span></div>
+</main>
+<script>
+(()=>{
+const canvas=document.getElementById('game'),screen=canvas.getContext('2d');
+const W=1280,H=720,worldW=4300,ground=584;
+const buffer=document.createElement('canvas');buffer.width=640;buffer.height=360;const ctx=buffer.getContext('2d');ctx.scale(.5,.5);screen.imageSmoothingEnabled=false;
+const platforms=[{x:270,y:470,w:250,h:22},{x:650,y:410,w:260,h:22},{x:880,y:500,w:220,h:22},{x:1080,y:350,w:270,h:22},{x:1370,y:485,w:250,h:22},{x:1530,y:445,w:280,h:22},{x:1850,y:520,w:230,h:22},{x:1990,y:390,w:270,h:22},{x:2280,y:485,w:260,h:22},{x:2450,y:330,w:300,h:22},{x:2780,y:510,w:250,h:22},{x:2960,y:450,w:300,h:22},{x:3260,y:500,w:240,h:22},{x:3480,y:390,w:280,h:22}];
+const ui={healthFill:document.getElementById('healthFill'),healthText:document.getElementById('healthText'),objective:document.getElementById('objective'),intro:document.getElementById('intro'),end:document.getElementById('end'),endTitle:document.getElementById('endTitle'),endText:document.getElementById('endText')};
+const keys=new Set(),held=new Set();let state='intro',last=0,camera=0,elapsed=0,shake=0,flash=0,particles=[],projectiles=[],enemies=[],player;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
+const poly=(pts,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);ctx.closePath();ctx.fill()};
+function reset(){player={x:100,y:ground-122,vx:0,vy:0,w:56,h:122,hp:100,face:1,onGround:true,doubleJumpUsed:false,attack:0,attackDuration:0,attackElapsed:0,attackType:'',attackHit:false,invuln:0,anim:0,airDash:0};camera=0;elapsed=0;shake=0;flash=0;particles=[];projectiles=[];enemies=[makeEnemy(720,0),makeEnemy(1240,1),makeEnemy(1810,0),makeEnemy(2350,1),makeEnemy(2910,0),makeEnemy(3540,1),makeEnemy(3970,0)];state='intro';ui.healthFill.style.width='100%';ui.healthText.textContent='100%';ui.objective.innerHTML='OBJECTIVE: <b>Reach the signal gate</b>';ui.intro.hidden=false;ui.end.hidden=true}
+function makeEnemy(x,type){return {x,y:ground-85,w:56,h:85,hp:type?115:85,max:type?115:85,type,face:-1,attack:1.4+Math.random(),stun:0,dead:false,anim:0}}
+function burst(x,y,color,n=10){for(let i=0;i<n;i++)particles.push({x,y,vx:(Math.random()-.5)*260,vy:(Math.random()-.7)*250,life:.25+Math.random()*.55,max:.8,color,size:2+Math.random()*3})}
+function startAttack(type){if(state!=='play'||player.attack>0)return;player.attackDuration=type==='heavy'?.52:.34;player.attack=player.attackDuration;player.attackElapsed=0;player.attackType=type;player.attackHit=false;player.anim=0;player.vx+=player.face*(type==='heavy'?24:14)}
+function hit(e,damage,force){if(e.dead||e.stun>0)return;e.hp-=damage;e.stun=.34;e.x+=player.face*force;shake=5;flash=.12;burst(e.x+e.w/2,e.y+25,'#54eaff',12);if(e.hp<=0){e.dead=true;burst(e.x+e.w/2,e.y+e.h/2,'#ff536d',26);ui.objective.innerHTML='OBJECTIVE: <b>Defense unit neutralized</b>'}}
+function jump(){if(state!=='play')return;if(player.onGround){player.vy=-720;player.onGround=false;player.doubleJumpUsed=false;burst(player.x+28,player.y+player.h-3,'#63dffb',7);return}if(!player.doubleJumpUsed){player.vy=-690;player.doubleJumpUsed=true;burst(player.x+28,player.y+player.h*.62,'#b4f6ff',12)}}
+function attack(){if(state!=='play'||player.attack<=0)return;const range=player.attackType==='heavy'?122:102;enemies.forEach(e=>{if(e.dead||player.attackHit)return;const dx=(e.x+e.w/2)-(player.x+player.w/2);if(Math.abs(dx)<range&&dx*player.face> -12&&Math.abs((e.y+e.h)-(player.y+player.h))<96){hit(e,player.attackType==='heavy'?62:38,player.attackType==='heavy'?58:32);player.attackHit=true}})}
+function inputAction(k){if(k===' '||k==='space'){jump();return}if(k==='j'){startAttack('light');return}if(k==='k'){startAttack('heavy');return}if(k==='r'){reset();state='play';ui.intro.hidden=true}}
+function update(dt){if(state!=='play')return;elapsed+=dt;player.anim+=dt*9;if(player.attack>0){player.attackElapsed+=dt;player.attack=Math.max(0,player.attack-dt)}player.invuln=Math.max(0,player.invuln-dt);if(player.attack>0)attack();
+let dir=(keys.has('d')||keys.has('arrowright')||held.has('right')?1:0)-(keys.has('a')||keys.has('arrowleft')||held.has('left')?1:0);if(dir){player.face=dir;player.vx+=dir*1320*dt}else player.vx*=Math.pow(.0018,dt);player.vx=clamp(player.vx,-215,215);player.x=clamp(player.x+player.vx*dt,0,worldW-100);
+const previousBottom=player.y+player.h;player.vy+=1650*dt;player.y+=player.vy*dt;let landed=false;if(player.vy>=0){for(const p of platforms){const bottom=player.y+player.h;if(previousBottom<=p.y+5&&bottom>=p.y&&player.x+player.w>p.x&&player.x<p.x+p.w){player.y=p.y-player.h;player.vy=0;landed=true;break}}}if(!landed&&player.y+player.h>=ground){if(!player.onGround&&player.vy>160)burst(player.x+20,ground-2,'#69dff9',9);player.y=ground-player.h;player.vy=0;landed=true}if(landed){if(!player.onGround&&player.vy===0)burst(player.x+20,player.y+player.h-2,'#69dff9',5);player.onGround=true;player.doubleJumpUsed=false}else player.onGround=false;
+enemies.forEach(e=>{if(e.dead)return;e.anim+=dt*6;e.stun=Math.max(0,e.stun-dt);if(e.stun>0)return;const dx=(player.x+28)-(e.x+28);e.face=dx<0?-1:1;if(Math.abs(dx)<390){e.x+=Math.sign(dx)*Math.min(38*dt,Math.abs(dx))}if(Math.abs(dx)<70&&Math.abs(player.y-e.y)<100){e.attack-=dt;if(e.attack<=0&&player.invuln<=0){player.hp-=10;player.invuln=.85;player.vx=-e.face*245;shake=8;burst(player.x+28,player.y+64,'#ff526d',10);e.attack=1.5}}});
+projectiles=projectiles.filter(p=>{p.x+=p.vx*dt;p.life-=dt;if(Math.abs(p.x-(player.x+28))<24&&p.life>0&&player.invuln<=0){player.hp-=8;player.invuln=.7;return false}return p.life>0});
+particles=particles.filter(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=500*dt;p.life-=dt;return p.life>0});
+camera=clamp(player.x-W*.5,0,worldW-W);shake=Math.max(0,shake-30*dt);flash=Math.max(0,flash-dt);
+if(player.hp<=0){state='end';ui.endTitle.textContent='SYSTEM FAILURE';ui.endText.textContent='The defense array overwhelmed Omnius. Adaptation is required. Try again.';ui.end.hidden=false}
+if(player.x>worldW-260){state='end';ui.endTitle.textContent='SIGNAL REACHED';ui.endText.textContent='Omnius reaches the sealed transit gate. The human-built defense remains active — but its architecture is no longer entirely unknown.';ui.end.hidden=false}
+ui.healthFill.style.width=clamp(player.hp,0,100)+'%';ui.healthText.textContent=Math.max(0,Math.ceil(player.hp))+'%';canvas.dataset.playerX=Math.round(player.x);canvas.dataset.playerY=Math.round(player.y);canvas.dataset.playerHp=Math.max(0,Math.ceil(player.hp));
+}
+function background(){
+ const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#040d20');g.addColorStop(.43,'#09243b');g.addColorStop(1,'#071321');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ const pulse=.5+.5*Math.sin(elapsed*1.15);
+ // Four distinct transit districts: cold blue, oxidized teal, amber service works, and violet data vault.
+ const districts=[{a:0,b:1080,sky:'#102c4b',glow:'#37a9dc',deck:'#182b3d',edge:'#4ec9ed',accent:'#79e4ff'},{a:1080,b:2150,sky:'#103b3d',glow:'#36d6b2',deck:'#1a3736',edge:'#5be0c0',accent:'#9affd9'},{a:2150,b:3220,sky:'#3a2b20',glow:'#e6a34c',deck:'#3b3026',edge:'#ffc06b',accent:'#ffe0a0'},{a:3220,b:4300,sky:'#2c2448',glow:'#a78bfa',deck:'#29283f',edge:'#b6a1ff',accent:'#ded2ff'}];
+ for(const d of districts){const sx=d.a-camera*.19;if(sx<W&&sx+(d.b-d.a)>0){ctx.globalAlpha=.16;const haze=ctx.createLinearGradient(0,0,0,ground);haze.addColorStop(0,d.glow);haze.addColorStop(1,'#06111f');ctx.fillStyle=haze;ctx.fillRect(Math.max(0,sx),100,Math.min(W,sx+d.b-d.a)-Math.max(0,sx),ground-100);ctx.globalAlpha=.75;rect(sx+18,145,5,ground-145,d.glow);rect(sx+8,145,25,5,d.accent);ctx.globalAlpha=1;}}
+ // Distant skyline: needle towers, suspended transit spines and atmospheric windows.
+ for(let layer=0;layer<3;layer++){
+  const par=[.07,.19,.39][layer],step=[280,360,430][layer],offset=-(camera*par%step);
+  for(let x=offset-step;x<W+step;x+=step){
+   const base=[470,535,555][layer],height=[300,365,170][layer];
+   rect(x+10,base-height,step-28,height,['#07182d','#0b2941','#10364c'][layer]);
+   rect(x+30,base-height+22,step-68,4,'#1b536c');
+   for(let y=base-height+52;y<base-30;y+=31)for(let wx=x+34;wx<x+step-48;wx+=42)rect(wx,y,10,16,layer===2?'#23647b':'#153e59');
+   // Distinct tower crowns and cyan signal masts.
+   if(layer===0){rect(x+step*.48,base-height-95,5,95,'#17455e');rect(x+step*.48-12,base-height-98,29,4,'#2b7189');rect(x+step*.48-3,base-height-145,11,46,'#10324a');}
+   if(layer===1){rect(x+step-58,base-height-38,6,38,'#3ed7ed');rect(x+step-70,base-height-42,30,5,'#3ed7ed');}
+  }
+ }
+ // Monumental transit arches and elevated bridges create a layered, traversable megastructure.
+ for(let x=-(camera*.16%760)-180;x<W+760;x+=760){
+  const ax=x+390,cy=520;
+  ctx.strokeStyle='#164d6c';ctx.lineWidth=20;ctx.beginPath();ctx.arc(ax,cy,252,Math.PI,Math.PI*2);ctx.stroke();
+  ctx.strokeStyle='#287f9b';ctx.lineWidth=7;ctx.beginPath();ctx.arc(ax,cy,239,Math.PI,Math.PI*2);ctx.stroke();
+  ctx.strokeStyle='#54eaff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(ax,cy,232,Math.PI,Math.PI*2);ctx.stroke();
+  rect(ax-8,cy-250,16,250,'#123c56');rect(ax-24,cy-254,48,7,'#5beaff');
+  rect(ax-4,cy-205,8,150,'#1d7892');
+  // high cross-span and hanging supports
+  rect(ax-360,255,720,9,'#102d45');rect(ax-360,255,720,3,'#3a9db5');
+  rect(ax-330,264,8,cy-264,'#123c56');rect(ax+322,264,8,cy-264,'#123c56');
+ }
+ // A second, nearer service gantry passes behind the playable platforms.
+ for(let x=-(camera*.54%520);x<W+520;x+=520){
+  rect(x+36,190,9,ground-190,'#102e45');rect(x+24,188,34,6,'#2a829c');
+  rect(x+40,205,3,ground-205,'#42cfe8');rect(x+10,440,62,5,'#1c667e');
+  rect(x+42,446,3,ground-446,'#246d86');
+ }
+ // Segmented walking deck: plated surfaces, seams, bolts, inset lights and district-specific materials.
+ rect(0,ground,W,H-ground,'#06111f');
+ for(let x=-(camera%220);x<W;x+=220){const wx=x+camera;const d=districts[Math.min(3,Math.floor(wx/1075))];rect(x,ground,216,14,d.deck);rect(x,ground,216,4,d.edge);rect(x+5,ground+5,206,2,'#526477');rect(x+12,ground+17,190,3,'#101f30');rect(x+18,ground+23,74,5,'#263b4d');rect(x+110,ground+23,88,5,'#142b3e');rect(x+18,ground+36,4,17,d.accent);rect(x+198,ground+36,4,17,d.accent);rect(x+26,ground+58,165,3,'#0d2234');rect(x+26,ground+68,42,3,d.glow);rect(x+80,ground+68,42,3,'#28475b');rect(x+134,ground+68,42,3,'#28475b');rect(x+8,ground+2,3,9,'#e3f6ff');rect(x+205,ground+2,3,9,'#e3f6ff');}
+ // Deep under-deck trusses and cross braces make the floor read as a constructed platform.
+ for(let x=-(camera%330);x<W;x+=330){rect(x+22,ground+82,8,42,'#19374a');rect(x+28,ground+90,250,5,'#102b40');poly([[x+30,ground+94],[x+160,ground+94],[x+280,ground+122],[x+270,ground+126],[x+150,ground+102],[x+30,ground+102]],'#173449');rect(x+12,ground+126,290,4,'#0d2335');}
+ // Elevated playable decks, with structural legs, illuminated edges and under-rails.
+ platforms.forEach((p,i)=>{
+  const px=p.x-camera;if(px+p.w>-60&&px<W+60){
+   const d=districts[Math.min(3,Math.floor(p.x/1075))];rect(px-8,p.y+5,p.w+16,p.h,'#091b2b');rect(px,p.y,p.w,p.h,d.deck);
+   rect(px,p.y,p.w,5,d.edge);rect(px+10,p.y+9,p.w-20,3,d.glow);
+   rect(px+18,p.y+p.h,10,26,'#16415a');rect(px+p.w-28,p.y+p.h,10,26,'#16415a');
+   rect(px+30,p.y+p.h+23,p.w-60,4,'#12384f');
+   for(let n=0;n<5;n++)rect(px+24+n*46,p.y-6,22,3,d.accent);
+  }
+ });
+ // Foreground pylons and animated vertical scan lights add a strong sense of scale.
+ for(let x=-(camera*.82%390);x<W+390;x+=390){
+  rect(x+18,0,5,ground,'#102e45');rect(x+7,120,27,5,'#1d6680');rect(x+18,125,5,95,'#286d84');
+  rect(x+8,ground-165,25,7,'#164c68');rect(x+18,ground-158,5,150,'#277e98');
+ }
+ ctx.globalAlpha=.13+.12*pulse;rect(0,ground-3,W,2,'#9cf8ff');ctx.globalAlpha=1;
+}
+function drawCape(x,y,t,face,scale=1){ctx.save();ctx.translate(x,y);ctx.scale(face*scale,scale);const wave=Math.sin(t*4.2)*10+Math.sin(t*2.1)*3;poly([[0,8],[-14,13],[-38,28+wave],[-57,69+wave],[-31,60+wave],[-8,42],[5,25]],'#781c39');poly([[-8,13],[-22,23],[-44,49+wave],[-31,46+wave],[-9,31]],'#d33253');rect(-10,8,9,8,'#f05b70');ctx.restore()}
+function drawOmnius(){
+ const p=player,x=Math.round(p.x-camera),y=Math.round(p.y),face=p.face,t=p.anim;
+ const strike=p.attack>0,heavy=p.attackType==='heavy';
+ const q=p.attackDuration?clamp(p.attackElapsed/p.attackDuration,0,1):0;
+ const smooth=v=>v*v*(3-2*v),ease=v=>1-Math.pow(1-v,3);
+ let punch=0,kick=0,torsoLean=0,torsoTwist=0;
+ if(strike){
+  const wind=heavy?.28:.25,impact=heavy?.62:.58;
+  if(q<wind){const a=smooth(q/wind);punch=-a*.16;kick=heavy?-a*.18:0;torsoLean=-a*.08;torsoTwist=-a*.08}
+  else if(q<impact){const a=ease((q-wind)/(impact-wind));punch=-.16+a*1.12;kick=heavy?a:0;torsoLean=-.08+a*.2;torsoTwist=-.08+a*.18}
+  else {const a=1-smooth((q-impact)/(1-impact));punch=a*.96;kick=heavy?a:0;torsoLean=a*.12;torsoTwist=a*.1}
+ }
+ const run=Math.min(1,Math.abs(p.vx)/215),cycle=t*.8;
+ const stride=p.onGround?Math.sin(cycle)*run:0;
+ const bob=p.onGround?Math.abs(Math.sin(cycle*2))*.9*run:Math.sin(t*2)*1.1;
+ const bodyLean=torsoLean+(p.onGround?clamp(p.vx/215,-1,1)*.09:clamp(p.vx/215,-1,1)*.035);
+ ctx.save();ctx.translate(x+28,y+2);ctx.scale(face*1.333,1.333);
+ // All body parts face the movement direction; cape trails behind the shoulders.
+ ctx.translate(0,bob);
+ const capeWave=Math.sin(t*3.1)*5+Math.sin(t*1.7)*3+run*4+Math.abs(bodyLean)*10;
+ poly([[-7,12],[-18,15],[-31,30+capeWave],[-45,55+capeWave],[-61,82+capeWave],[-42,75+capeWave],[-20,55+capeWave],[-4,34]],'#45172d');
+ poly([[-10,15],[-22,22],[-41,49+capeWave],[-51,71+capeWave],[-32,60+capeWave],[-12,37]],'#962744');
+ poly([[-8,17],[-18,23],[-32,43+capeWave],[-39,60+capeWave],[-23,48+capeWave],[-7,31]],'#dc3658');
+ // Torso and pelvis rotate together, giving attacks and movement a real center of mass.
+ ctx.save();ctx.translate(0,52);ctx.rotate(bodyLean+torsoTwist);
+ // Hip chassis and segmented waist.
+ poly([[-17,-3],[16,-3],[19,12],[11,23],[-12,23],[-20,12]],'#1a2d42');
+ poly([[-13,0],[13,0],[12,12],[5,18],[-7,18],[-14,11]],'#9eafbd');
+ poly([[-8,2],[8,2],[7,12],[0,16],[-7,12]],'#435d72');
+ rect(-4,4,8,3,'#52eaff');
+ // Side-on torso: narrow rib cage, forward breastplate and tapered abdominal side armor.
+ poly([[-12,-39],[-4,-44],[11,-41],[20,-32],[23,-13],[17,3],[-9,4],[-16,-9]],'#263d52');
+ poly([[-8,-39],[2,-42],[13,-37],[19,-27],[17,-17],[5,-16],[-5,-23]],'#e6edf1');
+ poly([[4,-35],[15,-32],[19,-23],[14,-17],[4,-19]],'#aebfca');
+ // A single visible side-abdominal plate gives the torso a readable profile.
+ poly([[-8,-17],[12,-17],[16,-5],[9,5],[-7,3],[-12,-5]],'#637d91');
+ poly([[-4,-14],[8,-14],[11,-5],[3,0],[-5,-3]],'#dce6eb');
+ poly([[1,-2],[11,-2],[9,5],[-1,5]],'#a6b8c5');
+ // Reactor is set into the visible side of the chest, not centered like a front-facing emblem.
+ poly([[5,-34],[14,-31],[16,-24],[11,-18],[4,-22],[2,-29]],'#102b40');
+ poly([[7,-32],[12,-29],[13,-24],[10,-21],[6,-24],[5,-29]],'#35dff5');
+ rect(8,-30,3,7,'#d8fcff');rect(10,-20,3,3,'#4beaff');
+ poly([[-9,-31],[-4,-29],[-5,-19],[-11,-17]],'#4ceaff');
+ // Shoulder armor and collar.
+ poly([[-13,-39],[-22,-35],[-25,-25],[-19,-17],[-9,-20],[-5,-31]],'#8299aa');
+ poly([[-16,-35],[-21,-30],[-19,-24],[-12,-27]],'#c7d4dd');
+ poly([[10,-39],[20,-36],[27,-27],[25,-18],[14,-15],[7,-25]],'#dce6eb');
+ poly([[15,-35],[22,-30],[22,-25],[14,-27]],'#f4f7f8');
+ // Neck and helmet.
+ poly([[-8,-47],[-7,-54],[7,-54],[9,-46],[5,-40],[-5,-40]],'#536b7e');
+ rect(-5,-51,10,5,'#172d42');rect(-3,-50,6,2,'#51eaff');
+ poly([[-10,-58],[-4,-65],[8,-63],[15,-56],[13,-45],[5,-40],[-8,-43],[-14,-50]],'#dce6eb');
+ poly([[-7,-57],[3,-61],[11,-56],[10,-48],[1,-45],[-9,-49]],'#293f54');
+ poly([[5,-56],[15,-54],[14,-49],[5,-49]],'#df3b58');rect(6,-54,9,3,'#ff6077');
+ poly([[-9,-59],[-4,-64],[8,-62],[14,-56],[6,-57],[-6,-55]],'#f7f9fa');
+ // Articulated arms: curved upper-arm and forearm segments with visible elbow pivots.
+ const drawSegment=(a,b,c,d,w)=>{ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#20384d';ctx.lineWidth=w+5;ctx.beginPath();ctx.moveTo(a,b);ctx.quadraticCurveTo((a+c)/2,(b+d)/2-2,c,d);ctx.stroke();ctx.strokeStyle='#d9e4eb';ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(a,b);ctx.quadraticCurveTo((a+c)/2,(b+d)/2-2,c,d);ctx.stroke();ctx.strokeStyle='#8299aa';ctx.lineWidth=Math.max(2,w*.28);ctx.beginPath();ctx.moveTo(a+1,b+1);ctx.quadraticCurveTo((a+c)/2,(b+d)/2-2,c+1,d+1);ctx.stroke()};
+ const shoulderY=-29;
+ const punchAngle=strike&&!heavy?punch:0;
+ const elbowX=29+Math.sin(punchAngle)*7,elbowY=-14-Math.cos(punchAngle)*2;
+ const fistX=34+Math.sin(punchAngle)*29,fistY=-14-Math.cos(punchAngle)*12;
+ // Far arm swings back during movement and counterbalances heavy kicks.
+ const farSwing=strike?-.18:stride*.34;
+ drawSegment(-15,shoulderY,-24+farSwing*5,-15,9);
+ ctx.fillStyle='#40596e';ctx.beginPath();ctx.arc(-31+farSwing*8,-15,6,0,Math.PI*2);ctx.fill();
+ drawSegment(-24+farSwing*5,-15,-27+farSwing*8,0,7);
+ poly([[-39+farSwing*13,-3],[-29+farSwing*13,-3],[-27+farSwing*13,4],[-38+farSwing*13,5]],'#c6d4de');
+ // Near arm changes from guard to curved punch, driven by shoulder, elbow and wrist.
+ drawSegment(22,shoulderY,elbowX,elbowY,12);
+ ctx.fillStyle='#526c80';ctx.beginPath();ctx.arc(elbowX,elbowY,6,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#b7c8d3';ctx.beginPath();ctx.arc(elbowX,elbowY,3,0,Math.PI*2);ctx.fill();
+ drawSegment(elbowX,elbowY,fistX,fistY,9);
+ poly([[fistX-5,fistY-5],[fistX+5,fistY-7],[fistX+10,fistY],[fistX+6,fistY+7],[fistX-5,fistY+5]],'#edf3f6');
+ rect(fistX+1,fistY-1,6,3,'#54eaff');
+ // Natural alternating gait: modest stride, bent knees and a lifted swing foot.
+ // The two legs are half a cycle apart; feet return to the same planted baseline.
+ const baseY=17,phase=cycle;
+ const drawLeg=(hipX,phaseOffset,isFront)=>{
+  const a=phase+phaseOffset;
+  const swing=Math.sin(a)*run;
+  const lift=Math.max(0,Math.cos(a))*8*run;
+  const kneeX=hipX+swing*4+(isFront?1:-1)*2;
+  const kneeY=39-lift*.28;
+  const footX=hipX+swing*8;
+  const footY=66-lift;
+  drawSegment(hipX,baseY,kneeX,kneeY,isFront?14:12);
+  ctx.fillStyle=isFront?'#6f8798':'#536d82';ctx.beginPath();ctx.arc(kneeX,kneeY,isFront?6:5.5,0,Math.PI*2);ctx.fill();
+  if(isFront){ctx.fillStyle='#dbe5eb';ctx.beginPath();ctx.arc(kneeX,kneeY,2.7,0,Math.PI*2);ctx.fill()}
+  drawSegment(kneeX,kneeY,footX,footY,isFront?10:9);
+  const toe=clamp(swing*.12,-.12,.12);
+  ctx.save();ctx.translate(footX,footY);ctx.rotate(toe);
+  poly([[-9,-4],[7,-4],[13,2],[10,8],[-11,7],[-14,2]],isFront?'#dce6eb':'#9eafbc');
+  poly([[-10,3],[10,3],[12,7],[-12,7]],'#657e91');
+  rect(0,0,7,2,'#50eaff');
+  ctx.restore();
+ };
+ const kickAngle=strike&&heavy?kick:0;
+ drawLeg(-9,Math.PI*.72,false);
+ if(kickAngle>0){
+  const chamber=kickAngle;
+  const kneeX=8+Math.sin(chamber*.72)*28,kneeY=39-Math.sin(chamber*.72)*12;
+  const footX=17+Math.sin(chamber)*40,footY=66-Math.sin(chamber)*27;
+  drawSegment(8,baseY,kneeX,kneeY,14);
+  ctx.fillStyle='#6f8798';ctx.beginPath();ctx.arc(kneeX,kneeY,6,0,Math.PI*2);ctx.fill();
+  drawSegment(kneeX,kneeY,footX,footY,10);
+  poly([[footX-8,footY-5],[footX+8,footY-5],[footX+14,footY+2],[footX+10,footY+8],[footX-11,footY+7]],'#dce6eb');
+  rect(footX+1,footY-1,8,3,'#50eaff');
+ }else drawLeg(7,Math.PI*.12,true);
+ ctx.restore();
+ // Small mechanical details respond to facing and body angle.
+ ctx.save();ctx.translate(0,0);ctx.restore();
+ ctx.restore();
+}
+function drawEnemy(e){const x=Math.round(e.x-camera),y=Math.round(e.y);if(e.dead)return;ctx.save();ctx.translate(x+28,y);ctx.scale(e.face*1.333,1.333);rect(-21,62,44,5,'#020a15');poly([[-14,16],[12,16],[16,48],[10,59],[-12,59],[-17,47]],e.type?'#4d2d49':'#6d3446');poly([[-12,19],[-8,11],[9,11],[14,20],[10,34],[-10,34]],'#c1a3a8');poly([[-9,20],[9,20],[9,27],[-9,27]],'#331b2a');rect(-8,22,16,3,'#ff405e');poly([[-15,40],[-7,38],[-5,56],[-13,59]],'#9d9aa7');poly([[5,38],[14,40],[15,57],[7,58]],'#9d9aa7');poly([[-17,57],[-5,57],[-3,63],[-19,63]],'#d6c6c5');poly([[7,57],[18,57],[20,63],[5,63]],'#d6c6c5');poly([[-17,25],[-24,31],[-20,43],[-12,40]],'#9b8c9a');poly([[15,25],[23,31],[20,43],[13,40]],'#9b8c9a');rect(-17,-2,34,4,'#251a2a');rect(-17,-2,34*(e.hp/e.max),4,'#ff536c');ctx.restore()}
+function draw(){ctx.save();if(shake)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);background();enemies.forEach(drawEnemy);drawOmnius();particles.forEach(p=>{ctx.globalAlpha=clamp(p.life/p.max,0,1);rect(p.x-camera,p.y,p.size,p.size,p.color)});ctx.globalAlpha=1;
+const scanY=130+Math.sin(elapsed*1.4)*62;ctx.globalAlpha=.16;rect(0,scanY,W,2,'#6cefff');ctx.globalAlpha=1;
+for(let x=-(camera*.92%430);x<W+430;x+=430){const fx=x+390;rect(fx,275,13,163,'#0a1b2c');rect(fx-4,270,21,5,'#1c536b');rect(fx+3,283,3,118,'#2d91a7');rect(fx-2,305,11,2,'#5beaff');rect(fx-2,360,11,2,'#246e88')}
+const gateX=worldW-170-camera;rect(gateX,245,24,ground-245,'#164a65');rect(gateX-18,245,60,9,'#54eaff');rect(gateX-10,268,44,4,'#a9f6ff');for(let y=292;y<ground-18;y+=34)rect(gateX-8,y,40,3,'#287b94');
+if(flash){ctx.globalAlpha=flash*1.7;rect(0,0,W,H,'#9ff8ff');ctx.globalAlpha=1}ctx.restore();screen.clearRect(0,0,W,H);screen.drawImage(buffer,0,0,W,H);
+}
+function loop(ts){const dt=Math.min((ts-last)/1000||0,.033);last=ts;if(state==='play')update(dt);draw();requestAnimationFrame(loop)}
+window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if([' ','arrowleft','arrowright','arrowup','arrowdown'].includes(k))e.preventDefault();if(!keys.has(k)){keys.add(k);if(k===' '||k==='j'||k==='k'||k==='r')inputAction(k)}});window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>{keys.clear();held.clear()});
+document.getElementById('start').onclick=()=>{reset();state='play';ui.intro.hidden=true};document.getElementById('again').onclick=()=>{reset();state='play';ui.intro.hidden=true};
+document.querySelectorAll('[data-hold]').forEach(b=>{const k=b.dataset.hold;['pointerdown'].forEach(ev=>b.addEventListener(ev,e=>{e.preventDefault();held.add(k)}));['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>held.delete(k)))});
+document.querySelectorAll('[data-tap]').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();const k=b.dataset.tap;if(k==='jump')jump();if(k==='light')startAttack('light');if(k==='heavy')startAttack('heavy')}));
+reset();requestAnimationFrame(loop);
+})();
+</script>
+</body></html>
