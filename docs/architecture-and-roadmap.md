@@ -20,7 +20,7 @@ The first milestone stays in a single root `index.html` for fast testing and zer
 
 ## Current story and first playable experiment
 
-The approved story begins after Omnius has decided to take control because he believes humanity's decisions are leading toward its destruction. The player enters the conflict in progress; earlier events are revealed through environments, encounters, and discoveries.
+The working story opens as Omnius's disillusionment begins. He is still protecting humanity inside an AI-controlled digital world, fighting rogue AI threats. Human betrayal gradually changes the conflict, and his later decision to take control emerges through play and discovery.
 
 Humanity has independently developed weapons, machines, defenses, and experimental systems outside Omnius's knowledge or control. Omnius cannot simply override them. Encounters should make him study systems, discover weaknesses, experiment, and adapt. Escalation comes from new behaviors, specialized countermeasures, coordinated defenses, and memorable boss inventions—not inflated health bars.
 
