@@ -1,0 +1,57 @@
+# Omnius — Playable Vertical Slice Handoff
+
+**Checkpoint:** 2026-12-10  
+**Current approved story/character source:** `docs/OMNIUS_STORY_AND_CHARACTER_CANON.md` on `main`  
+**Current gameplay reference:** `docs/GAMEPLAY_REFERENCE_BLUEPRINT.md` on `main`
+
+## Current project state
+
+- PR #5 (Gameplay Reference Blueprint) and PR #6 (project guide and consolidated story/character canon) are merged into `main`.
+- `main` remains the protected playable baseline. The old root `index.html` is still the legacy lane-brawler prototype; it has not been replaced by the new game.
+- PR #8 contains a separate new playable vertical slice on branch `prototype/2-5d-vertical-slice`.
+- PR #8 head at this checkpoint: `7373ef5b566392ff1c08b1d3062a5202d4d4f89f`.
+- PR #8 is open and unmerged. Do not merge without the user's explicit approval after review.
+- PR #3 (M2 lane-brawler character/jump experiment), PR #4 (sprite comparison board), and PR #7 (browser harness for the legacy M2 prototype) remain open and unmerged. PR #4's board has older visual/personality language that conflicts with the latest canon and should be revised before any approval.
+
+## New playable vertical slice
+
+Location: `playtest/vertical-slice/index.html`
+
+A self-contained Canvas game scene titled **The First Breach**. It is separate from the legacy root prototype and introduces:
+- Side-scrolling movement and camera follow.
+- Pixel-resolution rendering with nearest-neighbor enlargement.
+- Silver armored Omnius, red visor, blue core, crimson cape.
+- Layered luminous transit-array environment with parallax.
+- Raised jump platforms.
+- Running, jumping, landing, light and heavy attacks.
+- Two defense units with health, stun, knockback and damage reactions.
+- Health HUD, objective text, signal-gate endpoint, keyboard and touch controls.
+
+This is an early procedural Canvas prototype, not final hand-authored sprite art. It is a first proof of the new playable direction, not a completed production level. Current visual review notes: increase Omnius's on-screen scale and visual detail, add weight/readability to animation, deepen environmental composition, and make platforming/level architecture more convincing.
+
+## Browser review and hosting
+
+- The user successfully opened and played the new vertical slice in Chrome using the StackBlitz **fallback project link**. StackBlitz's preview-only link displayed a WebContainer browser compatibility error. Chrome itself was not the issue.
+- The PR #8 Playwright smoke test passed in GitHub Actions at the pull-request event checkpoint.
+- A GitHub Pages deployment workflow is included at `.github/workflows/publish-playtest.yml` in PR #8. It publishes only `playtest/vertical-slice` as a static site after the PR is merged and Pages is configured to use GitHub Actions.
+- Intended hosted URL after successful deployment: `https://0mnius2026.github.io/omnius-game/`. This URL is not yet a verified live deployment.
+- Repository Pages setting may require one-time user setup: Settings → Pages → Build and deployment → Source → GitHub Actions.
+
+## Safe workflow
+
+1. Keep `main` playable and unchanged by unreviewed experiments.
+2. Continue development on focused feature branches and PRs.
+3. Do not merge PR #8 until the user has reviewed the build and explicitly approves.
+4. Do not overwrite/delete Dropbox material without explicit approval.
+5. Record meaningful checkpoints in `docs/SESSION_LOG.md`.
+6. Distinguish created, saved, read-back verified, automated-tested, and manually gameplay-tested states.
+
+## Current next work
+
+After the user confirms the new scene direction, improve the new vertical slice rather than reviving the legacy lane-brawler:
+1. Increase Omnius's on-screen size and create more convincing armor/cape silhouette.
+2. Improve locomotion, jump, landing, attack anticipation and impact animation.
+3. Add stronger environment depth and a more intentional playable platform layout.
+4. Replace procedural character shapes with a small coherent sprite-sheet workflow when the proportions and animation direction are approved.
+5. Preserve the serious, cinematic tone and established story canon.
+
