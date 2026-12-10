@@ -368,3 +368,10 @@ Create a small visual/gameplay experiment for one environment. Compare its feel 
 - Rebuilt procedural character animation with curved jointed upper/lower arm and thigh/shin segments, visible elbow/knee pivots, coordinated torso/hip lean and rotation through attack phases, counter-swinging far arm, alternating gait and cape trailing. Full character pose mirrors with facing direction.
 - This is still procedural Canvas animation, not a production sprite atlas. Manual gameplay/visual testing is required.
 - Latest PR #8 head after README update: `4f9671a605699fda861f5f300c8232e2a9ba87a7`. PR remains open/unmerged; `main` and legacy prototype unchanged.
+
+
+## Locomotion gait correction — 2026-12-10
+
+- Corrected the over-fast gait cycle on PR #8 branch `prototype/2-5d-vertical-slice`: the animation clock had been multiplied by another high cycle factor, making leg motion frantic.
+- Replaced it with a slower alternating cycle, half-cycle leg offset, modest knee bend, limited swing-foot lift, near-level boot stance/toe-off, and reduced torso bob/far-arm swing.
+- Latest PR #8 head: `03f1e6b26ebc1f7f9d22bd38c7fdeedd00e05478`. Manual visual testing is still required. PR remains open/unmerged; `main` unchanged.
