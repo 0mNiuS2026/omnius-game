@@ -28,39 +28,39 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;image-rendering:pi
 </head>
 <body>
 <main>
-<header><div><div class="brand">OMNIUS</div><div class="sub">THE FIRST BREACH · PLAYABLE VERTICAL SLICE</div></div><div class="tag">PROTOTYPE 03 / REBUILT WORLD 16:9</div></header>
+<header><div><div class="brand">OMNIUS</div><div class="sub">THE FIRST BREACH · PLAYABLE VERTICAL SLICE</div></div><div class="tag">PROTOTYPE 04 / MULTI-ROUTE TRAVERSAL</div></header>
 <section class="frame">
 <div class="hud"><strong>AEGIS TRANSIT ARRAY</strong><div class="meter">INTEGRITY <span class="bar"><span id="healthFill" class="fill"></span></span><span id="healthText">100%</span></div><div class="objective" id="objective">OBJECTIVE: <b>Reach the signal gate</b></div></div>
 <div class="stage"><canvas id="game" width="1280" height="720" aria-label="Playable Omnius side-scrolling game"></canvas>
-<div class="overlay" id="intro"><div class="panel"><div class="small">OMNIUS SYSTEMS · INCIDENT 001</div><h2>THE FIRST BREACH</h2><p>A human-built defense network has gone dark. Your systems cannot override it. Traverse the elevated transit structure, cross its exposed service spans, study the defense network, and reach the sealed gate.</p><p><span class="key">A</span> <span class="key">D</span> move · <span class="key">SPACE</span> jump · <span class="key">J</span> punch · <span class="key">K</span> kick</p><button id="start">ENTER THE ARRAY</button></div></div>
+<div class="overlay" id="intro"><div class="panel"><div class="small">OMNIUS SYSTEMS · INCIDENT 001</div><h2>THE FIRST BREACH</h2><p>A human-built defense network has gone dark. Your systems cannot override it. Traverse the elevated transit structure, cross its exposed service spans, study the defense network, and reach the sealed gate.</p><p><span class="key">A</span> <span class="key">D</span> move · <span class="key">SPACE</span> jump again in air · <span class="key">J</span> punch · <span class="key">K</span> kick</p><button id="start">ENTER THE ARRAY</button></div></div>
 <div class="overlay" id="end" hidden><div class="panel"><div class="small">AEGIS TRANSIT ARRAY</div><h2 id="endTitle">SIGNAL REACHED</h2><p id="endText">The defense network is still active. Omnius has found a way through.</p><button id="again">PLAY AGAIN</button></div></div>
 </div>
 <div class="touch"><div class="touchgroup"><button data-hold="left">◀</button><button data-hold="right">▶</button></div><div class="touchgroup"><button data-tap="jump">JUMP</button><button data-tap="light">STRIKE</button><button data-tap="heavy">KICK</button></div></div>
 </section>
-<div class="footer"><div class="controls"><span><b>MOVE</b> <span class="key">A</span> <span class="key">D</span> / arrows</span><span><b>JUMP</b> <span class="key">SPACE</span></span><span><b>STRIKE</b> <span class="key">J</span></span><span><b>KICK</b> <span class="key">K</span></span><span><b>RESTART</b> <span class="key">R</span></span></div><span>16:9 environment redesign · Multi-level traversal</span></div>
+<div class="footer"><div class="controls"><span><b>MOVE</b> <span class="key">A</span> <span class="key">D</span> / arrows</span><span><b>JUMP / DOUBLE JUMP</b> <span class="key">SPACE ×2</span></span><span><b>STRIKE</b> <span class="key">J</span></span><span><b>KICK</b> <span class="key">K</span></span><span><b>RESTART</b> <span class="key">R</span></span></div><span>Double jump · Distinct transit districts · Multi-level routes</span></div>
 </main>
 <script>
 (()=>{
 const canvas=document.getElementById('game'),screen=canvas.getContext('2d');
 const W=1280,H=720,worldW=4300,ground=584;
 const buffer=document.createElement('canvas');buffer.width=640;buffer.height=360;const ctx=buffer.getContext('2d');ctx.scale(.5,.5);screen.imageSmoothingEnabled=false;
-const platforms=[{x:270,y:470,w:250,h:22},{x:650,y:410,w:260,h:22},{x:1080,y:350,w:270,h:22},{x:1530,y:445,w:280,h:22},{x:1990,y:390,w:270,h:22},{x:2450,y:330,w:300,h:22},{x:2960,y:450,w:300,h:22},{x:3480,y:390,w:280,h:22}];
+const platforms=[{x:270,y:470,w:250,h:22},{x:650,y:410,w:260,h:22},{x:880,y:500,w:220,h:22},{x:1080,y:350,w:270,h:22},{x:1370,y:485,w:250,h:22},{x:1530,y:445,w:280,h:22},{x:1850,y:520,w:230,h:22},{x:1990,y:390,w:270,h:22},{x:2280,y:485,w:260,h:22},{x:2450,y:330,w:300,h:22},{x:2780,y:510,w:250,h:22},{x:2960,y:450,w:300,h:22},{x:3260,y:500,w:240,h:22},{x:3480,y:390,w:280,h:22}];
 const ui={healthFill:document.getElementById('healthFill'),healthText:document.getElementById('healthText'),objective:document.getElementById('objective'),intro:document.getElementById('intro'),end:document.getElementById('end'),endTitle:document.getElementById('endTitle'),endText:document.getElementById('endText')};
 const keys=new Set(),held=new Set();let state='intro',last=0,camera=0,elapsed=0,shake=0,flash=0,particles=[],projectiles=[],enemies=[],player;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
 const poly=(pts,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);ctx.closePath();ctx.fill()};
-function reset(){player={x:100,y:ground-122,vx:0,vy:0,w:56,h:122,hp:100,face:1,onGround:true,attack:0,attackDuration:0,attackElapsed:0,attackType:'',attackHit:false,invuln:0,anim:0,airDash:0};camera=0;elapsed=0;shake=0;flash=0;particles=[];projectiles=[];enemies=[makeEnemy(720,0),makeEnemy(1240,1),makeEnemy(1810,0),makeEnemy(2350,1),makeEnemy(2910,0),makeEnemy(3540,1),makeEnemy(3970,0)];state='intro';ui.healthFill.style.width='100%';ui.healthText.textContent='100%';ui.objective.innerHTML='OBJECTIVE: <b>Reach the signal gate</b>';ui.intro.hidden=false;ui.end.hidden=true}
+function reset(){player={x:100,y:ground-122,vx:0,vy:0,w:56,h:122,hp:100,face:1,onGround:true,doubleJumpUsed:false,attack:0,attackDuration:0,attackElapsed:0,attackType:'',attackHit:false,invuln:0,anim:0,airDash:0};camera=0;elapsed=0;shake=0;flash=0;particles=[];projectiles=[];enemies=[makeEnemy(720,0),makeEnemy(1240,1),makeEnemy(1810,0),makeEnemy(2350,1),makeEnemy(2910,0),makeEnemy(3540,1),makeEnemy(3970,0)];state='intro';ui.healthFill.style.width='100%';ui.healthText.textContent='100%';ui.objective.innerHTML='OBJECTIVE: <b>Reach the signal gate</b>';ui.intro.hidden=false;ui.end.hidden=true}
 function makeEnemy(x,type){return {x,y:ground-85,w:56,h:85,hp:type?115:85,max:type?115:85,type,face:-1,attack:1.4+Math.random(),stun:0,dead:false,anim:0}}
 function burst(x,y,color,n=10){for(let i=0;i<n;i++)particles.push({x,y,vx:(Math.random()-.5)*260,vy:(Math.random()-.7)*250,life:.25+Math.random()*.55,max:.8,color,size:2+Math.random()*3})}
 function startAttack(type){if(state!=='play'||player.attack>0)return;player.attackDuration=type==='heavy'?.38:.205;player.attack=player.attackDuration;player.attackElapsed=0;player.attackType=type;player.attackHit=false;player.anim=0;player.vx+=player.face*(type==='heavy'?48:28)}
 function hit(e,damage,force){if(e.dead||e.stun>0)return;e.hp-=damage;e.stun=.34;e.x+=player.face*force;shake=5;flash=.12;burst(e.x+e.w/2,e.y+25,'#54eaff',12);if(e.hp<=0){e.dead=true;burst(e.x+e.w/2,e.y+e.h/2,'#ff536d',26);ui.objective.innerHTML='OBJECTIVE: <b>Defense unit neutralized</b>'}}
-function jump(){if(state==='play'&&player.onGround){player.vy=-680;player.onGround=false;burst(player.x+28,ground-3,'#63dffb',6)}}
+function jump(){if(state!=='play')return;if(player.onGround){player.vy=-720;player.onGround=false;player.doubleJumpUsed=false;burst(player.x+28,player.y+player.h-3,'#63dffb',7);return}if(!player.doubleJumpUsed){player.vy=-690;player.doubleJumpUsed=true;burst(player.x+28,player.y+player.h*.62,'#b4f6ff',12)}}
 function attack(){if(state!=='play'||player.attack<=0)return;const range=player.attackType==='heavy'?122:102;enemies.forEach(e=>{if(e.dead||player.attackHit)return;const dx=(e.x+e.w/2)-(player.x+player.w/2);if(Math.abs(dx)<range&&dx*player.face> -12&&Math.abs((e.y+e.h)-(player.y+player.h))<96){hit(e,player.attackType==='heavy'?62:38,player.attackType==='heavy'?58:32);player.attackHit=true}})}
 function inputAction(k){if(k===' '||k==='space'){jump();return}if(k==='j'){startAttack('light');return}if(k==='k'){startAttack('heavy');return}if(k==='r'){reset();state='play';ui.intro.hidden=true}}
 function update(dt){if(state!=='play')return;elapsed+=dt;player.anim+=dt*9;if(player.attack>0){player.attackElapsed+=dt;player.attack=Math.max(0,player.attack-dt)}player.invuln=Math.max(0,player.invuln-dt);if(player.attack>0)attack();
 let dir=(keys.has('d')||keys.has('arrowright')||held.has('right')?1:0)-(keys.has('a')||keys.has('arrowleft')||held.has('left')?1:0);if(dir){player.face=dir;player.vx+=dir*2400*dt}else player.vx*=Math.pow(.0008,dt);player.vx=clamp(player.vx,-340,340);player.x=clamp(player.x+player.vx*dt,0,worldW-100);
-const previousBottom=player.y+player.h;player.vy+=1760*dt;player.y+=player.vy*dt;let landed=false;if(player.vy>=0){for(const p of platforms){const bottom=player.y+player.h;if(previousBottom<=p.y+5&&bottom>=p.y&&player.x+player.w>p.x&&player.x<p.x+p.w){player.y=p.y-player.h;player.vy=0;landed=true;break}}}if(!landed&&player.y+player.h>=ground){if(!player.onGround&&player.vy>160)burst(player.x+20,ground-2,'#69dff9',9);player.y=ground-player.h;player.vy=0;landed=true}if(landed){if(!player.onGround&&player.vy===0)burst(player.x+20,player.y+player.h-2,'#69dff9',5);player.onGround=true}else player.onGround=false;
+const previousBottom=player.y+player.h;player.vy+=1650*dt;player.y+=player.vy*dt;let landed=false;if(player.vy>=0){for(const p of platforms){const bottom=player.y+player.h;if(previousBottom<=p.y+5&&bottom>=p.y&&player.x+player.w>p.x&&player.x<p.x+p.w){player.y=p.y-player.h;player.vy=0;landed=true;break}}}if(!landed&&player.y+player.h>=ground){if(!player.onGround&&player.vy>160)burst(player.x+20,ground-2,'#69dff9',9);player.y=ground-player.h;player.vy=0;landed=true}if(landed){if(!player.onGround&&player.vy===0)burst(player.x+20,player.y+player.h-2,'#69dff9',5);player.onGround=true}else player.onGround=false;
 enemies.forEach(e=>{if(e.dead)return;e.anim+=dt*6;e.stun=Math.max(0,e.stun-dt);if(e.stun>0)return;const dx=(player.x+28)-(e.x+28);e.face=dx<0?-1:1;if(Math.abs(dx)<390){e.x+=Math.sign(dx)*Math.min(55*dt,Math.abs(dx))}if(Math.abs(dx)<70&&Math.abs(player.y-e.y)<100){e.attack-=dt;if(e.attack<=0&&player.invuln<=0){player.hp-=10;player.invuln=.85;player.vx=-e.face*245;shake=8;burst(player.x+28,player.y+64,'#ff526d',10);e.attack=1.5}}});
 projectiles=projectiles.filter(p=>{p.x+=p.vx*dt;p.life-=dt;if(Math.abs(p.x-(player.x+28))<24&&p.life>0&&player.invuln<=0){player.hp-=8;player.invuln=.7;return false}return p.life>0});
 particles=particles.filter(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=500*dt;p.life-=dt;return p.life>0});
@@ -72,6 +72,9 @@ ui.healthFill.style.width=clamp(player.hp,0,100)+'%';ui.healthText.textContent=M
 function background(){
  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#040d20');g.addColorStop(.43,'#09243b');g.addColorStop(1,'#071321');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  const pulse=.5+.5*Math.sin(elapsed*1.15);
+ // Four distinct transit districts: cold blue, oxidized teal, amber service works, and violet data vault.
+ const districts=[{a:0,b:1080,sky:'#102c4b',glow:'#37a9dc',deck:'#182b3d',edge:'#4ec9ed',accent:'#79e4ff'},{a:1080,b:2150,sky:'#103b3d',glow:'#36d6b2',deck:'#1a3736',edge:'#5be0c0',accent:'#9affd9'},{a:2150,b:3220,sky:'#3a2b20',glow:'#e6a34c',deck:'#3b3026',edge:'#ffc06b',accent:'#ffe0a0'},{a:3220,b:4300,sky:'#2c2448',glow:'#a78bfa',deck:'#29283f',edge:'#b6a1ff',accent:'#ded2ff'}];
+ for(const d of districts){const sx=d.a-camera*.19;if(sx<W&&sx+(d.b-d.a)>0){ctx.globalAlpha=.16;const haze=ctx.createLinearGradient(0,0,0,ground);haze.addColorStop(0,d.glow);haze.addColorStop(1,'#06111f');ctx.fillStyle=haze;ctx.fillRect(Math.max(0,sx),100,Math.min(W,sx+d.b-d.a)-Math.max(0,sx),ground-100);ctx.globalAlpha=.75;rect(sx+18,145,5,ground-145,d.glow);rect(sx+8,145,25,5,d.accent);ctx.globalAlpha=1;}}
  // Distant skyline: needle towers, suspended transit spines and atmospheric windows.
  for(let layer=0;layer<3;layer++){
   const par=[.07,.19,.39][layer],step=[280,360,430][layer],offset=-(camera*par%step);
@@ -103,21 +106,19 @@ function background(){
   rect(x+40,205,3,ground-205,'#42cfe8');rect(x+10,440,62,5,'#1c667e');
   rect(x+42,446,3,ground-446,'#246d86');
  }
- // Ground deck and deep understructure.
- rect(0,ground,W,H-ground,'#06111f');rect(0,ground,W,8,'#43d8ed');rect(0,ground+11,W,3,'#163c55');
- for(let x=-(camera%190);x<W;x+=190){
-  rect(x,ground+26,132,4,'#16435d');rect(x+18,ground+54,58,4,'#0d2c41');
-  rect(x+82,ground+48,32,3,'#123b54');rect(x+14,ground+75,4,18,'#1d607a');
-  rect(x+4,ground+4,4,26,'#1e647d');rect(x-2,ground+25,18,4,'#35cce4');
- }
+ // Segmented walking deck: plated surfaces, seams, bolts, inset lights and district-specific materials.
+ rect(0,ground,W,H-ground,'#06111f');
+ for(let x=-(camera%220);x<W;x+=220){const wx=x+camera;const d=districts[Math.min(3,Math.floor(wx/1075))];rect(x,ground,216,14,d.deck);rect(x,ground,216,4,d.edge);rect(x+5,ground+5,206,2,'#526477');rect(x+12,ground+17,190,3,'#101f30');rect(x+18,ground+23,74,5,'#263b4d');rect(x+110,ground+23,88,5,'#142b3e');rect(x+18,ground+36,4,17,d.accent);rect(x+198,ground+36,4,17,d.accent);rect(x+26,ground+58,165,3,'#0d2234');rect(x+26,ground+68,42,3,d.glow);rect(x+80,ground+68,42,3,'#28475b');rect(x+134,ground+68,42,3,'#28475b');rect(x+8,ground+2,3,9,'#e3f6ff');rect(x+205,ground+2,3,9,'#e3f6ff');}
+ // Deep under-deck trusses and cross braces make the floor read as a constructed platform.
+ for(let x=-(camera%330);x<W;x+=330){rect(x+22,ground+82,8,42,'#19374a');rect(x+28,ground+90,250,5,'#102b40');poly([[x+30,ground+94],[x+160,ground+94],[x+280,ground+122],[x+270,ground+126],[x+150,ground+102],[x+30,ground+102]],'#173449');rect(x+12,ground+126,290,4,'#0d2335');}
  // Elevated playable decks, with structural legs, illuminated edges and under-rails.
  platforms.forEach((p,i)=>{
   const px=p.x-camera;if(px+p.w>-60&&px<W+60){
-   rect(px-8,p.y+5,p.w+16,p.h,'#091b2b');rect(px,p.y,p.w,p.h,'#12384f');
-   rect(px,p.y,p.w,5,'#58e5f4');rect(px+10,p.y+9,p.w-20,3,'#28617a');
+   const d=districts[Math.min(3,Math.floor(p.x/1075))];rect(px-8,p.y+5,p.w+16,p.h,'#091b2b');rect(px,p.y,p.w,p.h,d.deck);
+   rect(px,p.y,p.w,5,d.edge);rect(px+10,p.y+9,p.w-20,3,d.glow);
    rect(px+18,p.y+p.h,10,26,'#16415a');rect(px+p.w-28,p.y+p.h,10,26,'#16415a');
    rect(px+30,p.y+p.h+23,p.w-60,4,'#12384f');
-   for(let n=0;n<5;n++)rect(px+24+n*46,p.y-6,22,3,i%2?'#69efff':'#286f89');
+   for(let n=0;n<5;n++)rect(px+24+n*46,p.y-6,22,3,d.accent);
   }
  });
  // Foreground pylons and animated vertical scan lights add a strong sense of scale.
