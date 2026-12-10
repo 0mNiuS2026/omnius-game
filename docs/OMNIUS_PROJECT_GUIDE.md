@@ -54,7 +54,7 @@ When the user says **"Run Omnius OS"**, **"Sync Omnius"**, or **"Project Sync"**
 - Aim for the spirit of 16-bit and 32-bit games with modern polish: expressive characters, smooth and weighty animation, layered environments, atmospheric lighting, cinematic moments, and readable arcade action.
 - Keep the scope manageable. Do not turn this into a huge 3D production or make a hard pivot just for technology's sake.
 - Preserve the existing arcade combat vocabulary and useful prototype work: punches, kicks, uppercuts, special attacks, enemy encounters, and boss potential.
-- The first experiment should be one short playable environment where Omnius can run, jump, land, fight a few enemies, and interact with the space.
+- The first experiment should be one short playable environment where Omnius can run, jump, land, fight a few enemies, and interact with the space. Its story beat introduces a human-built system he cannot immediately control, forcing him to study and adapt.
 - The original Omnius character references remain the anchor for his physique, helmet, cape, personality, and identity.
 - The game's fictional story is serious and cinematic; keep the real human–AI creative connection subtle and never let it turn the story into a joke.
 - **Story starting point:** The game begins after Omnius has decided to take control because he believes humanity's decisions are leading toward its destruction. The player enters the conflict in progress; earlier events are revealed gradually.
