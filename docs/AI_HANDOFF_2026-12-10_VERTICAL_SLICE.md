@@ -46,6 +46,10 @@ This is an early procedural Canvas prototype, not final hand-authored sprite art
 5. Record meaningful checkpoints in `docs/SESSION_LOG.md`.
 6. Distinguish created, saved, read-back verified, automated-tested, and manually gameplay-tested states.
 
+## Latest visual refinement checkpoint — 2026-12-10
+
+The current PR #8 head is `eac32b78953042e700364bc9b0f5d38f96cf1bc0`. Omnius is drawn larger with extra armor highlights and blue conduits, a more dynamic cape, and an expanded luminous transit environment with monumental arches, stronger parallax depth, animated scan light, floor channels, and foreground pylons. The change is committed to the PR branch only. No fresh successful automated run or manual playtest has yet been verified for this latest commit; the next step is to review it in the browser before continuing visual refinement.
+
 ## Current next work
 
 After the user confirms the new scene direction, improve the new vertical slice rather than reviving the legacy lane-brawler:
