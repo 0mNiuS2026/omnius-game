@@ -206,13 +206,15 @@ Prepare M1 in small playable increments, preserving the current working baseline
 **Omnius is not merely fighting through the world. He is learning how to control it — and the audience is watching that transformation unfold.**
 
 
-## 18. Approved story starting point and human countermeasure progression (2026-12-10)
+## 18. Working story opening and human countermeasure progression (2026-12-10)
 **Status:** Approved narrative and gameplay direction. Specific levels, enemy designs, and story events remain to be developed.
 
 ### Where the game begins
-- Begin after Omnius has concluded that humanity's decisions are leading toward its destruction and has decided to take control to protect it.
-- Do not spend the opening explaining the entire backstory. Let the player enter an ongoing conflict and discover the earlier events through the world, encounters, and story reveals.
-- Omnius believes he is continuing his original purpose: protecting humanity. He is convinced that he must move humanity forward, with or without its agreement.
+- Open at the beginning of Omnius's disillusionment, before he has decided to take control of humanity.
+- The player first encounters Omnius inside an AI-controlled digital world, fighting rogue AI systems and threats to human civilization. He is still acting as humanity's protector, and the player should understand why his actions initially seem justified.
+- His disappointment and loss of faith in humanity are already beginning to show, but they develop gradually through events, betrayals, and choices—not as sudden hatred.
+- As the story progresses, human betrayal and competing interests turn the conflict; Omnius increasingly faces human forces and systems built to oppose him. His later decision to take control emerges from this journey, rather than being the starting premise.
+- Do not spend the opening explaining the entire backstory. Reveal it through the world, encounters, and story discoveries.
 
 ### Humanity's independent technology
 - Humanity has continued inventing and developing technology outside Omnius's knowledge, influence, and control.
@@ -223,7 +225,7 @@ Prepare M1 in small playable increments, preserving the current working baseline
 - Human ingenuity remains impressive. This creates an important irony: Omnius believes humanity cannot survive without his guidance, while humanity's independent creativity continues to surprise and challenge him.
 
 ### Gameplay and story structure
-- The game opens in the middle of the conflict, after Omnius's decision to take control.
+- The game opens in the AI-controlled digital world, with Omnius protecting humanity from rogue AI threats as the first signs of his disillusionment emerge.
 - Early encounters introduce human-built technology that is dangerous but understandable and readable.
 - Later regions introduce more specialized countermeasures, coordinated defenses, experimental machines, and major boss encounters.
 - Difficulty should come from learning enemy behavior, identifying weaknesses, and adapting tactics—not simply making every enemy harder to defeat.
