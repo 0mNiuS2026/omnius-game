@@ -68,3 +68,12 @@ PR #8 latest head: `20bf02b3c4ae79501619e42c1f7aa5a512f521cf`.
 The playable transit array has been expanded from 2,420 to 3,200 world units. The camera now centers Omnius, two additional platforms extend traversal, and the encounter roster now has five defense units distributed along the route. The presentation container can grow to 1,600 CSS pixels while the game remains a 16:9 canvas. This is the primary widescreen target; adaptive 16:10 and 21:9/32:9 layouts have not been implemented or verified.
 
 The broader moveset (combos, uppercut, roundhouse, aerial attacks, grabs/throws, defense, energy and system abilities) is design scope only, not implemented. The current character is still procedural Canvas artwork. Latest automated checks were queued, and this commit has not been manually playtested. PR #8 remains open/unmerged; keep `main` playable and unchanged until explicit user approval.
+
+
+## Rebuilt widescreen environment checkpoint — 2026-12-10
+
+PR #8 latest head: `a306fb1dee9fad66a38e6b8b829e3bce55606aed`.
+
+This is a structural rebuild, not merely a wider webpage. The internal game canvas is now 1280×720 with a 640×360 pixel buffer, preserving 16:9 and showing 1,280 world units across the camera. The route spans 4,300 units with seven defense units and eight raised platforms at varied elevations. Environment composition now includes monumental transit arches, elevated cross-spans, layered skyline towers, service gantries, foreground pylons and deeper structural layers. Player/enemy presentation and movement values were adjusted for the new viewport.
+
+Manual gameplay testing is still required. Current Omnius art remains procedural Canvas drawing; the production sprite atlas and expanded move set are not yet implemented. PR #8 remains open/unmerged. Keep `main` and the legacy root prototype unchanged until explicit user approval.
