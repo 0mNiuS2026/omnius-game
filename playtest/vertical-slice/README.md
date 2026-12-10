@@ -59,3 +59,11 @@ A redesigned transit megastructure with seven defense units, eight elevated trav
 - Added coordinated torso lean and rotation during wind-up, strike and recovery. The shoulder line, chest, waist and hips now move together instead of leaving the body static while a limb sticks out.
 - Added a counter-swinging far arm, alternating leg gait, and cape trailing motion during locomotion. The full character pose is mirrored with facing direction.
 - The animation is still procedural Canvas work, not a final hand-authored sprite atlas. Manual visual and control testing is needed to assess whether the new articulation reads naturally.
+
+
+## Locomotion gait correction
+
+- Replaced the previous high-frequency leg cycle (which multiplied an already advancing animation clock by another large factor) with a slower alternating gait cycle.
+- The legs now move half a cycle apart: one foot swings while the other supports, with modest knee bend, limited foot lift, and a near-level boot through stance/toe-off.
+- Reduced torso bob and far-arm counter-swing so movement reads as a weighted walk rather than frantic limb oscillation.
+- Heavy kick remains a separate attack pose; this pass is specifically a locomotion correction. Manual visual testing is still required.
