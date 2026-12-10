@@ -272,7 +272,7 @@ Create a small visual/gameplay experiment for one environment. Compare its feel 
 - The Project Guide now summarizes the serious cinematic tone and current story direction.
 - The first playable experiment now has a clear story beat: a human-built system Omnius cannot immediately control.
 - Character and combat guidance was reconciled so the fictional story is serious and cinematic; expressive presentation remains, but comedy is no longer a story-direction requirement.
-- Dropbox Paper Project Guide updated to revision 5 and read back.
+- Dropbox Paper Project Guide updated to revision 6 and read back.
 - Dropbox Paper Gameplay Reference Blueprint updated to revision 7 and read back.
 - Pull request descriptions were aligned with the latest story and cross-store documentation state.
 
