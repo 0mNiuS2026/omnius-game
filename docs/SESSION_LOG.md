@@ -336,3 +336,13 @@ Create a small visual/gameplay experiment for one environment. Compare its feel 
 - PR #8 latest head: `20bf02b3c4ae79501619e42c1f7aa5a512f521cf`. PR remains open and unmerged; `main` and the legacy prototype remain unchanged.
 - GitHub check runs for the latest commit were queued at checkpoint time; no successful run or manual gameplay test has been verified for this update.
 - Broader combat moves and production sprite atlas remain planned; current playable character and attacks are still procedural Canvas art.
+
+
+## Rebuilt widescreen environment checkpoint — 2026-12-10
+
+- Responding to feedback that the prior pass only widened the page, rebuilt the playable scene on PR #8 branch `prototype/2-5d-vertical-slice` rather than changing CSS alone.
+- Replaced the internal 960×540 canvas with a true 1280×720 16:9 viewport and 640×360 pixel buffer; camera now reveals 1,280 world units at once.
+- Expanded the route to 4,300 world units, seven defense units and eight raised platforms at varied elevations; adjusted movement and player/enemy scale for the new view.
+- Rebuilt environment architecture with monumental transit arches, elevated cross-spans, layered skyline towers, service gantries, foreground pylons and understructure.
+- Latest PR #8 head: `a306fb1dee9fad66a38e6b8b829e3bce55606aed`. PR remains open and unmerged; `main` and the legacy prototype remain unchanged.
+- Latest rebuild has not yet been manually playtested. Automated checks are pending/need verification. Character remains procedural Canvas art; production sprite atlas and expanded combat moves are not yet integrated.
