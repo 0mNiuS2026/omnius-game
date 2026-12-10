@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OMNIUS // Wrath of Cobra Wall</title>
+<title>OMNIUS // M2 Character & Combat Test</title>
 <style>
 :root{color-scheme:dark;--bg:#080d18;--panel:#111c2c;--cyan:#42e8ff;--gold:#f4c85a;--red:#ff4b61;--text:#e9f4ff}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#172b43 0,#080d18 60%);color:var(--text);font:16px system-ui,sans-serif;display:grid;min-height:100vh;place-items:center;padding:18px}
@@ -16,7 +16,7 @@ canvas{width:100%;height:auto;display:block;border:2px solid #2d526a;border-radi
 <body>
 <main>
 <header><div><h1>OMNIUS // WRATH OF COBRA WALL</h1><p>Prototype 04 — Living character · Jump + physical combat</p></div><button id="restart">Restart run [R]</button></header>
-<div class="hud"><div class="stat">HP <span id="hp">100</span></div><div class="stat">SCORE <span id="score">0</span></div><div class="stat">SYSTEM <span id="stage">01 / COBRA WALL</span></div><div class="stat">ATOMIC <span id="atomic">READY</span></div><div class="stat">COMBO <span id="combo">—</span></div></div>
+<div class="hud"><div class="stat">HP <span id="hp">100</span></div><div class="stat">SCORE <span id="score">0</span></div><div class="stat">TEST <span id="stage">MOVEMENT & COMBAT</span></div><div class="stat">SPECIAL <span id="atomic">READY</span></div><div class="stat">COMBO <span id="combo">—</span></div></div>
 <canvas id="game" width="960" height="540" aria-label="OMNIUS game canvas"></canvas>
 <div class="controls"><span><b>Keyboard</b> A/D or ←/→ move · W/S or ↑/↓ lane · SPACE jump · J light · K heavy · E Atomic · F finisher · P pause</span><span><b>Controller</b> Left stick / D-pad move · A light · X heavy · Y Atomic · B finisher · Start pause</span></div>
 <div class="input-panel" aria-label="Mouse and touch game controls">
@@ -24,7 +24,7 @@ canvas{width:100%;height:auto;display:block;border:2px solid #2d526a;border-radi
  <div class="action-pad"><button data-key="j">LIGHT<br><small>J</small></button><button data-key="k">HEAVY<br><small>K</small></button><button data-key="e">ATOMIC<br><small>E</small></button><button data-key="f">FINISH<br><small>F</small></button><button data-key=" ">JUMP<br><small>SPACE</small></button></div>
 </div>
 <div class="input-status" id="inputStatus" role="status">Mouse/touch controls ready · Connect a controller and press any button</div>
-<div class="controls"><span><b>Combo moves</b> J→K→J launcher · K→J→K kick rush · SPACE jump</span><span>Click or tap the controls · Controller works when focused on this game page</span></div>
+<div class="controls"><span><b>Prototype note</b> This is the M2 character/combat sandbox, not the final side-scrolling level.</span><span>Review movement, jump, landing, attacks and character scale.</span></div>
 </main>
 <script>
 (()=> {
@@ -34,7 +34,7 @@ const W=canvas.width,H=canvas.height,keys=new Set(),lanes=[310,370,430];
 let player,enemies,particles,score,spawn,atomicCd,paused,ended,last=0,elapsed=0,hitStop=0,announcements=[];
 const rand=(a,b)=>a+Math.random()*(b-a);
 function reset(){player={x:170,lane:1,hp:100,invuln:0,attackTimer:0,attackType:'',attackStage:0,attackDuration:0,attackHit:false,chainTimer:0,heavyTimer:0,history:[],comboText:'',comboLife:0,finisherFlash:0,poseClock:0,movePhase:0,jumpY:0,jumpVY:0,airborne:false,landTimer:0};enemies=[];particles=[];announcements=[];score=0;spawn=1.2;atomicCd=0;paused=false;ended=false;elapsed=0;hitStop=0;updateHud()}
-function updateHud(){ui.hp.textContent=Math.max(0,Math.ceil(player.hp));ui.score.textContent=score;ui.stage.textContent=elapsed<35?'01 / COBRA WALL':elapsed<75?'02 / BACKGROUND SERVICES':'03 / MEDIA BUS';ui.atomic.textContent=atomicCd<=0?'READY':atomicCd.toFixed(1)+'s';ui.combo.textContent=player.comboLife>0?player.comboText:'—'}
+function updateHud(){ui.hp.textContent=Math.max(0,Math.ceil(player.hp));ui.score.textContent=score;ui.stage.textContent='MOVEMENT & COMBAT';ui.atomic.textContent=atomicCd<=0?'READY':atomicCd.toFixed(1)+'s';ui.combo.textContent=player.comboLife>0?player.comboText:'—'}
 function burst(x,y,color,n){for(let i=0;i<n;i++)particles.push({x,y,vx:rand(-190,190),vy:rand(-190,65),life:rand(.25,.65),max:.65,color})}
 function announce(text,x,y,color='#f4c85a'){announcements.push({text,x,y,life:.9,max:.9,color})}
 function hitEnemy(e,damage,knock=28,launch=false){if(e.dead)return;e.hp-=damage;e.x+=knock;if(launch){e.air=0.9;e.airLift=108;e.launchVx=85}burst(e.x,lanes[e.lane]-20,'#ff526d',8);if(e.hp<=0){score+=100;burst(e.x,lanes[e.lane]-20,'#f4c85a',18);e.dead=true}}
