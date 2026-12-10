@@ -137,113 +137,147 @@ function drawOmnius(){
  const clamp01=v=>Math.max(0,Math.min(1,v));
  const smooth=v=>{v=clamp01(v);return v*v*(3-2*v)};
  const mix=(a,b,k)=>a+(b-a)*k;
- const blend=(a,b,k)=>{const o={};for(const key in a)o[key]=mix(a[key],b[key],k);return o};
  const q=p.attackDuration?clamp01(p.attackElapsed/p.attackDuration):0;
  const moving=Math.min(1,Math.abs(p.vx)/215);
- const phase=t*5.2;
  const grounded=p.onGround&&!p.jumpPending;
- const pose={
-  hipX:0,hipY:0,torso:0,headX:0,headY:0,
-  farHipX:-5,farHipY:61,farKneeX:-8,farKneeY:83,farFootX:-8,farFootY:106,
-  nearHipX:7,nearHipY:61,nearKneeX:9,nearKneeY:83,nearFootX:10,nearFootY:106,
-  farShoulderX:-12,farShoulderY:60,farElbowX:-19,farElbowY:72,farHandX:-18,farHandY:83,
-  nearShoulderX:19,nearShoulderY:60,nearElbowX:24,nearElbowY:72,nearHandX:24,nearHandY:82
+ const bob=grounded?Math.sin(t*2.6)*.8*moving:0;
+ const stride=grounded?Math.sin(t*5.2)*moving:0;
+ let torsoLean=0, armReach=0, kick=0, crouch=0;
+ if(p.jumpPending)crouch=smooth(1-p.jumpSquat/.11);
+ if(!grounded&&!p.jumpPending)crouch=-.04;
+ if(p.landingSquash>0)crouch=Math.max(crouch,smooth(p.landingSquash/.36)*.12);
+ if(p.attack>0){
+  if(p.attackType==='light'){torsoLean=q<.24?-.08:q<.58?.12:.02;armReach=q<.24?-.25:q<.58?1:0;}
+  else{torsoLean=q<.25?-.1:q<.62?.14:.02;kick=q<.25?0:q<.62?smooth((q-.25)/.37):1-smooth((q-.62)/.38);}
+ }
+ ctx.save();ctx.translate(x+28,y+1+bob+crouch*12);ctx.scale(face*1.30,1.30);
+ const ink='#10283c',edge='#7893a7',silver='#e3edf2',light='#f7fbfd',mid='#b8c9d5',dark='#536f85',deep='#203b52',blue='#46e8fa',blue2='#a2f8ff',red='#d52d50';
+ const path=(pts,fill,stroke=ink,lw=2)=>{ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.lineWidth=lw;ctx.strokeStyle=stroke;ctx.lineJoin='round';ctx.stroke()}};
+ const line=(pts,color=ink,w=1.5)=>{ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke()};
+ const plate=(pts,fill=silver)=>{path(pts,fill,ink,2.5);line([pts[0],pts[1],pts[2]],'#ffffff88',1.3)};
+ const rivet=(x,y)=>{ctx.fillStyle='#6f8798';ctx.beginPath();ctx.arc(x,y,1.25,0,Math.PI*2);ctx.fill();ctx.fillStyle='#effaff';ctx.beginPath();ctx.arc(x-.35,y-.4,.45,0,Math.PI*2);ctx.fill()};
+ const glow=(x,y,w,h)=>{ctx.shadowColor=blue;ctx.shadowBlur=8;ctx.fillStyle=blue;ctx.fillRect(x,y,w,h);ctx.shadowBlur=0};
+ const joint=(x,y,r=5)=>{ctx.fillStyle=ink;ctx.beginPath();ctx.arc(x,y,r+2,0,Math.PI*2);ctx.fill();ctx.fillStyle=dark;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.strokeStyle=edge;ctx.lineWidth=1;ctx.stroke();ctx.fillStyle=blue;ctx.fillRect(x-1,y-r+2,2,2)};
+ const boot=(x,y,front=true)=>{path([[x-10,y-5],[x+5,y-7],[x+14,y-2],[x+15,y+4],[x+10,y+8],[x-12,y+8],[x-15,y+3]],silver);path([[x-12,y+3],[x+13,y+3],[x+15,y+7],[x-13,y+9]],dark,ink,1.5);line([[x-8,y-2],[x+4,y-3],[x+10,y]],'#ffffff',1.2);glow(x+3,y+1,5,2);if(front){rivet(x-8,y+5);rivet(x+10,y+5)}};
+ const limb=(a,b,c,d,kind='arm',front=true)=>{
+  const dx=c-a,dy=d-b,ang=Math.atan2(dy,dx),len=Math.hypot(dx,dy);
+  ctx.save();ctx.translate(a,b);ctx.rotate(ang);
+  if(kind==='arm'){
+   path([[0,-6],[len*.32,-8],[len*.68,-7],[len,-5],[len+2,0],[len-1,6],[len*.65,7],[len*.3,6],[-1,5]],front?silver:mid);
+   path([[len*.25,-7],[len*.62,-7],[len*.7,-2],[len*.28,-1]],front?light:'#d4dfe6',ink,1.3);
+   line([[len*.16,4],[len*.55,4],[len*.7,2]],edge,1);
+   for(let u=.28;u<.8;u+=.24)rivet(len*u,-5);
+  }else{
+   path([[0,-8],[len*.28,-11],[len*.72,-10],[len,-6],[len+2,0],[len-2,8],[len*.68,10],[len*.3,9],[-2,6]],front?silver:mid);
+   path([[len*.2,-9],[len*.64,-9],[len*.74,-2],[len*.28,-1]],light,ink,1.3);
+   path([[len*.25,3],[len*.7,2],[len*.72,7],[len*.3,8]],dark,ink,1);
+   line([[len*.3,-5],[len*.58,-5]],blue,2);
+   for(let u=.28;u<.8;u+=.24)rivet(len*u,-7);
+  }
+  ctx.restore();
  };
- const apply=(to,k)=>Object.assign(pose,blend(pose,to,k));
- // Authored neutral stance: balanced feet, soft knees, elbows held close to the torso.
- if(grounded&&moving>.04){
-  const s=Math.sin(phase);
-  const lift=Math.max(0,Math.cos(phase));
-  apply({
-   hipY:-Math.abs(Math.sin(phase*2))*1.5* moving,
-   torso:-.025*s*moving,
-   farKneeX:-8-s*5*moving,farKneeY:83-lift*3*moving,
-   farFootX:-8-s*9*moving,farFootY:106-lift*8*moving,
-   nearKneeX:9+s*5*moving,nearKneeY:83-Math.max(0,Math.cos(phase+Math.PI))*3*moving,
-   nearFootX:10+s*9*moving,nearFootY:106-Math.max(0,Math.cos(phase+Math.PI))*8*moving,
-   farElbowX:-19-s*3*moving,farHandY:83,farHandX:-18-s*5*moving,
-   nearElbowX:24+s*3*moving,nearHandY:82,nearHandX:24+s*5*moving
-  },1);
- }
- // Jump uses four explicit body poses: anticipation, launch, tuck and landing compression.
- if(p.jumpPending){
-  const k=smooth(1-p.jumpSquat/.11);
-  apply({hipY:8*k,torso:-.10*k,nearKneeX:15*k,nearKneeY:78,nearFootX:13*k,nearFootY:99,
-   farKneeX:-12,farKneeY:78,farFootX:-12,farFootY:99,
-   nearElbowX:26,nearElbowY:68,nearHandX:29,nearHandY:75,
-   farElbowX:-21,farElbowY:70,farHandX:-24,farHandY:78},1);
- }else if(!p.onGround){
-  const rising=p.vy<0;
-  apply(rising?
-   {hipY:-4,torso:-.06,nearKneeX:15,nearKneeY:80,nearFootX:21,nearFootY:92,
-    farKneeX:-13,farKneeY:79,farFootX:-20,farFootY:92,
-    nearElbowX:28,nearElbowY:51,nearHandX:35,nearHandY:59,
-    farElbowX:-23,farElbowY:51,farHandX:-29,farHandY:59}:
-   {hipY:2,torso:.04,nearKneeX:15,nearKneeY:78,nearFootX:18,nearFootY:98,
-    farKneeX:-13,farKneeY:79,farFootX:-17,farFootY:99,
-    nearElbowX:27,nearElbowY:56,nearHandX:32,nearHandY:65,
-    farElbowX:-22,farElbowY:56,farHandX:-27,farHandY:65},1);
- }
- if(p.landingSquash>0){
-  const k=clamp01(p.landingSquash/.36);
-  apply({hipY:7*k,torso:.07*k,nearKneeX:14,nearKneeY:79,nearFootY:106,
-   farKneeX:-13,farKneeY:79,farFootY:106,
-   nearElbowX:29,nearElbowY:65,nearHandX:35,nearHandY:74,
-   farElbowX:-23,farElbowY:65,farHandX:-29,farHandY:74},smooth(k));
- }
- // Combat is a sequence of designed silhouettes, not a per-limb sweep.
- if(p.attack>0&&p.attackType==='light'){
-  if(q<.24)apply({torso:-.12,nearElbowX:11,nearElbowY:69,nearHandX:4,nearHandY:75,farElbowX:-23,farElbowY:70,farHandX:-27,farHandY:79},smooth(q/.24));
-  else if(q<.58)apply({torso:.16,hipX:3,nearElbowX:34,nearElbowY:56,nearHandX:54,nearHandY:54,farElbowX:-25,farElbowY:65,farHandX:-31,farHandY:73},smooth((q-.24)/.34));
-  else apply({torso:.04,nearElbowX:25,nearElbowY:66,nearHandX:29,nearHandY:75},1-smooth((q-.58)/.42));
- }
- if(p.attack>0&&p.attackType==='heavy'){
-  if(q<.25)apply({torso:-.14,hipY:3,nearKneeX:13,nearKneeY:75,nearFootX:18,nearFootY:99,
-   nearElbowX:28,nearElbowY:55,nearHandX:35,nearHandY:62},smooth(q/.25));
-  else if(q<.62)apply({torso:.13,hipX:2,nearKneeX:28,nearKneeY:52,nearFootX:52,nearFootY:55,
-   nearElbowX:30,nearElbowY:57,nearHandX:37,nearHandY:63},smooth((q-.25)/.37));
-  else apply({torso:.02,nearKneeX:14,nearKneeY:79,nearFootX:18,nearFootY:101,
-   nearElbowX:25,nearElbowY:66,nearHandX:29,nearHandY:75},1-smooth((q-.62)/.38));
- }
- const ox=x+28,oy=y+1+pose.hipY;
- ctx.save();ctx.translate(ox,oy);ctx.scale(face*1.333,1.333);
- const stroke=(a,b,c,d,w,col)=>{ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#14283b';ctx.lineWidth=w+5;ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke();ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke()};
- const joint=(jx,jy,r)=>{ctx.fillStyle='#294258';ctx.beginPath();ctx.arc(jx,jy,r+2,0,Math.PI*2);ctx.fill();ctx.fillStyle='#d4e0e7';ctx.beginPath();ctx.arc(jx,jy,r,0,Math.PI*2);ctx.fill();ctx.fillStyle='#8299aa';ctx.beginPath();ctx.arc(jx-1,jy-1,r*.42,0,Math.PI*2);ctx.fill()};
- const foot=(fx,fy)=>{poly([[fx-12,fy-5],[fx+6,fy-6],[fx+15,fy],[fx+13,fy+7],[fx-12,fy+7],[fx-15,fy+2]],'#dce6eb');poly([[fx-13,fy+4],[fx+13,fy+4],[fx+15,fy+8],[fx-14,fy+8]],'#536e82');rect(fx+2,fy+1,6,2,'#50eaff')};
- const flutter=Math.sin(t*2)*1.5+moving*2;
- poly([[-9,15],[-20,19],[-34,43+flutter],[-53,76+flutter],[-40,78+flutter],[-17,54+flutter],[-3,33]],'#49182f');
- poly([[-12,20],[-24,31],[-43,58+flutter],[-46,72+flutter],[-29,58+flutter],[-7,34]],'#a52b4a');
- // Far limbs, consistently shaded versions of the same armor material.
- stroke(pose.farHipX,pose.farHipY,pose.farKneeX,pose.farKneeY,12,'#aabac6');joint(pose.farKneeX,pose.farKneeY,4.5);
- stroke(pose.farKneeX,pose.farKneeY,pose.farFootX,pose.farFootY,9,'#c3d0d9');foot(pose.farFootX,pose.farFootY);
- stroke(pose.farShoulderX,pose.farShoulderY,pose.farElbowX,pose.farElbowY,9,'#aabac6');joint(pose.farElbowX,pose.farElbowY,4.2);
- stroke(pose.farElbowX,pose.farElbowY,pose.farHandX,pose.farHandY,8,'#c3d0d9');joint(pose.farHandX,pose.farHandY,4);
- // Body mass: pelvis, waist, chest and neck overlap as one armored construction.
- ctx.save();ctx.translate(0,51);ctx.rotate(pose.torso);
- poly([[-12,34],[11,33],[17,49],[11,64],[-10,65],[-17,52]],'#344d62');
- poly([[-14,-26],[-8,-39],[5,-43],[17,-37],[23,-24],[19,-5],[12,13],[6,19],[-10,15],[-18,3],[-17,-13]],'#1c3449');
- poly([[-9,-36],[2,-41],[14,-36],[19,-26],[14,-17],[2,-16],[-9,-22]],'#dce6eb');
- poly([[4,-34],[14,-31],[18,-25],[13,-20],[4,-22]],'#9eafbe');
- poly([[-12,-17],[4,-17],[13,-9],[9,5],[-7,8],[-16,0]],'#71889a');
- poly([[-7,-13],[4,-13],[9,-5],[2,1],[-8,-2]],'#d0dce4');
- poly([[3,-1],[12,-1],[9,8],[-2,8]],'#8197a8');
- poly([[7,-33],[15,-30],[17,-23],[11,-18],[5,-21]],'#0e2c42');
- poly([[9,-29],[13,-26],[13,-23],[10,-21],[7,-24]],'#45e8f8');
- poly([[-13,-35],[-23,-31],[-24,-22],[-17,-16],[-9,-21],[-7,-30]],'#8299aa');
- poly([[10,-38],[21,-35],[27,-27],[25,-18],[15,-15],[7,-24]],'#e3ebef');
- poly([[15,-34],[22,-30],[23,-25],[15,-27]],'#ffffff');
- poly([[-7,-47],[-6,-55],[7,-55],[10,-46],[5,-40],[-5,-40]],'#526b80');
- poly([[-10,-61],[-6,-68],[5,-69],[14,-63],[18,-55],[16,-47],[8,-42],[-5,-44],[-12,-51]],'#dce6ec');
- poly([[-8,-60],[-3,-65],[7,-64],[13,-58],[12,-52],[3,-48],[-7,-51]],'#314a60');
- poly([[6,-59],[17,-57],[17,-51],[7,-51]],'#df3657');
- poly([[8,-56],[17,-55],[16,-52],[8,-52]],'#ff7184');
+ const drawArm=(side,front=true)=>{
+  const s=side, shoulderX=s*18, shoulderY=-28;
+  const reach=front?armReach:0;
+  let elbowX=s*25+(front?reach*8:0),elbowY=-5+(front?reach*1:0);
+  let handX=s*25+(front?reach*25:0),handY=15-(front?reach*9:0);
+  if(front&&p.attack>0&&p.attackType==='heavy'){elbowX=20;elbowY=-3-kick*3;handX=28;handY=12-kick*6}
+  // shoulder socket and layered pauldron
+  joint(shoulderX,shoulderY,7);
+  path([[s*10,-34],[s*19,-39],[s*29,-34],[s*33,-25],[s*27,-16],[s*16,-17],[s*9,-24]],front?light:'#aebfca');
+  path([[s*16,-34],[s*26,-32],[s*29,-26],[s*22,-22],[s*13,-26]],mid,ink,1.3);
+  line([[s*14,-31],[s*24,-34],[s*28,-29]],'#ffffff',1.4);
+  limb(shoulderX,shoulderY,elbowX,elbowY,'arm',front);joint(elbowX,elbowY,5);
+  // forearm bracer, angled and tapered rather than a straight rod
+  limb(elbowX,elbowY,handX,handY,'fore',front);
+  const hx=handX,hy=handY;
+  path([[hx-5,hy-4],[hx+4,hy-5],[hx+8,hy+1],[hx+6,hy+9],[hx-3,hy+10],[hx-8,hy+4]],front?silver:mid);
+  path([[hx-3,hy+1],[hx+5,hy],[hx+4,hy+5],[hx-3,hy+6]],dark,ink,1);
+  for(let n=0;n<3;n++)line([[hx-4+n*3,hy+7],[hx-3+n*3,hy+10]],edge,1);
+  glow(hx-1,hy-2,4,2);
+ };
+ // Cape: broad, tapered panels with a dark underside and bright folded edge.
+ const wave=Math.sin(t*2.1)*2+moving*2;
+ path([[-12,-34],[-23,-31],[-34,-17],[-39,14],[-59,53+wave],[-44,58+wave],[-20,38],[-5,3]],'#53162f');
+ path([[-17,-27],[-27,-17],[-38,17],[-52,50+wave],[-43,44+wave],[-22,18],[-7,-10]],red,'#3a1228',1.5);
+ line([[-24,-12],[-35,18],[-48,45+wave]],'#f06a80',1.5);
+ line([[-20,-25],[-28,-14],[-33,2]],'#ff9aaa',1);
+ // Back leg and its visible mechanical hip assembly.
+ const rearLegX=-7-stride*7, rearKneeY=22+Math.max(0,stride)*2, rearFootY=54-Math.max(0,stride)*5;
+ joint(-7,19,7);
+ limb(-7,19,rearLegX-2,rearKneeY,'leg',false);joint(rearLegX-2,rearKneeY,5);
+ limb(rearLegX-2,rearKneeY,rearLegX-5,rearFootY,'fore',false);
+ path([[rearLegX-10,rearFootY-7],[rearLegX+3,rearFootY-8],[rearLegX+11,rearFootY-1],[rearLegX+9,rearFootY+5],[rearLegX-11,rearFootY+5]],mid);
+ boot(rearLegX-1,rearFootY+2,false);
+ // Torso core: pelvis, waist, abdominal plates, chest shell and collar overlap.
+ ctx.save();ctx.rotate(torsoLean);
+ path([[-15,4],[14,4],[19,17],[13,28],[-12,28],[-19,17]],deep);
+ path([[-12,8],[-5,4],[7,5],[13,12],[9,24],[-8,25],[-15,17]],dark);
+ path([[-8,10],[7,10],[10,16],[5,21],[-7,21],[-11,16]],mid,ink,1.4);
+ line([[-6,12],[5,12],[7,16]],'#f3fbff',1.2);
+ // waist segmented flex plates
+ path([[-12,-1],[-8,-7],[8,-7],[13,-1],[10,8],[-10,8]],silver);
+ for(let i=0;i<3;i++){line([[-7+i*5,-2],[-6+i*5,5]],edge,1);rivet(-8+i*8,1)}
+ // broad chest silhouette
+ path([[-21,-31],[-13,-39],[0,-42],[15,-38],[23,-29],[20,-9],[13,2],[0,6],[-15,2],[-23,-10]],ink);
+ path([[-19,-30],[-12,-37],[0,-39],[14,-35],[20,-27],[16,-11],[10,-3],[-10,-3],[-18,-12]],silver,ink,2);
+ // pectoral plates with beveled shoulders
+ path([[-16,-30],[-7,-35],[-1,-30],[-3,-17],[-13,-14],[-19,-21]],light);
+ path([[3,-30],[12,-35],[18,-28],[17,-19],[10,-14],[2,-18]],'#d0dde5');
+ line([[-14,-28],[-7,-32],[-3,-28]],'#ffffff',1.5);
+ line([[5,-29],[12,-32],[15,-27]],'#ffffff',1.5);
+ // central sternum and luminous reactor
+ path([[-4,-35],[4,-36],[7,-27],[5,-15],[0,-11],[-5,-16],[-6,-27]],dark,ink,1.5);
+ path([[-3,-30],[3,-32],[5,-25],[3,-18],[0,-16],[-3,-19]],'#102f48','#315d75',1);
+ ctx.shadowColor=blue;ctx.shadowBlur=11;path([[-2,-28],[2,-29],[3,-23],[0,-20],[-3,-23]],blue,null);ctx.shadowBlur=0;
+ line([[0,-34],[0,-31]],blue2,1.3);
+ // abdominal armor: three overlapping articulated plates
+ path([[-11,-11],[-4,-14],[0,-10],[-2,-3],[-10,-2]],mid);
+ path([[3,-10],[10,-13],[13,-7],[10,-1],[2,-2]],silver);
+ path([[-7,0],[-1,-2],[2,4],[-2,9],[-8,7]],silver);
+ path([[4,0],[10,-2],[11,5],[6,9],[1,6]],mid);
+ line([[-6,-7],[-2,-5]],edge,1);line([[5,-7],[9,-6]],edge,1);
+ // clavicle and neck assembly
+ path([[-11,-40],[-7,-46],[7,-46],[12,-40],[8,-35],[-8,-35]],dark);
+ path([[-6,-45],[-4,-51],[5,-51],[8,-44],[4,-39],[-5,-40]],mid);
+ line([[-4,-44],[4,-44]],blue,1.5);
  ctx.restore();
- // Near limbs are the same armor material and are drawn in front of the torso.
- stroke(pose.nearHipX,pose.nearHipY,pose.nearKneeX,pose.nearKneeY,13,'#dce6eb');joint(pose.nearKneeX,pose.nearKneeY,5.2);
- stroke(pose.nearKneeX,pose.nearKneeY,pose.nearFootX,pose.nearFootY,9,'#e5edf1');foot(pose.nearFootX,pose.nearFootY);
- stroke(pose.nearShoulderX,pose.nearShoulderY,pose.nearElbowX,pose.nearElbowY,11,'#dce6eb');joint(pose.nearElbowX,pose.nearElbowY,5.2);
- stroke(pose.nearElbowX,pose.nearElbowY,pose.nearHandX,pose.nearHandY,8,'#e5edf1');joint(pose.nearHandX,pose.nearHandY,4.3);
- rect(pose.nearHandX-1,pose.nearHandY-1,6,2,'#50eaff');
+ // Near thigh and shin: overlapping shells, inset vents and knee actuator.
+ let kneeX=9+stride*7,kneeY=23-Math.max(0,-stride)*5,footX=10+stride*10,footY=55-Math.max(0,-stride)*8;
+ if(!grounded){kneeX=13;kneeY=20;footX=17;footY=47}
+ if(kick>0){kneeX=mix(kneeX,27,kick);kneeY=mix(kneeY,4,kick);footX=mix(footX,54,kick);footY=mix(footY,8,kick)}
+ joint(8,19,7);
+ path([[0,18],[5,12],[16,13],[22,22],[19,36],[12,42],[2,37],[-1,27]],silver);
+ path([[4,19],[11,16],[18,22],[16,32],[10,36],[4,31]],light,ink,1.5);
+ line([[4,23],[9,19],[15,21]],'#ffffff',1.3);
+ for(let i=0;i<3;i++)line([[4+i*4,29],[5+i*4,33]],edge,1);
+ limb(8,19,kneeX,kneeY,'leg',true);joint(kneeX,kneeY,6);
+ path([[kneeX-7,kneeY-5],[kneeX,kneeY-9],[kneeX+8,kneeY-4],[kneeX+7,kneeY+4],[kneeX,kneeY+7],[kneeX-7,kneeY+3]],dark);
+ path([[kneeX-3,kneeY-3],[kneeX+3,kneeY-4],[kneeX+4,kneeY+2],[kneeX-3,kneeY+3]],mid,ink,1);
+ glow(kneeX-1,kneeY-1,3,2);
+ limb(kneeX,kneeY,footX,footY,'fore',true);
+ path([[footX-8,footY-8],[footX+4,footY-10],[footX+11,footY-3],[footX+8,footY+4],[footX-9,footY+4]],silver);
+ path([[footX-5,footY-5],[footX+4,footY-6],[footX+7,footY-1],[footX-4,footY]],light,ink,1);
+ boot(footX,footY+2,true);
+ // Helmet: angular crown, cheek guards, jaw and unmistakable red horizontal visor.
+ path([[-12,-65],[-10,-75],[-3,-82],[8,-82],[16,-75],[19,-64],[16,-52],[9,-46],[-7,-47],[-15,-55]],ink);
+ path([[-10,-65],[-8,-74],[-2,-79],[8,-79],[14,-73],[16,-64],[13,-54],[7,-49],[-6,-50],[-12,-57]],silver,ink,2);
+ path([[-7,-72],[-2,-77],[7,-77],[12,-71],[11,-66],[-7,-66]],light,edge,1);
+ path([[-12,-64],[-7,-67],[13,-67],[16,-62],[12,-56],[-8,-56],[-13,-59]],dark,ink,1.5);
+ path([[-10,-64],[13,-64],[13,-59],[-10,-59]],red,'#7e203c',1.5);
+ line([[-8,-63],[10,-63]],'#ff9bac',1.2);
+ path([[-11,-56],[-7,-52],[7,-51],[12,-55],[9,-48],[-6,-47],[-13,-52]],mid);
+ path([[-5,-49],[5,-49],[3,-45],[-3,-45]],dark,ink,1);
+ // temple details, cheek vents and crown seam
+ line([[-11,-70],[-7,-75],[-1,-78]],'#ffffff',1.4);
+ line([[13,-71],[15,-65],[13,-59]],edge,1.2);
+ for(let i=0;i<3;i++)line([[-10+i*3,-54],[-9+i*3,-52]],dark,1);
+ path([[-3,-81],[0,-84],[4,-84],[7,-80]],mid,ink,1);
+ glow(-2,-79,4,1.5);
+ // Both arms hang at a natural, slightly bent idle angle. Far arm first.
+ drawArm(-1,false);drawArm(1,true);
+ // Small shoulder and torso fasteners reinforce the crafted, engineered surface.
+ [[-17,-29],[17,-29],[-13,-12],[13,-12],[-8,16],[9,16]].forEach(v=>rivet(v[0],v[1]));
  ctx.restore();
 }
 
