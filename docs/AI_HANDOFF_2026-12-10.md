@@ -61,7 +61,7 @@ Approval-first rules:
 
 ## Latest sync state — 2026-12-10
 - GitHub documentation branches contain the approved story opening, human technology progression, adaptation gameplay, and serious cinematic tone.
-- Dropbox Paper Project Guide is revision 5.
+- Dropbox Paper Project Guide is revision 6.
 - Dropbox Paper Gameplay Reference Blueprint is revision 7.
 - These Paper documents were read back after updating.
 - Latest documentation-branch CI runs were still in progress at the time of this handoff; check Actions before claiming they passed.
