@@ -35,6 +35,9 @@ jobs:
       - name: Run static HTML and JavaScript QE
         run: python3 tools/qe/smoke_check.py
 
+      - name: Run dependency-free asset QE unit tests
+        run: python3 -m unittest discover -s tests -p 'test_png_layer_qe.py'
+
       - name: Install temporary Playwright test dependency
         run: npm install --no-save --package-lock=false playwright
 
