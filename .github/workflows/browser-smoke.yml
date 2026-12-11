@@ -10,17 +10,33 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: omnius-browser-smoke-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   browser-smoke:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
+
+      - name: Run static HTML and JavaScript QE
+        run: python3 tools/qe/smoke_check.py
+
+      - name: Run dependency-free asset QE unit tests
+        run: python3 -m unittest discover -s tests -p 'test_png_layer_qe.py'
 
       - name: Install temporary Playwright test dependency
         run: npm install --no-save --package-lock=false playwright
