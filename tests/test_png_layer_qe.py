@@ -15,7 +15,7 @@ def chunk(kind: bytes, payload: bytes) -> bytes:
 
 
 def make_png(width=2, height=2, color_type=6):
-    channels = {4: 2, 6: 4}[color_type]
+    channels = {2: 3, 4: 2, 6: 4}[color_type]
     row = bytes([0]) + bytes(width * channels)
     header = struct.pack(">IIBBBBB", width, height, 8, color_type, 0, 0, 0)
     return (SIGNATURE + chunk(b"IHDR", header)
@@ -42,8 +42,8 @@ class PngLayerQETests(unittest.TestCase):
     def test_reports_dimensions_and_alpha_type(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "opaque.png"
-            path.write_bytes(make_png(width=3, color_type=2) if False else make_png())
-            self.assertEqual(inspect_png(path)[:3], (2, 2, 6))
+            path.write_bytes(make_png(width=3, color_type=2))
+            self.assertEqual(inspect_png(path)[:3], (3, 2, 2))
 
 
 if __name__ == "__main__":
