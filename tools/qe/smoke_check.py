@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Deterministic smoke QE for the current browser prototype.
 
-This is intentionally a fast structural/syntax gate, not a substitute for
-browser gameplay or visual review.
+Fast structural/syntax gate; not a substitute for browser gameplay or visual review.
 """
 from __future__ import annotations
 
@@ -13,7 +12,7 @@ import sys
 import tempfile
 from html.parser import HTMLParser
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+ROOT = pathlib.Path(__file__).resolve().parents[2]
 HTML_FILE = ROOT / "index.html"
 
 class GameHTMLParser(HTMLParser):
@@ -55,7 +54,7 @@ def check(condition, label, failures):
 
 def main():
     failures = []
-    check(HTML_FILE.is_file(), "index.html exists", failures)
+    check(HTML_FILE.is_file(), "repository-root index.html exists", failures)
     if not HTML_FILE.is_file():
         return 1
     source = HTML_FILE.read_text(encoding="utf-8")
